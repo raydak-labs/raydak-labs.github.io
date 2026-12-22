@@ -4,7 +4,9 @@
     "github>blackdark/renovate-base//default.json5",
     ":pinVersions",
   ],
-  // No platformAutomerge: `check` is not a required status, so GitHub could merge before CI ran.
+  // `check` is not a required status, so GitHub could merge before CI ran.
+  // The default is true. Renovate's own automerge waits for CI.
+  platformAutomerge: false,
   separateMultipleMajor: true,
   packageRules: [
     {
