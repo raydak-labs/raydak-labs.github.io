@@ -1,32 +1,17 @@
 {
+  $schema: "https://docs.renovatebot.com/renovate-schema.json",
   extends: [
-    "config:recommended",
-    "schedule:monthly",
+    "github>blackdark/renovate-base//default.json5",
     ":pinVersions",
-    ":prConcurrentLimitNone",
-    ":prHourlyLimitNone",
   ],
-  labels: ["dependencies"],
+  separateMultipleMajor: true,
   packageRules: [
     {
-      matchUpdateTypes: ["minor", "patch", "pin"],
-      automerge: true,
-    },
-    {
-      groupName: "devDependencies (non-major)",
-      groupSlug: "dev-dependencies-non-major",
-      matchDepTypes: ["devDependencies"],
-      matchUpdateTypes: ["patch", "minor"],
-    },
-    {
-      groupName: "dependencies (non-major)",
-      groupSlug: "dependencies-non-major",
-      matchDepTypes: ["dependencies"],
-      matchUpdateTypes: ["patch", "minor"],
-    },
-    {
-      matchDepTypes: ["dependencies"],
-      semanticCommitType: "refactor",
+      description: "Majors: one PR each, merged by hand",
+      groupName: null,
+      matchUpdateTypes: ["major"],
+      addLabels: ["major"],
+      automerge: false,
     },
   ],
 }

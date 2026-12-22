@@ -20,7 +20,7 @@
     <div class="mx-auto max-w-7xl text-gray-900 dark:text-gray-50">
       <div class="not-prose text-gray-900 dark:text-zinc-200">
         <div class="mx-auto mt-12 mb-4 grid items-start gap-5 md:grid-cols-2 lg:grid-cols-3 lg:max-w-none">
-          {{ range $index, $skill := $.Site.Data.skills }}
+          {{ range $index, $skill := hugo.Data.skills }}
             <div
               x-data="{ open: false }"
               class="group flex flex-col overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm transition duration-300 hover:shadow-lg dark:border-gray-700 dark:bg-gray-900"
