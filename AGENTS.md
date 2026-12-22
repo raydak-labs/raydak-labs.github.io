@@ -16,7 +16,7 @@ Deviations:
 
 ## Every change
 
-Same PR, only what the change touches: tests for the changed behaviour, docs and README that describe it.
+Same PR, only what the change touches: the docs and README that describe it.
 
 ## Boundaries
 
