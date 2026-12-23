@@ -14,7 +14,7 @@
     {{ $action = dict "url" . "text" (printf $l.t.ui.visit (cond (in . "github.com") "GitHub" (urls.Parse .).Host)) }}
   {{ end }}
   <article>
-    {{ partial "page-head.html" (dict "title" $p.Title "back" $back "meta" $meta "lead" (cond (in (slice "blog" "projects") $p.Section) $p.Params.summary "") "action" $action "drawing" $p.Params.drawing "image" $p.Params.featured_image) }}
+    {{ partial "page-head.html" (dict "title" $p.Title "back" $back "meta" $meta "lead" (cond (in (slice "blog" "projects") $p.Section) $p.Params.summary "") "action" $action "drawing" $p.Params.drawing "image" $p.Params.featured_image "screenshot" $p.Params.screenshot) }}
     <div class="wrap page-body">
       <div class="prose">{{ $p.Content }}</div>
       {{ if and (eq $p.Section "blog") (gt (len (findRE "<li>" $p.TableOfContents)) 2) }}
@@ -27,6 +27,7 @@
   </article>
   {{ if in (slice "blog" "projects") $p.Section }}
     <aside class="end evening">
+      {{ partial "rise.html" . }}
       <div class="wrap">
         <h2>{{ $l.t.ui.end.title }}</h2>
         <p class="lead">{{ $l.t.ui.end.text }}</p>

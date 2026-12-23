@@ -4,7 +4,7 @@ ui:
   menu: Menü
   nav:
     - { name: Leistungen, home: services }
-    - { name: Projekte, path: projects }
+    - { name: Eigene Projekte, path: projects }
     - { name: Über uns, home: team }
     - { name: Blog, path: blog }
   switch: { code: EN, label: English version }
@@ -44,7 +44,7 @@ home:
     team: Ihr sprecht direkt mit Vincent und Eduard
 
   runs:
-    label: "Vier Beispiele, was ein Agent über Nacht erledigt:"
+    label: "Aus der Nachtschicht: vier Beispiele"
     approve: Freigeben
     context: Kontext
     tools: Werkzeuge
@@ -70,18 +70,18 @@ home:
         ask: Terraform-Plan freigeben
         done: Plan freigegeben
         context: "Kostenberichte, Terraform-Code"
-        tools: "Cost Explorer auslesen, Plan erstellen"
+        tools: "Cost Explorer, CloudWatch und EC2 auslesen, Terraform-Plan erstellen"
         rights: Änderungen nur über den freigegebenen Plan
       - name: Build-Fehler
         steps:
-          - [Fehlgeschlagenen Build aufgegriffen, "21:10"]
-          - ["Ursache eingegrenzt, Korrektur geschrieben", "21:52"]
+          - [Fehlgeschlagenen Build untersucht, "21:10"]
+          - ["Ursache gefunden, Fix geschrieben", "21:52"]
           - ["Tests ergänzt, alle laufen durch", "22:20"]
-          - [Änderungen als Pull Request zusammengefasst, "23:30"]
+          - [Pull Request mit Beschreibung geöffnet, "23:30"]
         ask: Pull Request freigeben
         done: Pull Request übernommen
         context: "Repository, CI-Protokolle, Architekturregeln"
-        tools: "Branch anlegen, Tests ausführen"
+        tools: "Branch anlegen, Tests ausführen, Pull Request öffnen"
         rights: Kein Schreibzugriff auf main
       - name: Rechnungen
         steps:
@@ -97,7 +97,7 @@ home:
 
   services:
     title: "Zwei Schwerpunkte, ein Team"
-    text: KI-Agenten brauchen eine Plattform, die trägt. Cloud-Projekte machen wir aber genauso ohne KI.
+    text: "KI-Agenten brauchen eine Plattform, die trägt. Und wenn Ihr nur die Plattform braucht, bauen wir nur die Plattform."
     groups:
       - name: Cloud und Plattform
         drawing: platform
@@ -142,7 +142,7 @@ home:
 
   cloud:
     title: "Kubernetes und AWS für ruhige Nächte"
-    text: "Wir bauen neu auf oder arbeiten mit dem, was schon läuft. Auf Wunsch bleiben wir, bis Euer Team den Betrieb selbst übernimmt."
+    text: "Wir bauen neu auf oder arbeiten mit dem, was schon läuft. Auf Wunsch übernehmen wir den Betrieb, bis Euer Team ihn selbst in die Hand nimmt."
     layers:
       - {
           name: Anwendungen und Agenten,
@@ -151,7 +151,7 @@ home:
         }
       - {
           name: Auslieferung,
-          text: "Getestet, automatisch und jederzeit rückgängig zu machen",
+          text: "Automatisch getestet, ausgerollt und zurückgerollt",
           tools: "CI/CD, Container",
         }
       - {
@@ -169,7 +169,12 @@ home:
           text: "Accounts, Netze und Rechte, komplett als Code",
           tools: "AWS, Terraform, Pulumi",
         }
-    post: { text: "Dazu im Blog:", path: 2025-10-24-electro-iam-permissions }
+    post:
+      {
+        text: "Aus unserem Blog:",
+        title: "Zugriffsrechte in DynamoDB bis auf einzelne Attribute",
+        path: 2025-10-24-electro-iam-permissions,
+      }
 
   harness:
     title: [Modelle kommen und gehen., Das Harness bleibt.]
@@ -181,6 +186,10 @@ home:
         text: "Upgrade in Staging durchgespielt, Pull Request vorbereitet, Freigabe angefragt. Ihr entscheidet beim ersten Kaffee.",
       }
     without: Ohne
+    and: und
+    none:
+      { title: Alles aus., text: "Übrig bleibt ein Chatbot, der gut klingt." }
+    reset: Alles einschalten
     parts:
       - {
           name: Kontext,
@@ -190,7 +199,7 @@ home:
         }
       - {
           name: Werkzeuge,
-          text: "Zugriff auf Cluster, Git, Tickets und Mail",
+          text: "Zugriff auf Cluster, Git, Tickets und E-Mail",
           log: "Veraltete APIs im Cluster gefunden",
           fail: "Der Agent beschreibt überzeugend, wie man das Upgrade testen würde. Getestet hat er nichts.",
         }
@@ -199,12 +208,14 @@ home:
           text: Was der Agent darf und was nicht,
           without: Ohne geregelte Rechte,
           log: "In Staging gearbeitet, Produktion gesperrt",
+          needs: 1,
           fail: "Nichts hindert den Agenten daran, direkt in der Produktion loszulegen.",
         }
       - {
           name: Prüfungen,
           text: Tests für jedes Ergebnis,
           log: "Alle Dienste nach dem Upgrade getestet",
+          needs: 1,
           fail: "Ein Dienst startet nach dem Upgrade nicht mehr. Der Agent meldet trotzdem Vollzug.",
         }
       - {
@@ -219,43 +230,72 @@ home:
           log: "Jeden Schritt aufgezeichnet",
           fail: "Am Morgen stimmt etwas nicht, und niemand kann sagen, was sich geändert hat.",
         }
+    ours:
+      title: So arbeiten wir auch selbst
+      text: "Unser Open-Source-Projekt Travo entwickeln wir mit Agenten in einem eigenen Harness. Die Regeln dafür liegen offen im Repository."
+      link: Ablauf auf GitHub lesen
+      url: "https://github.com/raydak-labs/travo/blob/main/docs/agents/workflow.md"
+      steps:
+        - {
+            name: Auftrag,
+            text: "Jedes Ticket legt fest, was sich ändern soll und woran man merkt, dass es fertig ist.",
+          }
+        - {
+            name: Umsetzung,
+            text: "Ein Agent arbeitet in seinem eigenen Branch. Passt der Auftrag nicht zum Code, hält er an und meldet sich.",
+          }
+        - {
+            name: Prüfung,
+            text: "Tests, Linter und Build müssen durchlaufen, vor jedem einzelnen Commit.",
+          }
+        - {
+            name: Review,
+            text: "Ein zweiter Agent liest die Änderung mit frischem Blick, bis nichts mehr offen ist.",
+          }
 
   made:
     title: Selbst gebaut
     text: Produkte und Open-Source-Projekte, die wir selbst betreiben und benutzen.
+    more: Mehr zu den Projekten
     items:
-      - {
-          name: AIFred,
-          text: "Schreibt für Freelancer Antworten auf Projektanfragen, passend zu Skills, Verfügbarkeit und Stundensatz.",
-          kind: Produkt,
-          path: projects/aifred,
-          drawing: aifred,
-        }
-      - {
-          name: CRBN AI,
-          text: "Wissensbots, die Fragen aus Euren eigenen Dokumenten beantworten.",
-          kind: Produkt,
-          url: "https://crbnai.com",
-          drawing: crbn,
-        }
-      - {
-          name: Configarr,
-          text: "Hält die Einstellungen von Medienservern synchron, mit Docker oder als CronJob in Kubernetes. Über 600 Sterne auf GitHub.",
-          kind: Open Source,
-          path: projects/configarr,
-          drawing: configarr,
-        }
-      - {
-          name: Travo,
-          text: "Weboberfläche für OpenWrt-Reiserouter: Hotel-WLAN, VPN und Werbeblocker vom Handy aus.",
-          kind: Open Source,
-          post: 2026-03-29-travo-openwrt-travel-router-ui,
-          drawing: travo,
-        }
+      - name: Travo
+        text: "Weboberfläche für OpenWrt-Reiserouter: Hotel-WLAN, VPN und Werbeblocker vom Handy aus. Entwickelt mit KI-Agenten."
+        kind: Open Source
+        path: projects/travo
+        image: images/pages/projects/travo.png
+      - name: Configarr
+        text: "Hält die Einstellungen von Medienservern synchron. Eine YAML-Datei, ausgeführt mit Docker oder als CronJob in Kubernetes."
+        kind: "Open Source, über 600 Sterne auf GitHub"
+        path: projects/configarr
+        code: |
+          sonarr:
+            series:
+              base_url: http://localhost:8989
+              api_key: !secret SONARR_API_KEY
+              quality_definition:
+                type: series
+              include:
+                - template: sonarr-v4-quality-profile-web-1080p
+                - template: sonarr-v4-custom-formats-web-1080p
+      - name: Pulumi-Linter
+        text: "Findet Pulumi-Werte, die sonst als Fehlertext in Euren Cloud-Ressourcen landen. Für ESLint und Oxlint."
+        kind: Open Source
+        path: projects/pulumi-linter
+        drawing: pulumi
+      - name: AIFred
+        text: "Schreibt für Freelancer Antworten auf Projektanfragen, passend zu Skills, Verfügbarkeit und Stundensatz."
+        kind: Produkt
+        path: projects/aifred
+        drawing: aifred
+      - name: CRBN AI
+        text: "Wissensbots, die Fragen anhand Eurer eigenen Dokumente beantworten."
+        kind: Produkt
+        url: "https://crbnai.com"
+        drawing: crbn
 
   founders:
-    title: Ihr sprecht direkt mit denen, die es bauen
-    text: Zwei Gründer, über 15 Jahre Erfahrung in Software, Cloud und KI.
+    title: "Wer mit Euch plant, baut auch selbst"
+    text: "Zwei Gründer, über 15 Jahre Erfahrung mit Software und Cloud."
     role: Gründer und Geschäftsführer
     people:
       - {
@@ -269,7 +309,7 @@ home:
       - {
           name: Eduard Marbach,
           image: images/pages/home/eddi.png,
-          text: "Zurzeit berate ich vor allem zu Kubernetes und AWS. Technik begeistert mich schon immer, und ausgelernt habe ich noch lange nicht.",
+          text: "Zurzeit berate ich vor allem zu Kubernetes und AWS. Ausgelernt habe ich noch lange nicht.",
           github: BlackDark,
           linkedin: eduard-marbach-716445134,
           homepage: "https://eduard-marbach.de",
@@ -277,19 +317,17 @@ home:
 
   blog:
     title: Aus der Werkstatt
-    text: Was wir beim Bauen lernen, schreiben wir auf. Auf Englisch, damit alle etwas davon haben.
+    text: "Was wir beim Bauen lernen, halten wir im Blog fest. Auf Englisch, damit alle etwas davon haben."
 
   faq:
     title: Häufige Fragen
     items:
       - q: Macht Ihr auch reine Cloud-Projekte, ganz ohne KI?
-        a: "Ja. Kubernetes, AWS und DevOps sind bei uns ein eigener Schwerpunkt. Einen Agenten schlagen wir nur vor, wenn er Euch wirklich Arbeit abnimmt."
-      - q: Was ist ein Harness?
-        a: "Die Arbeitsumgebung für ein Sprachmodell: Kontext, Werkzeuge, Rechte, Prüfungen, Freigaben und Protokolle. Das Modell erledigt die Aufgabe. Das Harness gibt den Rahmen vor und macht das Ergebnis nachvollziehbar."
+        a: "Ja. Kubernetes, AWS und DevOps sind einer unserer beiden Schwerpunkte. Einen Agenten schlagen wir nur vor, wenn er Euch wirklich Arbeit abnimmt."
       - q: Wo landen unsere Daten?
         a: "Das legen wir gemeinsam fest, bevor die erste Zeile Code entsteht: welche Daten ein Agent sehen darf, welches Modell sie verarbeitet und in welcher Cloud oder auf welchen Servern das passiert."
       - q: Mit welchen Modellen arbeitet Ihr?
-        a: "Mit dem, das zur Aufgabe passt. Wir sind an keinen Anbieter gebunden, und ein gutes Harness lässt den Wechsel jederzeit zu."
+        a: "Mit dem, das zur Aufgabe passt. Wir sind an keinen Anbieter gebunden und bauen das Harness so, dass Ihr das Modell später wechseln könnt. Die Prüfungen zeigen dann, ob das neue genauso gut arbeitet."
       - q: Womit fangen wir am besten an?
         a: "Mit dem, was Euch gerade am meisten Zeit kostet: ein wackliges Deployment, eine überfällige Migration oder eine Aufgabe, die ständig wiederkehrt. Im Erstgespräch schauen wir uns das an und sagen Euch auch, wenn ein einfaches Skript genügt."
 
@@ -300,10 +338,11 @@ home:
     placeholder: "zum Beispiel: Unser Kubernetes-Upgrade ist seit Monaten überfällig."
     button: Erstgespräch per E-Mail anfragen
     hint: Öffnet Euer Mailprogramm.
-    fallback: Kein Mailprogramm aufgegangen? Kopiert Euren Text und schickt ihn an hello@raydak.de.
+    fallback: Kein Mailprogramm aufgegangen? Schickt den Text einfach an hello@raydak.de.
     subject: Anfrage über raydak.de
     direct: Oder direkt an
     copy: Adresse kopieren
+    copy_text: Text kopieren
     copied: Kopiert
     next:
       title: So geht es weiter

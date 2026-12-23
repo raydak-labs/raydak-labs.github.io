@@ -3,6 +3,7 @@ title: "Setting up DHCPv6 with Dnsmasq and ULA Addresses in OPNsense 25.1"
 date: 2025-05-25T16:45:00+02:00
 draft: false
 language: en
+drawing: network
 summary: "A guide to configuring DHCPv6 in OPNsense 25.1 using Dnsmasq, including the integration of Unique Local Addresses (ULA) for your local network."
 description: "This step-by-step guide shows how to set up DHCPv6 on your OPNsense 25.1 firewall with Dnsmasq as the DHCP server, and additionally configure ULA prefixes for improved local addressing."
 author: "raydak"

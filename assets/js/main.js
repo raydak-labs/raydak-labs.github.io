@@ -71,21 +71,58 @@ for (const ask of $$(".ask")) {
 
 // Harness: every part that is switched off shows what goes wrong without it.
 const harness = $(".harness");
-harness?.addEventListener("change", ({ target }) => {
-  const outcome = harness.querySelector(".outcome p");
+if (harness) {
+  const card = harness.querySelector(".outcome");
+  const status = card.querySelector("p");
+  const reset = card.querySelector("button");
   const inputs = [...harness.querySelectorAll("input")];
-  const off = inputs.filter((input) => !input.checked);
-  const shown = off.includes(target) ? target : off.at(-1);
-  const { title, text } = (shown || outcome).dataset;
-  outcome.querySelector("b").textContent = title;
-  outcome.querySelector("span").textContent = text;
-  outcome.toggleAttribute("data-broken", Boolean(shown));
-  for (const row of [".outcome li", ".houses g"]) {
-    harness.querySelectorAll(row).forEach((part, i) => {
-      part.toggleAttribute("data-off", !inputs[i].checked);
+  const TOOLS = 1; // without tools nothing else can happen, so that comes first
+
+  const describe = (off, latest) => {
+    if (!off.length) return status.dataset;
+    if (off.length === inputs.length) {
+      const [title, text] = card.dataset.none.split("|");
+      return { title, text };
+    }
+    const names = off.map((input) => input.dataset.name);
+    const list = [names.slice(0, -1).join(", "), names.at(-1)]
+      .filter(Boolean)
+      .join(` ${card.dataset.and} `);
+    const cause = [inputs[TOOLS], latest, off.at(-1)].find((input) =>
+      off.includes(input),
+    );
+    return {
+      title:
+        (off.length === 1 && off[0].dataset.title) ||
+        `${card.dataset.without} ${list}.`,
+      text: cause.dataset.text,
+    };
+  };
+  const update = (latest) => {
+    const off = inputs.filter((input) => !input.checked);
+    const { title, text } = describe(off, latest);
+    status.querySelector("b").textContent = title;
+    status.querySelector("span").textContent = text;
+    status.toggleAttribute("data-broken", off.length > 0);
+    reset.hidden = !off.length;
+    harness.querySelectorAll(".houses g").forEach((house, i) => {
+      house.toggleAttribute("data-off", !inputs[i].checked);
     });
-  }
-});
+    harness.querySelectorAll(".outcome li").forEach((step, i) => {
+      const { needs = i } = step.dataset;
+      step.toggleAttribute(
+        "data-off",
+        !inputs[i].checked || !inputs[needs].checked,
+      );
+    });
+  };
+  harness.addEventListener("change", ({ target }) => update(target));
+  reset.addEventListener("click", () => {
+    for (const input of inputs) input.checked = true;
+    update();
+    inputs[0].focus({ preventScroll: true }); // the button goes away
+  });
+}
 
 // Contact: browsers encode spaces in mailto forms as "+", which mail apps show literally.
 $(".contact form")?.addEventListener("submit", (event) => {
@@ -95,14 +132,19 @@ $(".contact form")?.addEventListener("submit", (event) => {
   location.href = `${form.action}?subject=${encodeURIComponent(subject.value)}&body=${encodeURIComponent(body.value)}`;
   const hint = form.querySelector("small");
   hint.textContent = hint.dataset.fallback;
+  form.querySelector(".copy").hidden = !navigator.clipboard || !body.value;
 });
 
-const copy = $("[data-copy]");
-if (copy && navigator.clipboard) {
-  copy.hidden = false;
+// Copy buttons take a fixed text, or what stands in the field they name.
+for (const copy of $$("[data-copy]")) {
+  const { copy: source, done } = copy.dataset;
+  const field = document.getElementById(source);
+  const label = copy.textContent;
+  copy.hidden = Boolean(field) || !navigator.clipboard;
   copy.addEventListener("click", async () => {
-    await navigator.clipboard.writeText(copy.dataset.copy);
-    copy.textContent = copy.dataset.done;
+    await navigator.clipboard.writeText(field ? field.value : source);
+    copy.textContent = done;
+    setTimeout(() => (copy.textContent = label), 2500);
   });
 }
 

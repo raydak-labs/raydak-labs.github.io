@@ -13,7 +13,18 @@
         >
       {{ end }}
     </div>
-    {{ with .drawing }}
+    {{ with .screenshot }}
+      {{ with (resources.Get .).Process "resize 1200x webp q82" }}
+        <img
+          class="shot"
+          src="{{ .RelPermalink }}"
+          width="{{ .Width }}"
+          height="{{ .Height }}"
+          alt=""
+          fetchpriority="high"
+        />
+      {{ end }}
+    {{ else with .drawing }}
       {{ partial "drawing.html" . }}
     {{ else }}
       {{ with .image }}

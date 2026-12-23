@@ -4,7 +4,7 @@ ui:
   menu: Menu
   nav:
     - { name: Services, home: services }
-    - { name: Projects, path: projects }
+    - { name: Our projects, path: projects }
     - { name: About us, home: team }
     - { name: Blog, path: blog }
   switch: { code: DE, label: Deutsche Version }
@@ -48,7 +48,7 @@ home:
     team: You talk directly to Vincent and Eduard
 
   runs:
-    label: "Four examples of what an agent gets done overnight:"
+    label: "From the night shift: four examples"
     approve: Approve
     context: Context
     tools: Tools
@@ -74,18 +74,18 @@ home:
         ask: Approve the Terraform plan
         done: Plan approved
         context: "Cost reports, Terraform code"
-        tools: "Read Cost Explorer, create a plan"
+        tools: "Read Cost Explorer, CloudWatch and EC2, create a Terraform plan"
         rights: Resources change only through the approved plan
       - name: Broken build
         steps:
-          - [Picked up a failed build, 9:10 pm]
-          - ["Narrowed down the cause, wrote a fix", 9:52 pm]
+          - [Looked into a failed build, 9:10 pm]
+          - ["Found the cause, wrote a fix", 9:52 pm]
           - ["Added tests, all of them pass", 10:20 pm]
-          - [Summed up the changes in a pull request, 11:30 pm]
+          - [Opened a pull request with a summary, 11:30 pm]
         ask: Approve the pull request
         done: Pull request merged
         context: "Repository, CI logs, architecture rules"
-        tools: "Create a branch, run tests"
+        tools: "Create a branch, run tests, open a pull request"
         rights: No write access to main
       - name: Invoices
         steps:
@@ -101,7 +101,7 @@ home:
 
   services:
     title: "Two specialties, one team"
-    text: AI agents need a solid platform to run on. We also do cloud projects without any AI.
+    text: "AI agents need a solid platform to run on. If the platform is all you need, that's all we build."
     groups:
       - name: Cloud and platform
         drawing: platform
@@ -117,7 +117,7 @@ home:
             }
           - {
               name: Infrastructure as code,
-              text: "Terraform or Pulumi, traceable and repeatable",
+              text: "Terraform or Pulumi, reviewable and repeatable",
             }
           - {
               name: DevOps and CI/CD,
@@ -146,7 +146,7 @@ home:
 
   cloud:
     title: "Kubernetes and AWS for quiet nights"
-    text: "We build from scratch or work with what you already have. If you like, we stay until your team takes over."
+    text: "We build from scratch or work with what you already have. If you like, we run the platform until your team is ready to take over."
     layers:
       - {
           name: Applications and agents,
@@ -155,7 +155,7 @@ home:
         }
       - {
           name: Delivery,
-          text: "Tested, automatic and easy to roll back",
+          text: "Tested and shipped automatically, easy to roll back",
           tools: "CI/CD, containers",
         }
       - {
@@ -173,7 +173,12 @@ home:
           text: "Accounts, networks and permissions, all of it as code",
           tools: "AWS, Terraform, Pulumi",
         }
-    post: { text: "From our blog:", path: 2025-10-24-electro-iam-permissions }
+    post:
+      {
+        text: "From our blog:",
+        title: "DynamoDB permissions down to single attributes",
+        path: 2025-10-24-electro-iam-permissions,
+      }
 
   harness:
     title: [Models come and go., The harness stays.]
@@ -185,6 +190,13 @@ home:
         text: "Upgrade rehearsed in staging, pull request prepared, approval requested. You decide over your first coffee.",
       }
     without: Without
+    and: and
+    none:
+      {
+        title: Everything off.,
+        text: "What's left is a chatbot that sounds good.",
+      }
+    reset: Switch all on
     parts:
       - {
           name: Context,
@@ -194,21 +206,23 @@ home:
         }
       - {
           name: Tools,
-          text: "Access to the cluster, Git, tickets and mail",
+          text: "Access to the cluster, Git, tickets and email",
           log: "Found deprecated APIs in the cluster",
           fail: "The agent explains convincingly how you would test the upgrade. It hasn't tested anything.",
         }
       - {
           name: Permissions,
-          text: What the agent may and may not do,
+          text: What the agent can and can't touch,
           without: Without defined permissions,
           log: "Worked in staging, production locked",
+          needs: 1,
           fail: "Nothing stops the agent from going straight to production.",
         }
       - {
           name: Checks,
           text: Tests for every result,
           log: "Tested every service after the upgrade",
+          needs: 1,
           fail: "One service won't start after the upgrade. The agent reports success anyway.",
         }
       - {
@@ -218,48 +232,78 @@ home:
           fail: "The upgrade kicks off on a Friday night, before anyone has looked at it.",
         }
       - {
-          name: Logs,
+          name: Audit log,
+          without: Without an audit log,
           text: Every step on record,
           log: "Recorded every step",
           fail: "Something's off in the morning, and nobody can say what changed.",
         }
+    ours:
+      title: We work this way ourselves
+      text: "We develop Travo, one of our open-source projects, with agents in a harness of our own. The rules are public, right there in the repository."
+      link: Read the workflow on GitHub
+      url: "https://github.com/raydak-labs/travo/blob/main/docs/agents/workflow.md"
+      steps:
+        - {
+            name: Brief,
+            text: "Every ticket says what should change and how to tell that it's done.",
+          }
+        - {
+            name: Build,
+            text: "An agent works in its own branch. If the brief doesn't match the code, it stops and says so.",
+          }
+        - {
+            name: Check,
+            text: "Tests, linters and the build have to pass, before every single commit.",
+          }
+        - {
+            name: Review,
+            text: "A second agent reads the change with fresh eyes until there's nothing left to fix.",
+          }
 
   made:
     title: Built by us
     text: Products and open-source projects that we run and use ourselves.
+    more: More about these projects
     items:
-      - {
-          name: AIFred,
-          text: "Writes replies to project inquiries for freelancers, based on their skills, availability and rate.",
-          kind: Product,
-          path: projects/aifred,
-          drawing: aifred,
-        }
-      - {
-          name: CRBN AI,
-          text: "Knowledge bots that answer questions from your own documents.",
-          kind: Product,
-          url: "https://crbnai.com",
-          drawing: crbn,
-        }
-      - {
-          name: Configarr,
-          text: "Keeps media server settings in sync, with Docker or as a CronJob in Kubernetes. More than 600 stars on GitHub.",
-          kind: Open source,
-          path: projects/configarr,
-          drawing: configarr,
-        }
-      - {
-          name: Travo,
-          text: "A web UI for OpenWrt travel routers: hotel Wi-Fi, VPN and ad blocking from your phone.",
-          kind: Open source,
-          post: 2026-03-29-travo-openwrt-travel-router-ui,
-          drawing: travo,
-        }
+      - name: Travo
+        text: "A web UI for OpenWrt travel routers: hotel Wi-Fi, VPN and ad blocking from your phone. Developed with AI agents."
+        kind: Open source
+        path: projects/travo
+        image: images/pages/projects/travo.png
+      - name: Configarr
+        text: "Keeps media server settings in sync. One YAML file, run with Docker or as a CronJob in Kubernetes."
+        kind: "Open source, more than 600 stars on GitHub"
+        path: projects/configarr
+        code: |
+          sonarr:
+            series:
+              base_url: http://localhost:8989
+              api_key: !secret SONARR_API_KEY
+              quality_definition:
+                type: series
+              include:
+                - template: sonarr-v4-quality-profile-web-1080p
+                - template: sonarr-v4-custom-formats-web-1080p
+      - name: Pulumi linter
+        text: "Catches Pulumi values that would otherwise end up as error text in your cloud resources. For ESLint and Oxlint."
+        kind: Open source
+        path: projects/pulumi-linter
+        drawing: pulumi
+      - name: AIFred
+        text: "Writes replies to project inquiries for freelancers, based on their skills, availability and rate."
+        kind: Product
+        path: projects/aifred
+        drawing: aifred
+      - name: CRBN AI
+        text: "Knowledge bots that answer questions from your own documents."
+        kind: Product
+        url: "https://crbnai.com"
+        drawing: crbn
 
   founders:
-    title: You talk to the people who build it
-    text: Two founders, more than 15 years of experience in software, cloud and AI.
+    title: The people you talk to do the work
+    text: "Two founders, more than 15 years of experience with software and cloud."
     role: Co-founder and managing director
     people:
       - {
@@ -273,27 +317,25 @@ home:
       - {
           name: Eduard Marbach,
           image: images/pages/home/eddi.png,
-          text: "Right now I mostly consult on Kubernetes and AWS. I've been into technology for as long as I can remember, and I'm still learning.",
+          text: "Right now I mostly consult on Kubernetes and AWS. And I'm nowhere near done learning.",
           github: BlackDark,
           linkedin: eduard-marbach-716445134,
           homepage: "https://eduard-marbach.de",
         }
 
   blog:
-    title: From the workshop
+    title: Field notes
     text: We write down what we learn while building.
 
   faq:
     title: Common questions
     items:
-      - q: Do you do cloud work without any AI?
-        a: "Yes. Kubernetes, AWS and DevOps are a specialty in their own right. We only suggest an agent when it really takes work off your hands."
-      - q: What is a harness?
-        a: "The working environment around a language model: context, tools, permissions, checks, approvals and logs. The model does the task. The harness sets the limits and makes the result traceable."
+      - q: Do you take on cloud projects without AI?
+        a: "Yes. Kubernetes, AWS and DevOps are one of our two specialties. We only suggest an agent when it really takes work off your hands."
       - q: Where does our data go?
-        a: "We settle that together before the first line of code: which data an agent may see, which model processes it, and in which cloud or on which servers that happens."
+        a: "We agree on that with you before we write any code: which data an agent may see, which model processes it, and which cloud or servers it runs on."
       - q: Which models do you work with?
-        a: "Whichever fits the job. We aren't tied to a vendor, and a good harness lets you switch at any time."
+        a: "Whichever fits the job. We aren't tied to a vendor, and we build the harness so you can switch models later. The checks then show whether the new one does the job as well."
       - q: What's a good place to start?
         a: "Whatever costs you the most time right now: a shaky deployment, an overdue migration, or a task that keeps coming back. We'll look at it in the intro call, and we'll say so if a simple script is enough."
 
@@ -302,16 +344,17 @@ home:
     text: "One sentence about your cluster, your cloud or your AI idea is enough. The intro call is free, with no obligation."
     label: What do you need help with?
     placeholder: "for example: We've been putting off our Kubernetes upgrade for months."
-    button: Request the intro call by email
+    button: Request an intro call by email
     hint: Opens your mail app.
-    fallback: No mail app opened? Copy your text and send it to hello@raydak.de.
+    fallback: No mail app opened? Just send the text to hello@raydak.de.
     subject: Inquiry via raydak.de
     direct: Or write to
     copy: Copy address
+    copy_text: Copy text
     copied: Copied
     next:
       title: What happens next
       steps:
         - "You tell us what you are working on."
         - "We get back to you and suggest a time."
-        - "In the intro call we work out what helps you soonest."
+        - "On the call, we work out the quickest way to help."

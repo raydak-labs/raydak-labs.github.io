@@ -3,6 +3,7 @@ title: "Efficiently Processing Large JSON Files in Python Without Loading Everyt
 date: 2025-06-11T10:00:00+01:00
 draft: false
 language: en
+drawing: stream
 summary: Learn how to process large JSON datasets efficiently in Python using streaming and minimal memory, with practical code and profiling tips.
 description: A practical guide to efficiently processing large JSON files in Python without loading the entire file into memory. Covers streaming with ijson, memory profiling, and best practices for handling big data.
 author: raydak

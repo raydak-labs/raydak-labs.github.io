@@ -3,6 +3,7 @@ title: "HP T640 Mini PC: A Versatile Raspberry Pi Alternative"
 date: 2025-01-06T12:00:00+01:00
 draft: false
 language: en
+drawing: pc
 featured_image: ../assets/images/pages/blog/hp-t640/2421243_1_024.webp
 summary: The HP T640 Thin Client Mini PC is a powerful, passively cooled alternative to the Raspberry Pi and other thin clients, offering impressive expandability, performance, and connectivity.
 description: Discover the HP T640 Thin Client Mini PC, a passively cooled powerhouse featuring the AMD Ryzen R1505G CPU, Vega 3 GPU, and support for up to 64GB of RAM. Learn why it stands out as a Raspberry Pi alternative and how it compares to other thin clients like the Dell Wyse 5070 and Fujitsu Futro S740.

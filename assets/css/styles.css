@@ -191,9 +191,18 @@
   .site-header[data-live] {
     position: fixed;
   }
+  /* Below the bar the page fades out instead of being cut off. */
+  .site-header::after {
+    content: "";
+    position: absolute;
+    inset: 100% 0 auto;
+    height: 1.5rem;
+    background: linear-gradient(var(--bar, transparent), transparent);
+    pointer-events: none;
+  }
   .site-header[data-solid] {
-    background: color-mix(in srgb, var(--page) 88%, transparent);
-    backdrop-filter: blur(14px);
+    --bar: var(--page);
+    background: var(--page);
     color: var(--ink);
     --focus: var(--accent);
   }
@@ -209,8 +218,8 @@
     color: var(--button-ink);
   }
   .site-header[data-night] {
-    background: color-mix(in srgb, var(--night) 92%, transparent);
-    backdrop-filter: blur(14px);
+    --bar: var(--night);
+    background: var(--night);
   }
   .site-header .wrap {
     display: flex;
@@ -246,6 +255,7 @@
     text-underline-offset: 0.4em;
   }
   #menu a:hover,
+  #menu [aria-current],
   .switch:hover {
     text-decoration: underline;
   }
@@ -365,6 +375,9 @@
   .city {
     fill: var(--city, #2a2568);
   }
+  .city-back {
+    fill: #57479f;
+  }
   .windows {
     fill: #ffd9a0;
   }
@@ -385,12 +398,19 @@
     background-repeat: no-repeat;
   }
 
-  /* Dark bands begin with a slight arc, as they end in hills. */
-  .night,
-  .contact,
-  .end {
-    border-radius: 50% 50% 0 0 / clamp(1rem, 2.6vw, 2.5rem)
-      clamp(1rem, 2.6vw, 2.5rem) 0 0;
+  /* Dark bands begin with hills, as they end in hills. */
+  .rise {
+    position: absolute;
+    bottom: calc(100% - 1px);
+    left: 0;
+    width: 100%;
+    min-width: 56rem;
+    height: auto;
+    --hill: #10112e;
+  }
+  .rise .hill-back {
+    fill: light-dark(#4e52e0, #8a8cff);
+    fill-opacity: 0.15;
   }
 
   /* A dark section in both colour schemes */
@@ -411,7 +431,7 @@
     padding-top: 0;
   }
   .hero > .evening {
-    padding-top: clamp(6.75rem, 12.5vh, 10rem);
+    padding-top: clamp(6.25rem, 11vh, 10rem);
     overflow-x: clip;
     text-align: center;
   }
@@ -449,7 +469,7 @@
     margin-left: 0.6rem;
   }
   .hero .skyline {
-    margin-top: -2rem;
+    margin-top: -4rem;
     margin-bottom: -1px;
   }
   .hero > .wrap {
@@ -465,15 +485,17 @@
     color: var(--ink);
     --focus: var(--accent);
   }
+  .runs h2 {
+    grid-column: 1 / -1;
+    padding: 1.1rem 1.95rem;
+    border-bottom: 1px solid var(--line);
+    font-size: 1.2rem;
+    line-height: 1.3;
+    letter-spacing: -0.015em;
+  }
   .tabs {
     padding: 1.1rem;
     background: var(--quiet);
-  }
-  .tabs p {
-    margin-bottom: 0.5rem;
-    padding-inline: 0.85rem;
-    font-size: 0.94rem;
-    color: var(--soft);
   }
   .tabs > div {
     display: grid;
@@ -522,7 +544,8 @@
     margin-top: 0.9rem;
   }
   .ask .btn:hover {
-    background: #3b3fc4;
+    background: var(--accent);
+    color: var(--card);
   }
   .run li:first-child {
     padding-top: 0.1rem;
@@ -565,8 +588,9 @@
   }
   .ask .btn {
     min-height: 2.75rem;
-    background: #4e52e0;
-    color: #fff;
+    background: var(--card);
+    box-shadow: inset 0 0 0 1.5px var(--accent);
+    color: var(--accent);
   }
   @keyframes arrive {
     from {
@@ -585,6 +609,17 @@
   }
   .run[data-play] li:nth-child(4) {
     animation-delay: 0.36s;
+  }
+
+  /* Heading on the left, its text on the right */
+  .head {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 1.5rem;
+    align-items: end;
+  }
+  .head .lead {
+    margin: 0 0 0.2rem;
   }
 
   /* Services */
@@ -638,6 +673,13 @@
   .service .line {
     fill: none;
   }
+  .service .faint {
+    stroke-opacity: 0.35;
+  }
+  .service .pane {
+    fill: light-dark(#cfd1fb, #343a86);
+    stroke: none;
+  }
 
   /* Platform layers */
   main > .night {
@@ -645,18 +687,22 @@
   }
   .layers {
     display: grid;
-    grid-template-columns: 25rem minmax(0, 1fr);
-    margin-top: 1rem;
+    grid-template-columns: 29rem minmax(0, 1fr);
+    column-gap: 1rem;
+  }
+  .layers > div {
+    grid-column: 2;
+    min-height: 13.5rem;
   }
   .layers ul {
-    margin-top: 8.125rem;
+    grid-area: 2 / 2;
   }
   .layers li {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 14rem;
-    column-gap: 2rem;
+    grid-template-columns: minmax(0, 1fr) 13.75rem;
+    column-gap: 1rem;
     align-content: center;
-    height: 5.5rem;
+    height: 6.38rem;
     border-bottom: 1px solid var(--line);
   }
   .layers li:last-child {
@@ -676,7 +722,7 @@
     text-align: right;
   }
   .practice {
-    margin-top: 1.5rem;
+    margin-top: 4.5rem;
     color: var(--soft);
   }
   .practice a {
@@ -686,8 +732,11 @@
     text-underline-offset: 0.3em;
   }
   .stack {
-    width: 25rem;
-    height: 37.5rem;
+    grid-area: 1 / 1 / 3 / 2;
+    align-self: end;
+    width: 29rem;
+    height: 43.5rem;
+    margin-bottom: -4.35rem;
     overflow: visible;
   }
   .stack path {
@@ -701,7 +750,14 @@
     transition: fill 0.2s;
   }
   .stack .town {
-    fill: #10112e;
+    fill: #3b3a96;
+  }
+  .stack .town.side {
+    fill: #191a48;
+  }
+  .stack .lit {
+    fill: #ffd9a0;
+    stroke: none;
   }
   .stack .open,
   .stack .leader {
@@ -756,24 +812,60 @@
   }
   .works {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(6, minmax(0, 1fr));
     gap: 1.5rem;
     margin: 2.75rem 0 1rem;
   }
+  .works li {
+    grid-column: span 2;
+  }
+  .works li:nth-child(-n + 2) {
+    grid-column: span 3;
+  }
   .works a {
-    display: grid;
+    display: flex;
+    flex-direction: column;
     height: 100%;
     overflow: hidden;
-    grid-template-rows: auto 1fr;
   }
   .works a > div:last-child {
+    flex: 1;
     display: grid;
     grid-template-rows: auto 1fr auto;
     gap: 0.4rem;
     padding: 1.4rem 1.6rem 1.5rem;
   }
-  .works .tile {
-    aspect-ratio: 2.1;
+  .works .tile:not(.window) {
+    width: 4.5rem;
+    height: 4.5rem;
+    margin: 1.6rem 1.6rem 0;
+    border-radius: 1rem;
+  }
+  /* A screenshot or a config file, sinking behind the lower edge */
+  .window {
+    height: 20rem;
+    padding: 2.25rem 2.25rem 0;
+  }
+  .window > div {
+    overflow: hidden;
+    border-radius: 0.75rem 0.75rem 0 0;
+    box-shadow: 0 1rem 3rem #10112e80;
+  }
+  .window img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .window pre {
+    height: 100%;
+    padding: 1.4rem 1.6rem;
+    background: #14162b;
+    color: #c9caec;
+    font: 0.875rem/1.65 var(--font-mono);
+  }
+  .window pre b {
+    font-weight: 400;
+    color: #a5a8ff;
   }
   .works h3::after,
   .entries h2::after,
@@ -806,15 +898,6 @@
   }
   .works a:focus-visible {
     border-radius: 1rem;
-  }
-  @media (width >= 60rem) {
-    .works li:nth-child(n + 3) a {
-      grid-template: auto / 13rem minmax(0, 1fr);
-    }
-    .works li:nth-child(n + 3) .tile {
-      aspect-ratio: auto;
-      min-height: 100%;
-    }
   }
 
   /* Harness */
@@ -902,8 +985,68 @@
   .houses [data-off] .windows {
     fill: #171740;
   }
+  .task {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    min-height: 1.75rem;
+  }
+  .task button {
+    flex: none;
+    margin-block: -0.5rem;
+    padding: 0.6rem 0;
+    min-height: 2.75rem;
+    font-weight: 550;
+    color: var(--accent);
+    text-underline-offset: 0.3em;
+    cursor: pointer;
+  }
+  .task button:hover {
+    text-decoration: underline;
+  }
+  .ours {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr);
+    gap: 1.5rem clamp(2rem, 6vw, 5.5rem);
+    margin-top: 4.5rem;
+  }
+  .ours > div > p {
+    margin: 0.7rem 0 0.4rem;
+    color: var(--soft);
+  }
+  .ours ol {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.75rem 2.5rem;
+    counter-reset: step;
+  }
+  .ours li {
+    position: relative;
+    padding-left: 3rem;
+    color: var(--soft);
+    counter-increment: step;
+  }
+  .ours li b {
+    display: block;
+    color: var(--ink);
+  }
+  .ours li::before {
+    content: counter(step);
+    position: absolute;
+    top: 0.1rem;
+    left: 0;
+    display: grid;
+    place-content: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    background: var(--tint);
+    color: var(--accent);
+    font-weight: 600;
+  }
   .outcome p {
-    margin-top: 0.7rem;
+    margin-top: 0.5rem;
     font-size: 1.4rem;
     line-height: 1.35;
     letter-spacing: -0.018em;
@@ -1008,39 +1151,43 @@
   /* Blog and questions */
   .split {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 4rem clamp(2.5rem, 6vw, 5.5rem);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr);
+    gap: 1.5rem clamp(2rem, 6vw, 5.5rem);
   }
-  .split h2 {
-    font-size: clamp(1.7rem, 1.3rem + 1.2vw, 2.25rem);
-  }
-  .split .lead {
-    font-size: 1.0625rem;
-    margin-top: 0.8rem;
-  }
-  .posts,
-  .faq {
-    margin-top: 1.5rem;
-  }
-  .posts li,
-  .faq details {
-    border-top: 1px solid var(--line);
+  .posts {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+    margin: 2.75rem 0 1rem;
   }
   .posts a {
-    display: block;
-    padding-block: 0.9rem;
+    display: grid;
+    gap: 1.1rem;
+  }
+  .posts .tile {
+    aspect-ratio: 1.9;
+    border-radius: 1rem;
+  }
+  .posts h3 {
+    font-size: 1.2rem;
+    line-height: 1.3;
+    letter-spacing: -0.015em;
+    text-wrap: pretty;
   }
   .posts time {
     display: block;
+    margin-top: 0.4rem;
     font-size: 0.97rem;
     color: var(--soft);
   }
-  .posts span {
-    font-weight: 600;
-    text-wrap: balance;
-  }
-  .posts a:hover span {
+  .posts a:hover h3 {
     color: var(--accent);
+  }
+  .faq details {
+    border-bottom: 1px solid var(--line);
+  }
+  .faq summary {
+    font-size: 1.15rem;
   }
   .faq summary {
     display: flex;
@@ -1158,9 +1305,12 @@
     left: 1rem;
     border-left: 1.5px solid #ffffff4d;
   }
+  .contact form .copy {
+    margin: 0.75rem 0 0;
+  }
   .copy {
+    display: block;
     min-height: 2.75rem;
-    margin-left: 0.75rem;
     padding-inline: 1.1rem;
     border-radius: 99px;
     background: #ffffff1f;
@@ -1184,10 +1334,10 @@
     text-underline-offset: 0.3em;
   }
   .direct {
-    margin-top: 0.75rem;
+    margin-top: 0.9rem;
   }
   :is(.contact, .end) .skyline {
-    margin-top: 1rem;
+    margin-top: 0;
     margin-bottom: -1px;
   }
   .site-footer {
@@ -1278,7 +1428,7 @@
     overflow-wrap: break-word;
   }
   .page-head :is(.back, .meta) {
-    color: #d5d6f7;
+    color: #ededff;
   }
   .page-head .meta {
     margin-top: 1rem;
@@ -1310,6 +1460,19 @@
     height: auto;
     margin-bottom: -2rem;
     border-radius: 1.5rem;
+  }
+  .page-head .shot {
+    width: 32rem;
+    margin-bottom: -7rem;
+    border-radius: 0.75rem;
+    box-shadow: 0 1rem 3rem #10112e80;
+  }
+  .page-head:has(.shot) {
+    overflow: clip;
+  }
+  .page-head:has(.shot) .hill {
+    position: relative;
+    z-index: 4;
   }
   .page-head .drawing {
     width: 34rem;
@@ -1409,30 +1572,63 @@
     .harness,
     .founders,
     .split,
+    .head,
+    .ours,
+    .posts,
     .site-footer .wrap {
       grid-template-columns: minmax(0, 1fr);
     }
     .run dl {
       display: none;
     }
-    .tabs {
-      padding: 0.6rem;
+    .runs h2 {
+      padding: 1rem 1.1rem;
+      font-size: 1.1rem;
     }
-    .tabs p {
-      margin-block: 0.3rem;
+    .tabs {
+      padding: 1rem 1.1rem;
     }
     .tabs > div {
       grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.5rem;
+    }
+    .head .lead {
+      margin-top: 1rem;
+    }
+    .works li:nth-child(n) {
+      grid-column: 1 / -1;
+    }
+    .works li:nth-child(n + 3) a {
+      flex-direction: row;
+    }
+    .works .tile:not(.window) {
+      flex: none;
+      margin: 1.25rem 0 0 1.25rem;
+    }
+    .posts a {
+      grid-template-columns: 7rem minmax(0, 1fr);
+      align-items: start;
+    }
+    .posts .tile {
+      aspect-ratio: 1.4;
+      border-radius: 0.75rem;
     }
     .tabs button {
       box-shadow: 0 0 0 1px var(--line);
     }
     .hero .skyline {
-      margin-top: 0.5rem;
+      margin-top: -0.75rem;
     }
     .layers {
       grid-template-columns: minmax(0, 1fr);
-      margin-top: 2rem;
+    }
+    .layers > div,
+    .layers ul,
+    .stack {
+      grid-area: auto;
+    }
+    .layers > div {
+      min-height: 0;
     }
     .layers ul {
       margin-top: 1rem;
@@ -1455,8 +1651,8 @@
     }
     .stack {
       width: 100%;
-      height: 21rem;
-      margin-left: 1rem;
+      height: 22rem;
+      margin: 1.75rem 0 0 1rem;
     }
     .stack .leader {
       display: none;
@@ -1474,11 +1670,25 @@
       min-height: 0;
     }
     .outcome > div:last-child {
-      min-height: 9.8rem;
-      padding: 0.8rem 1.2rem;
+      min-height: 7.6rem;
+      padding: 0.7rem 1.1rem;
     }
     .houses {
-      height: 4rem;
+      height: 2.75rem;
+    }
+    .task small {
+      display: none;
+    }
+    .task {
+      position: absolute;
+      top: 0.6rem;
+      right: 0;
+      min-height: 0;
+    }
+    .task button {
+      margin: 0;
+      padding-inline: 1rem;
+      color: #fff;
     }
     .outcome p {
       margin-top: 0.3rem;
@@ -1509,7 +1719,8 @@
     }
     .skyline {
       /* Keeps the church and the TV tower in view on a phone. */
-      margin-left: max(-20.3rem, 100vw - 56rem);
+      min-width: 50rem;
+      margin-left: max(-17.4rem, 100vw - 50rem);
     }
   }
   @media (width < 23rem) {
@@ -1518,6 +1729,12 @@
     }
   }
   @media (width < 40rem) {
+    .posts li:last-child {
+      display: none;
+    }
+    .practice {
+      margin-top: 2rem;
+    }
     .site-header :is(.switch, .burger) {
       order: 1;
     }
@@ -1575,7 +1792,7 @@
     }
     .site-footer nav {
       gap: 1.5rem;
-      grid-template-columns: minmax(0, 1fr) minmax(0, auto);
+      grid-template-columns: auto minmax(0, 1fr);
     }
     .site-footer nav ul:last-child {
       display: flex;
@@ -1592,26 +1809,29 @@
       position: absolute;
       clip-path: inset(50%);
     }
-    .copy {
-      margin-left: 0;
-    }
     .works {
-      grid-template-columns: minmax(0, 1fr);
+      gap: 1rem;
     }
-    .works a {
-      grid-template: auto / 4.75rem minmax(0, 1fr);
+    .works .tile:not(.window) {
+      width: 3.5rem;
+      height: 3.5rem;
+      margin: 1.2rem 0 0 1.1rem;
+      border-radius: 0.8rem;
     }
-    .works .tile {
-      aspect-ratio: auto;
+    .window {
+      height: 11.5rem;
+      padding: 1.25rem 1.25rem 0;
     }
-    .works .drawing {
-      align-self: end;
-      width: 8.5rem;
-      height: auto;
-      margin-left: -1.9rem;
+    .window pre {
+      padding: 1rem 1.1rem;
+      font-size: 0.8rem;
     }
     .works a > div:last-child {
-      padding: 1rem 1.1rem 1.1rem;
+      padding: 1.1rem 1.1rem 1.2rem;
+    }
+    .ours ol {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.1rem;
     }
     .works h3 {
       font-size: 1.25rem;
@@ -1639,6 +1859,7 @@
   --tw-prose-td-borders: var(--line);
 }
 .prose :is(h2, h3, h4) {
+  font-weight: 550;
   line-height: 1.25;
 }
 .prose table {

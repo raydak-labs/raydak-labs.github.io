@@ -6,7 +6,11 @@
     >
     <nav id="menu" popover aria-label="{{ $l.t.ui.menu }}">
       {{ range $l.t.ui.nav }}
-        <a href="{{ partial "nav-url.html" (dict "home" $l.home "item" .) }}"
+        <a
+          href="{{ partial "nav-url.html" (dict "home" $l.home "item" .) }}"
+          {{ if and .path (hasPrefix $.page.RelPermalink (printf "%s%s/" $l.home .path)) }}
+            aria-current="true"
+          {{ end }}
           >{{ .name }}</a
         >
       {{ end }}

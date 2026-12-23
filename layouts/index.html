@@ -35,8 +35,8 @@
       {{ $runs := . }}
       <div class="wrap">
         <div class="runs card">
+          <h2 id="runs">{{ .label }}</h2>
           <div class="tabs">
-            <p id="runs">{{ .label }}</p>
             <div role="tablist" aria-labelledby="runs">
               {{ range $i, $run := .items }}
                 <button
@@ -94,8 +94,10 @@
   {{ with $h.services }}
     <section id="services">
       <div class="wrap">
-        <h2>{{ .title }}</h2>
-        <p class="lead">{{ .text }}</p>
+        <div class="head">
+          <h2>{{ .title }}</h2>
+          <p class="lead">{{ .text }}</p>
+        </div>
         <div class="groups">
           {{ range .groups }}
             <div class="card">
@@ -120,10 +122,13 @@
 
   {{ with $h.cloud }}
     <section id="cloud" class="night">
+      {{ partial "rise.html" . }}
       <div class="wrap">
-        <h2>{{ .title }}</h2>
-        <p class="lead">{{ .text }}</p>
         <div class="layers">
+          <div>
+            <h2>{{ .title }}</h2>
+            <p class="lead">{{ .text }}</p>
+          </div>
           {{ partial "stack.html" . }}
           <ul>
             {{ range .layers }}
@@ -136,11 +141,11 @@
           </ul>
         </div>
         {{ with .post }}
-          {{ $text := .text }}
+          {{ $post := . }}
           {{ with hugo.Sites.Default.GetPage (printf "/blog/%s" .path) }}
             <p class="practice">
-              {{ $text }}
-              <a href="{{ .RelPermalink }}" hreflang="en">{{ .Title }}</a>
+              {{ $post.text }}
+              <a href="{{ .RelPermalink }}" hreflang="en">{{ $post.title }}</a>
             </p>
           {{ end }}
         {{ end }}
@@ -165,7 +170,8 @@
                   type="checkbox"
                   role="switch"
                   checked
-                  data-title="{{ .without | default (printf "%s %s" $harness.without (cond (eq $l.code "en") (lower .name) .name)) }}."
+                  data-name="{{ cond (eq $l.code "en") (lower .name) .name }}"
+                  {{ with .without }}data-title="{{ . }}."{{ end }}
                   data-text="{{ .fail }}"
                   autocomplete="off"
                 />
@@ -173,10 +179,18 @@
             {{ end }}
           </fieldset>
           <div class="pin">
-            <div class="outcome card">
+            <div
+              class="outcome card"
+              data-without="{{ .without }}"
+              data-and="{{ .and }}"
+              data-none="{{ .none.title }}|{{ .none.text }}"
+            >
               <div class="tile">{{ partial "houses.html" . }}</div>
               <div>
-                <small>{{ .task }}</small>
+                <div class="task">
+                  <small>{{ .task }}</small>
+                  <button type="button" hidden>{{ .reset }}</button>
+                </div>
                 <p
                   role="status"
                   data-title="{{ .ok.title }}"
@@ -185,12 +199,30 @@
                   <b>{{ .ok.title }}</b> <span>{{ .ok.text }}</span>
                 </p>
                 <ol aria-hidden="true">
-                  {{ range .parts }}<li>{{ .log }}</li>{{ end }}
+                  {{ range .parts }}
+                    <li {{ with .needs }}data-needs="{{ . }}"{{ end }}>
+                      {{ .log }}
+                    </li>
+                  {{ end }}
                 </ol>
               </div>
             </div>
           </div>
         </div>
+        {{ with .ours }}
+          <div class="ours">
+            <div>
+              <h3>{{ .title }}</h3>
+              <p>{{ .text }}</p>
+              <a class="more" href="{{ .url }}" rel="noopener">{{ .link }}</a>
+            </div>
+            <ol>
+              {{ range .steps }}
+                <li><b>{{ .name }}</b> {{ .text }}</li>
+              {{ end }}
+            </ol>
+          </div>
+        {{ end }}
       </div>
     </section>
   {{ end }}
@@ -249,20 +281,21 @@
   {{ with $h.made }}
     <section id="projects">
       <div class="wrap">
-        <h2>{{ .title }}</h2>
-        <p class="lead">{{ .text }}</p>
+        <div class="head">
+          <h2>{{ .title }}</h2>
+          <p class="lead">{{ .text }}</p>
+        </div>
         <ul class="works">
           {{ range .items }}
             {{ $url := .url }}
             {{ with .path }}{{ $url = printf "%s%s/" $l.home . }}{{ end }}
-            {{ with .post }}
-              {{ with hugo.Sites.Default.GetPage (printf "/blog/%s" .) }}
-                {{ $url = .RelPermalink }}
-              {{ end }}
-            {{ end }}
             <li>
               <a class="card" href="{{ $url }}">
-                <div class="tile">{{ partial "drawing.html" .drawing }}</div>
+                {{ if .drawing }}
+                  <div class="tile">{{ partial "drawing.html" .drawing }}</div>
+                {{ else }}
+                  {{ partial "window.html" . }}
+                {{ end }}
                 <div>
                   <h3>{{ .name }}</h3>
                   <p>{{ .text }}</p>
@@ -272,52 +305,59 @@
             </li>
           {{ end }}
         </ul>
-        <a class="more" href="{{ $l.home }}projects/"
-          >{{ $l.t.ui.all_projects }}</a
-        >
+        <a class="more" href="{{ $l.home }}projects/">{{ .more }}</a>
       </div>
     </section>
   {{ end }}
 
-
-  <section>
-    <div class="wrap split">
-      {{ with $h.blog }}
-        <div id="blog">
+  {{ with $h.blog }}
+    <section id="blog">
+      <div class="wrap">
+        <div class="head">
           <h2>{{ .title }}</h2>
           <p class="lead">{{ .text }}</p>
-          <ul class="posts">
-            {{ range first 3 (where hugo.Sites.Default.RegularPages "Section" "blog").ByDate.Reverse }}
-              <li>
-                <a href="{{ .RelPermalink }}" hreflang="en"
-                  ><time datetime="{{ .Date.Format "2006-01-02" }}"
+        </div>
+        <ul class="posts">
+          {{ range first 3 (where hugo.Sites.Default.RegularPages "Section" "blog").ByDate.Reverse }}
+            <li>
+              <a href="{{ .RelPermalink }}" hreflang="en">
+                <div class="tile">
+                  {{ partial "drawing.html" .Params.drawing }}
+                </div>
+                <div>
+                  <h3>{{ .Title }}</h3>
+                  <time datetime="{{ .Date.Format "2006-01-02" }}"
                     >{{ partial "date.html" (dict "date" .Date "code" $l.code) }}</time
-                  ><span>{{ .Title }}</span></a
-                >
-              </li>
-            {{ end }}
-          </ul>
-          <a class="more" href="{{ $l.home }}blog/">{{ $l.t.ui.all_posts }}</a>
+                  >
+                </div>
+              </a>
+            </li>
+          {{ end }}
+        </ul>
+        <a class="more" href="{{ $l.home }}blog/">{{ $l.t.ui.all_posts }}</a>
+      </div>
+    </section>
+  {{ end }}
+
+  {{ with $h.faq }}
+    <section id="faq">
+      <div class="wrap split">
+        <h2>{{ .title }}</h2>
+        <div class="faq">
+          {{ range .items }}
+            <details>
+              <summary>{{ .q }}</summary>
+              <p>{{ .a }}</p>
+            </details>
+          {{ end }}
         </div>
-      {{ end }}
-      {{ with $h.faq }}
-        <div id="faq">
-          <h2>{{ .title }}</h2>
-          <div class="faq">
-            {{ range .items }}
-              <details>
-                <summary>{{ .q }}</summary>
-                <p>{{ .a }}</p>
-              </details>
-            {{ end }}
-          </div>
-        </div>
-      {{ end }}
-    </div>
-  </section>
+      </div>
+    </section>
+  {{ end }}
 
   {{ with $h.contact }}
     <section class="contact evening" id="contact">
+      {{ partial "rise.html" . }}
       <div class="wrap">
         <div>
           <h2>{{ .title }}</h2>
@@ -336,7 +376,22 @@
             <small role="status" data-fallback="{{ .fallback }}"
               >{{ .hint }}</small
             >
+            <button
+              type="button"
+              class="copy"
+              data-copy="wish"
+              data-done="{{ .copied }}"
+              hidden
+            >
+              {{ .copy_text }}
+            </button>
           </form>
+        </div>
+        <div class="next">
+          <h3>{{ .next.title }}</h3>
+          <ol>
+            {{ range .next.steps }}<li>{{ . }}</li>{{ end }}
+          </ol>
           <p class="direct">
             {{ .direct }}
             <a href="mailto:{{ site.Params.email }}">{{ site.Params.email }}</a>
@@ -350,12 +405,6 @@
               {{ .copy }}
             </button>
           </p>
-        </div>
-        <div class="next">
-          <h3>{{ .next.title }}</h3>
-          <ol>
-            {{ range .next.steps }}<li>{{ . }}</li>{{ end }}
-          </ol>
         </div>
       </div>
       {{ partial "skyline.html" . }}
