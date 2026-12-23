@@ -1,10 +1,30 @@
 <header class="page-head evening">
   <div class="wrap">
-    {{ with .above }}<p>{{ . }}</p>{{ end }}
-    <h1>{{ .title }}</h1>
-    {{ with .lead }}<p class="lead">{{ . }}</p>{{ end }}
-    {{ with .action }}
-      <a class="btn btn-light" href="{{ .url }}" rel="noopener">{{ .text }}</a>
+    <div>
+      {{ with .above }}<p>{{ . }}</p>{{ end }}
+      <h1>{{ .title }}</h1>
+      {{ with .lead }}<p class="lead">{{ . }}</p>{{ end }}
+      {{ with .action }}
+        <a class="btn btn-light" href="{{ .url }}" rel="noopener"
+          >{{ .text }}</a
+        >
+      {{ end }}
+    </div>
+    {{ with .drawing }}
+      {{ partial "drawing.html" . }}
+    {{ else }}
+      {{ with .image }}
+        {{ with (resources.Get (strings.TrimPrefix "../assets/" .)).Process "fit 480x480 webp q82" }}
+          <img
+            src="{{ .RelPermalink }}"
+            width="{{ .Width }}"
+            height="{{ .Height }}"
+            alt=""
+            fetchpriority="high"
+          />
+        {{ end }}
+      {{ end }}
     {{ end }}
   </div>
+  {{ partial "hill.html" . }}
 </header>

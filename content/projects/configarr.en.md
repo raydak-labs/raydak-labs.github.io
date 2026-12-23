@@ -1,6 +1,7 @@
 ---
 title: "Configarr: hands-off configuration for Sonarr and Radarr"
 summary: "Configarr keeps quality profiles and custom formats in Sonarr and Radarr in sync with the TRaSH Guides, across several instances if you like."
+drawing: configarr
 date: 2024-08-01T09:00:00+01:00
 page_link: https://github.com/raydak-labs/configarr
 ---

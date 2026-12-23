@@ -1,0 +1,38 @@
+{{/* Five plates seen from the side, one per row of the list next to them. A row is 88 units high. */}}
+<svg class="stack" viewBox="0 -130 400 600" aria-hidden="true">
+  {{ range $i := slice 4 3 2 1 0 }}
+    <g transform="translate(176 {{ add 44 (mul $i 88) }})">
+      <path class="leader" d="M150 0h74" />
+      <path class="plate" d="M-150 0 0 -46 150 0V14L0 60 -150 14Z" />
+      <path class="open" d="M-150 0 0 46 150 0M0 46v14" />
+      {{ if ge $i 3 }}
+        <g transform="scale(1 .307) rotate(45)">
+          {{ if eq $i 4 }}
+            <path
+              class="open"
+              d="M-70 -106V106M-35 -106V106M0 -106V106M35 -106V106M70 -106V106M-106 -70H106M-106 -35H106M-106 0H106M-106 35H106M-106 70H106"
+            />
+          {{ else }}
+            <path
+              class="open"
+              d="M0 -56 44 -35 55 12 24 50H-24L-55 12 -44 -35ZM0 -56V0M44 -35 0 0M55 12 0 0M24 50 0 0M-24 50 0 0M-55 12 0 0M-44 -35 0 0"
+            />
+          {{ end }}
+        </g>
+      {{ else if eq $i 2 }}
+        <path class="open" d="M-92 4H-44L-28 -14 -6 26 14 -8 24 4H92" />
+      {{ else if eq $i 1 }}
+        <path
+          class="open"
+          d="m-60 -8 26 14 -26 14M-14 -8 12 6 -14 20M32 -8 58 6 32 20"
+        />
+      {{ end }}
+      {{ if eq $i 0 }}
+        <path
+          class="town"
+          d="M-88 6V-14l16 -9 16 9V6ZM-50 12V-26h26V12ZM-16 16V-34l10 -30 10 30V16ZM4 16V-10l15 -8 15 8V14ZM74 8 78 -86 70 -88 66 -98h7v-4h5l1 -28 1 28h5v4h7l-4 10 -8 2 4 94Z"
+        />
+      {{ end }}
+    </g>
+  {{ end }}
+</svg>

@@ -4,9 +4,8 @@ ui:
   menu: Menü
   nav:
     - { name: Leistungen, home: services }
-    - { name: Cloud, home: cloud }
-    - { name: KI-Agenten, home: harness }
     - { name: Projekte, path: projects }
+    - { name: Über uns, home: team }
     - { name: Blog, path: blog }
   switch: { code: EN, label: English version }
   cta: Erstgespräch
@@ -32,13 +31,12 @@ home:
   description: raydak berät, baut und betreibt Cloud-Plattformen mit Kubernetes und AWS, dazu KI-Agenten und Automatisierung. Kostenloses Erstgespräch.
   hero:
     title: ["Cloud, die läuft.", "KI&#8209;Agenten, die&nbsp;mitarbeiten."]
-    text: "Wir beraten, bauen und betreiben: Kubernetes, AWS und DevOps als Fundament, KI-Agenten und Automatisierung darauf. Aus Stuttgart, für Teams überall."
-    primary: Erstgespräch vereinbaren
+    text: "Wir planen, bauen und betreiben Plattformen auf Kubernetes und AWS, dazu KI-Agenten und Automatisierung, die Eurem Team Arbeit abnehmen."
+    primary: Erstgespräch anfragen
     secondary: Was wir machen
 
   runs:
-    label: Beispielablauf auswählen
-    sample: Beispielablauf
+    label: Beispielabläufe
     approve: Freigeben
     context: Kontext
     tools: Werkzeuge
@@ -53,14 +51,14 @@ home:
         ask: Upgrade für die Produktion freigeben
         done: "Freigegeben, läuft im Wartungsfenster"
         context: "Manifeste, Versionshinweise, Runbooks"
-        tools: "Cluster lesen, Staging ändern, Pull Requests"
+        tools: "Cluster lesen, Staging ändern, Pull Requests öffnen"
         rights: Produktion nur nach Freigabe
       - name: AWS-Kosten
         steps:
           - [Kosten der letzten 30 Tage aufgeschlüsselt, "21:02"]
           - [Ungenutzte Volumes und Snapshots gefunden, "21:20"]
           - [Instanzgrößen mit der Auslastung verglichen, "21:55"]
-          - [Terraform-Plan geschrieben und geprüft, "22:30"]
+          - [Terraform-Plan erstellt und geprüft, "22:30"]
         ask: Terraform-Plan freigeben
         done: Plan freigegeben
         context: "Kostenberichte, Terraform-Code"
@@ -86,7 +84,7 @@ home:
         ask: "32 Buchungen freigeben, 2 Rechnungen klären"
         done: "32 gebucht, 2 liegen bei Euch"
         context: "Bestellungen, Lieferscheine, Rahmenverträge"
-        tools: "Postfach und ERP lesen, Buchung vorbereiten"
+        tools: "Postfach und ERP lesen, Buchungen vorbereiten"
         rights: Buchen nur nach Freigabe
 
   services:
@@ -94,6 +92,7 @@ home:
     text: KI bringt im Alltag nur etwas, wenn das Fundament darunter trägt. Deshalb machen wir beides.
     groups:
       - name: Cloud und Plattform
+        more: { text: Unsere Plattform-Arbeit, home: cloud }
         items:
           - {
               name: Kubernetes,
@@ -112,6 +111,7 @@ home:
               text: "Vom Commit bis in die Produktion, ohne Handarbeit",
             }
       - name: KI und Automatisierung
+        more: { text: Das Harness ausprobieren, home: harness }
         items:
           - {
               name: KI-Agenten,
@@ -123,7 +123,7 @@ home:
             }
           - {
               name: Workshops,
-              text: "ChatGPT, Claude, Copilot und Cursor, geübt an echten Aufgaben",
+              text: "ChatGPT, Claude, Copilot und Cursor an echten Aufgaben üben",
             }
           - {
               name: KI-Strategie,
@@ -131,7 +131,7 @@ home:
             }
 
   cloud:
-    title: "Kubernetes und AWS, bis es nachts ruhig bleibt"
+    title: "Kubernetes und AWS für ruhige Nächte"
     text: "Wir steigen dort ein, wo Ihr gerade steht, und bleiben auf Wunsch, bis Euer Team den Betrieb selbst übernimmt."
     layers:
       - {
@@ -145,8 +145,8 @@ home:
           tools: "CI/CD, Container",
         }
       - {
-          name: Beobachtung,
-          text: "Alarme, die nur klingeln, wenn wirklich etwas brennt",
+          name: Observability,
+          text: "Alarme, die nur losgehen, wenn wirklich etwas brennt",
           tools: "Monitoring, Logging, Alerting",
         }
       - {
@@ -161,8 +161,8 @@ home:
         }
 
   harness:
-    title: [Das Modell ist austauschbar., Das Harness nicht.]
-    text: "Agenten bekommen bei uns denselben Unterbau wie jede andere Software im Betrieb: Rechte, Tests, Protokolle. Schaltet ein Teil ab und seht, was passiert."
+    title: [Modelle wechseln., Das Harness bleibt.]
+    text: "Das Harness ist alles rund um das Modell. Es macht aus einem klugen Chatbot einen Agenten, dem Ihr eine Aufgabe überlassen könnt. Schaltet ein Teil ab und seht, was passiert."
     task: "Auftrag: ein Cluster-Upgrade vorbereiten"
     ok:
       {
@@ -174,31 +174,37 @@ home:
       - {
           name: Kontext,
           text: "Eure Doku, Regeln und Eigenheiten",
+          log: "Runbook und Versionshinweise gelesen",
           fail: "Der Agent weiß nicht, dass ein Dienst noch an der alten API hängt, und stuft das Upgrade als harmlos ein.",
         }
       - {
           name: Werkzeuge,
           text: "Zugriff auf Cluster, Git, Tickets und Mail",
+          log: "Veraltete APIs im Cluster gefunden",
           fail: "Der Agent beschreibt überzeugend, wie man das Upgrade testen würde. Getestet hat er nichts.",
         }
       - {
           name: Rechte,
-          text: Was er darf und was nicht,
+          text: Was der Agent darf und was nicht,
+          log: "In Staging gearbeitet, Produktion gesperrt",
           fail: "Der Agent könnte auch gleich in der Produktion loslegen. Das sollte er nicht können.",
         }
       - {
           name: Prüfungen,
           text: Tests für jedes Ergebnis,
+          log: "Alle Dienste nach dem Upgrade getestet",
           fail: "Ein Dienst startet nach dem Upgrade nicht mehr. Der Agent meldet trotzdem Vollzug.",
         }
       - {
           name: Freigabe,
           text: Ein Mensch hat das letzte Wort,
+          log: "Freigabe für die Produktion angefragt",
           fail: "Das Upgrade läuft am Freitagabend los, bevor jemand darauf geschaut hat.",
         }
       - {
           name: Protokoll,
           text: Jeder Schritt nachvollziehbar,
+          log: "Jeden Schritt aufgezeichnet",
           fail: "Am Morgen stimmt etwas nicht, und niemand kann sagen, was sich geändert hat.",
         }
 
@@ -208,27 +214,31 @@ home:
     items:
       - {
           name: AIFred,
-          text: "Beantwortet Projektanfragen für Freelancer, passend zu Skills, Verfügbarkeit und Stundensatz.",
+          text: "Schreibt für Freelancer Antworten auf Projektanfragen, passend zu Skills, Verfügbarkeit und Stundensatz.",
           kind: Produkt,
           path: projects/aifred,
+          drawing: aifred,
         }
       - {
           name: CRBN AI,
           text: "Wissensbots, die Fragen aus Euren eigenen Dokumenten beantworten.",
           kind: Produkt,
           url: "https://crbnai.com",
+          drawing: crbn,
         }
       - {
           name: Configarr,
           text: "Hält Sonarr und Radarr mit den TRaSH Guides synchron. Über 600 Sterne auf GitHub.",
           kind: Open Source,
           path: projects/configarr,
+          drawing: configarr,
         }
       - {
           name: Travo,
           text: "Weboberfläche für OpenWrt-Reiserouter: Hotel-WLAN, VPN und Werbeblocker vom Handy aus.",
           kind: Open Source,
           post: 2026-03-29-travo-openwrt-travel-router-ui,
+          drawing: travo,
         }
 
   founders:
@@ -247,7 +257,7 @@ home:
       - {
           name: Eduard Marbach,
           image: images/pages/home/eddi.png,
-          text: "Technik begeistert mich seit jeher, und ich lerne ständig dazu.",
+          text: "Zurzeit berate ich vor allem zu Kubernetes und AWS. Technik begeistert mich schon immer, und ausgelernt habe ich noch lange nicht.",
           github: BlackDark,
           linkedin: eduard-marbach-716445134,
           homepage: "https://eduard-marbach.de",
@@ -268,14 +278,17 @@ home:
         a: "Das legen wir gemeinsam fest, bevor die erste Zeile Code entsteht: welche Daten ein Agent sehen darf, welches Modell sie verarbeitet und in welcher Cloud oder auf welchen Servern das passiert."
       - q: Mit welchen Modellen arbeitet Ihr?
         a: "Mit dem, das zur Aufgabe passt. Wir sind an keinen Anbieter gebunden, und ein gutes Harness lässt den Wechsel jederzeit zu."
-      - q: Womit fangen wir am besten an?
-        a: "Mit dem, was Euch gerade am meisten Zeit kostet: ein wackliges Deployment, eine überfällige Migration oder ein Ablauf, der sich ständig wiederholt. Im Erstgespräch schauen wir es uns an und sagen auch, wenn ein einfaches Skript genügt."
 
   contact:
     title: Woran sitzt Ihr gerade?
     text: "Ein Satz zu Eurem Cluster, Eurer Cloud oder Eurer KI-Idee genügt. Das Erstgespräch ist kostenlos und unverbindlich."
     label: Worum geht es?
-    placeholder: "zum Beispiel: Kubernetes-Upgrade ohne Ausfall"
+    placeholder: "zum Beispiel: Wir schieben unser Kubernetes-Upgrade seit Monaten vor uns her."
     button: Als E-Mail öffnen
     subject: Anfrage über raydak.de
     direct: Oder direkt an
+    copy: Adresse kopieren
+    copied: Kopiert
+    start:
+      title: Womit fangen wir am besten an?
+      text: "Mit dem, was Euch gerade am meisten Zeit kostet: ein wackliges Deployment, eine überfällige Migration oder ein Ablauf, der sich ständig wiederholt. Im Erstgespräch schauen wir es uns an und sagen auch, wenn ein einfaches Skript genügt."

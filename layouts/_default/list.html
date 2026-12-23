@@ -30,18 +30,8 @@
               <h2>{{ .Title }}</h2>
               <p>{{ .Params.summary | default .Description }}</p>
             </div>
-            {{ with .Params.featured_image }}
-              {{ with resources.Get (strings.TrimPrefix "../assets/" .) }}
-                {{ $size := cond (gt .Width .Height) "384x288" "384x384" }}
-                {{ $thumb := .Process (printf "fill %s webp q80" $size) }}
-                <img
-                  src="{{ $thumb.RelPermalink }}"
-                  width="{{ $thumb.Width }}"
-                  height="{{ $thumb.Height }}"
-                  alt=""
-                  loading="lazy"
-                />
-              {{ end }}
+            {{ with .Params.drawing }}
+              <div class="tile">{{ partial "drawing.html" . }}</div>
             {{ end }}
           </a>
         </li>

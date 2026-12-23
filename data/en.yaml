@@ -4,13 +4,12 @@ ui:
   menu: Menu
   nav:
     - { name: Services, home: services }
-    - { name: Cloud, home: cloud }
-    - { name: AI agents, home: harness }
     - { name: Projects, path: projects }
+    - { name: About us, home: team }
     - { name: Blog, path: blog }
   switch: { code: DE, label: Deutsche Version }
-  cta: Free first call
-  imprint: { name: Legal notice, path: legal-notice }
+  cta: Free intro call
+  imprint: { name: Legal notice and privacy, path: legal-notice }
   credits: Credits
   footer: Cloud, Kubernetes and AI agents from Stuttgart, Germany.
   minutes: min read
@@ -21,7 +20,7 @@ ui:
   newer: Newer articles
   end:
     title: Working on something similar?
-    text: Tell us what you're stuck on. The first call is free.
+    text: Tell us what you're stuck on. The intro call is free.
   notfound:
     title: Nobody left a light on here.
     text: This page doesn't exist, or it moved out. Someone's still awake on the home page.
@@ -29,16 +28,15 @@ ui:
 
 home:
   title: Kubernetes, AWS and AI agents from Stuttgart
-  description: raydak plans, builds and runs cloud platforms on Kubernetes and AWS, plus the AI agents and automation on top. The first call is free.
+  description: raydak plans, builds and runs cloud platforms on Kubernetes and AWS, plus the AI agents and automation on top. The intro call is free.
   hero:
     title: ["Cloud that holds up.", "AI agents that pitch in."]
-    text: "We advise, build and operate: Kubernetes, AWS and DevOps underneath, AI agents and automation on top. Based in Stuttgart, working with teams anywhere."
-    primary: Book a free first call
+    text: "We plan, build and run platforms on Kubernetes and AWS, plus the AI agents and automation that take work off your team."
+    primary: Ask for a free intro call
     secondary: What we do
 
   runs:
-    label: Choose a sample run
-    sample: Sample run
+    label: Sample runs
     approve: Approve
     context: Context
     tools: Tools
@@ -60,7 +58,7 @@ home:
           - [Broke down the last 30 days of spending, 9:02 pm]
           - [Found unused volumes and snapshots, 9:20 pm]
           - [Compared instance sizes with actual load, 9:55 pm]
-          - [Wrote and checked a Terraform plan, 10:30 pm]
+          - [Generated and checked a Terraform plan, 10:30 pm]
         ask: Approve the Terraform plan
         done: Plan approved
         context: "Cost reports, Terraform code"
@@ -80,20 +78,21 @@ home:
       - name: Invoices
         steps:
           - [Pulled 34 supplier invoices from the inbox, 9:04 pm]
-          - [Matched them with orders and delivery notes, 9:19 pm]
+          - [Matched them against orders and delivery notes, 9:19 pm]
           - ["Found two mismatches, attached the evidence", 10:40 pm]
           - [Prepared 32 entries, 11:05 pm]
         ask: "Approve 32 entries, look into 2 invoices"
         done: "32 posted, 2 are waiting for you"
         context: "Orders, delivery notes, framework agreements"
         tools: "Read the inbox and ERP, prepare entries"
-        rights: Posting only after approval
+        rights: Entries posted only after approval
 
   services:
     title: "Two specialties, one team"
     text: AI only earns its keep when the platform underneath holds up. That's why we do both.
     groups:
       - name: Cloud and platform
+        more: { text: Our platform work, home: cloud }
         items:
           - {
               name: Kubernetes,
@@ -105,13 +104,14 @@ home:
             }
           - {
               name: Infrastructure as code,
-              text: "Terraform or Pulumi, easy to follow and repeat",
+              text: "Terraform or Pulumi, traceable and repeatable",
             }
           - {
               name: DevOps and CI/CD,
               text: "From commit to production, no manual steps",
             }
       - name: AI and automation
+        more: { text: Try the harness, home: harness }
         items:
           - {
               name: AI agents,
@@ -123,7 +123,7 @@ home:
             }
           - {
               name: Workshops,
-              text: "ChatGPT, Claude, Copilot and Cursor, practiced on real tasks",
+              text: "Hands-on with ChatGPT, Claude, Copilot and Cursor on real tasks",
             }
           - {
               name: AI strategy,
@@ -131,7 +131,7 @@ home:
             }
 
   cloud:
-    title: "Kubernetes and AWS, until the nights stay quiet"
+    title: "Kubernetes and AWS for quiet nights"
     text: "We start wherever you are today, and if you like, we stay until your team is ready to run it alone."
     layers:
       - {
@@ -161,8 +161,8 @@ home:
         }
 
   harness:
-    title: [You can swap the model., Not the harness.]
-    text: "We give agents the same footing as any other software in production: permissions, tests, logs. Switch a part off and see what happens."
+    title: [Models change., The harness stays.]
+    text: "The harness is everything around the model. It turns a clever chatbot into an agent you can hand a job to. Switch a part off and see what happens."
     task: "The job: prepare a cluster upgrade"
     ok:
       {
@@ -174,31 +174,37 @@ home:
       - {
           name: Context,
           text: "Your docs, rules and quirks",
+          log: "Read the runbook and release notes",
           fail: "The agent has no idea that one service still relies on the old API, and rates the upgrade as harmless.",
         }
       - {
           name: Tools,
           text: "Access to the cluster, Git, tickets and mail",
+          log: "Found deprecated APIs in the cluster",
           fail: "The agent explains beautifully how one might test the upgrade. It hasn't tested anything.",
         }
       - {
           name: Permissions,
-          text: What it may and may not do,
+          text: What the agent may and may not do,
+          log: "Worked in staging, production locked",
           fail: "The agent could go straight to production. It shouldn't be able to.",
         }
       - {
           name: Checks,
           text: Tests for every result,
+          log: "Tested every service after the upgrade",
           fail: "One service won't start after the upgrade. The agent reports success anyway.",
         }
       - {
           name: Approval,
           text: A human has the last word,
+          log: "Asked for approval to go to production",
           fail: "The upgrade kicks off on a Friday night, before anyone has looked at it.",
         }
       - {
           name: Logs,
           text: Every step on record,
+          log: "Recorded every step",
           fail: "Something's off in the morning, and nobody can say what changed.",
         }
 
@@ -208,27 +214,31 @@ home:
     items:
       - {
           name: AIFred,
-          text: "Answers project requests for freelancers, matched to their skills, availability and rate.",
+          text: "Writes replies to project inquiries for freelancers, based on their skills, availability and rate.",
           kind: Product,
           path: projects/aifred,
+          drawing: aifred,
         }
       - {
           name: CRBN AI,
           text: "Knowledge bots that answer questions from your own documents.",
           kind: Product,
           url: "https://crbnai.com",
+          drawing: crbn,
         }
       - {
           name: Configarr,
           text: "Keeps Sonarr and Radarr in sync with the TRaSH Guides. More than 600 stars on GitHub.",
           kind: Open source,
           path: projects/configarr,
+          drawing: configarr,
         }
       - {
           name: Travo,
-          text: "A web UI for OpenWrt travel routers: hotel WiFi, VPN and ad blocking from your phone.",
+          text: "A web UI for OpenWrt travel routers: hotel Wi-Fi, VPN and ad blocking from your phone.",
           kind: Open source,
           post: 2026-03-29-travo-openwrt-travel-router-ui,
+          drawing: travo,
         }
 
   founders:
@@ -247,7 +257,7 @@ home:
       - {
           name: Eduard Marbach,
           image: images/pages/home/eddi.png,
-          text: "I've been into technology for as long as I can remember, and I never stop learning.",
+          text: "Right now I mostly consult on Kubernetes and AWS. I've been into technology for as long as I can remember, and I'm still learning.",
           github: BlackDark,
           linkedin: eduard-marbach-716445134,
           homepage: "https://eduard-marbach.de",
@@ -268,14 +278,17 @@ home:
         a: "We settle that together before the first line of code: which data an agent may see, which model processes it, and in which cloud or on which servers that happens."
       - q: Which models do you work with?
         a: "Whichever fits the job. We aren't tied to a vendor, and a good harness lets you switch at any time."
-      - q: What's a good place to start?
-        a: "Whatever costs you the most time right now: a shaky deployment, an overdue migration, or a task that keeps coming back. We'll look at it in the first call, and we'll say so if a simple script is enough."
 
   contact:
     title: What are you working on?
-    text: "One sentence about your cluster, your cloud or your AI idea is enough. The first call is free, no strings attached."
+    text: "One sentence about your cluster, your cloud or your AI idea is enough. The intro call is free and commits you to nothing."
     label: What's it about?
-    placeholder: "for example: a Kubernetes upgrade without downtime"
+    placeholder: "for example: We've been putting off our Kubernetes upgrade for months."
     button: Open as email
     subject: Inquiry via raydak.de
     direct: Or write to
+    copy: Copy address
+    copied: Copied
+    start:
+      title: What's a good place to start?
+      text: "Whatever costs you the most time right now: a shaky deployment, an overdue migration, or a task that keeps coming back. We'll look at it in the intro call, and we'll say so if a simple script is enough."

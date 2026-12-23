@@ -41,7 +41,7 @@
         {{ range site.Params.socialmedia }}
           <li>
             <a href="{{ .link }}" rel="me noopener"
-              >{{ partial "icon.html" .icon }}{{ .title }}</a
+              >{{ partial "icon.html" .icon }}<span>{{ .title }}</span></a
             >
           </li>
         {{ end }}

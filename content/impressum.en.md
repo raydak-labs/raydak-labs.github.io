@@ -1,5 +1,5 @@
 ---
-title: Legal notice
+title: Legal notice and privacy
 date: 2023-01-19T03:10:36.000Z
 description: Legal notice of raydak GmbH, Stuttgart, Germany.
 url: /en/legal-notice/

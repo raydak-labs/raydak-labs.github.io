@@ -4,32 +4,38 @@
   <canvas id="smoke" aria-hidden="true"></canvas>
 
   <section class="hero">
-    <div class="evening"></div>
-    <div class="wrap">
-      <h1>{{ range $h.hero.title }}<span>{{ . | safeHTML }}</span>{{ end }}</h1>
-      <p class="lead">{{ $h.hero.text }}</p>
-      <div class="actions">
-        <a class="btn btn-light" href="#contact">{{ $h.hero.primary }}</a>
-        <a class="btn btn-glass" href="#services">{{ $h.hero.secondary }}</a>
+    <div class="evening">
+      <div class="wrap">
+        <h1>
+          {{ range $h.hero.title }}<span>{{ . | safeHTML }}</span>{{ end }}
+        </h1>
+        <p class="lead">{{ $h.hero.text }}</p>
+        <div class="actions">
+          <a class="btn btn-light" href="#contact">{{ $h.hero.primary }}</a>
+          <a class="btn btn-glass" href="#services">{{ $h.hero.secondary }}</a>
+        </div>
       </div>
+      {{ partial "skyline.html" . }}
     </div>
-    {{ partial "skyline.html" . }}
     {{ with $h.runs }}
       {{ $runs := . }}
       <div class="wrap">
         <div class="runs card">
-          <div class="tabs" role="tablist" aria-label="{{ .label }}">
-            {{ range $i, $run := .items }}
-              <button
-                role="tab"
-                id="tab-{{ $i }}"
-                aria-controls="run-{{ $i }}"
-                aria-selected="{{ eq $i 0 }}"
-                {{ if $i }}tabindex="-1"{{ end }}
-              >
-                {{ .name }}
-              </button>
-            {{ end }}
+          <div class="tabs">
+            <p id="runs">{{ .label }}</p>
+            <div role="tablist" aria-labelledby="runs">
+              {{ range $i, $run := .items }}
+                <button
+                  role="tab"
+                  id="tab-{{ $i }}"
+                  aria-controls="run-{{ $i }}"
+                  aria-selected="{{ eq $i 0 }}"
+                  {{ if $i }}tabindex="-1"{{ end }}
+                >
+                  {{ .name }}
+                </button>
+              {{ end }}
+            </div>
           </div>
           {{ range $i, $run := .items }}
             <div
@@ -40,9 +46,6 @@
               {{ if $i }}hidden{{ end }}
             >
               <div>
-                <p class="run-head">
-                  <b>{{ .name }}</b> <span>{{ $runs.sample }}</span>
-                </p>
                 <ol>
                   {{ range .steps }}
                     <li>
@@ -88,6 +91,11 @@
                   <li><b>{{ .name }}</b> {{ .text }}</li>
                 {{ end }}
               </ul>
+              <a
+                class="more"
+                href="{{ partial "nav-url.html" (dict "home" $l.home "item" .more) }}"
+                >{{ .more.text }}</a
+              >
             </div>
           {{ end }}
         </div>
@@ -96,18 +104,24 @@
   {{ end }}
 
   {{ with $h.cloud }}
-    <section id="cloud">
+    <section id="cloud" class="night">
       <div class="wrap">
         <h2>{{ .title }}</h2>
         <p class="lead">{{ .text }}</p>
-        <ul class="sheet">
-          {{ range .layers }}
-            <li>
-              <b>{{ .name }}</b><span>{{ .text }}</span><em>{{ .tools }}</em>
-            </li>
-          {{ end }}
-        </ul>
+        <div class="layers">
+          {{ partial "stack.html" . }}
+          <ul>
+            {{ range .layers }}
+              <li>
+                <b>{{ .name }}</b>
+                <span>{{ .text }}</span>
+                <small>{{ .tools }}</small>
+              </li>
+            {{ end }}
+          </ul>
+        </div>
       </div>
+      {{ partial "hill.html" . }}
     </section>
   {{ end }}
 
@@ -134,14 +148,18 @@
               </label>
             {{ end }}
           </fieldset>
-          <div
-            class="outcome card"
-            role="status"
-            data-title="{{ .ok.title }}"
-            data-text="{{ .ok.text }}"
-          >
+          <div class="outcome card">
             <small>{{ .task }}</small>
-            <p><b>{{ .ok.title }}</b> <span>{{ .ok.text }}</span></p>
+            <p
+              role="status"
+              data-title="{{ .ok.title }}"
+              data-text="{{ .ok.text }}"
+            >
+              <b>{{ .ok.title }}</b> <span>{{ .ok.text }}</span>
+            </p>
+            <ol aria-hidden="true">
+              {{ range .parts }}<li>{{ .log }}</li>{{ end }}
+            </ol>
           </div>
         </div>
       </div>
@@ -202,23 +220,30 @@
       <div class="wrap">
         <h2>{{ .title }}</h2>
         <p class="lead">{{ .text }}</p>
-        <ul class="sheet">
+        <ul class="works">
           {{ range .items }}
             {{ $url := .url }}
             {{ with .path }}{{ $url = printf "%s%s/" $l.home . }}{{ end }}
             {{ with .post }}
-              {{ $url = (index hugo.Sites.Default.RegularPages.ByDate.Reverse 0).RelPermalink }}{{ with hugo.Sites.Default.GetPage (printf "/blog/%s" .) }}
+              {{ with hugo.Sites.Default.GetPage (printf "/blog/%s" .) }}
                 {{ $url = .RelPermalink }}
               {{ end }}
             {{ end }}
             <li>
-              <a href="{{ $url }}"
-                ><b>{{ .name }}</b><span>{{ .text }}</span
-                ><em>{{ .kind }}</em></a
-              >
+              <a class="card" href="{{ $url }}">
+                <div class="tile">{{ partial "drawing.html" .drawing }}</div>
+                <div>
+                  <h3>{{ .name }}</h3>
+                  <p>{{ .text }}</p>
+                  <small>{{ .kind }}</small>
+                </div>
+              </a>
             </li>
           {{ end }}
         </ul>
+        <a class="more" href="{{ $l.home }}projects/"
+          >{{ $l.t.ui.all_projects }}</a
+        >
       </div>
     </section>
   {{ end }}
@@ -263,26 +288,39 @@
   {{ with $h.contact }}
     <section class="contact evening" id="contact">
       <div class="wrap">
-        <h2>{{ .title }}</h2>
-        <p class="lead">{{ .text }}</p>
-        <form action="mailto:{{ site.Params.email }}" method="get">
-          <input type="hidden" name="subject" value="{{ .subject }}" />
-          <label for="wish">{{ .label }}</label>
-          <div>
-            <input
+        <div>
+          <h2>{{ .title }}</h2>
+          <p class="lead">{{ .text }}</p>
+          <form action="mailto:{{ site.Params.email }}" method="get">
+            <input type="hidden" name="subject" value="{{ .subject }}" />
+            <label for="wish">{{ .label }}</label>
+            <textarea
               id="wish"
               name="body"
-              type="text"
+              rows="3"
               placeholder="{{ .placeholder }}"
               autocomplete="off"
-            />
+            ></textarea>
             <button class="btn">{{ .button }}</button>
-          </div>
-        </form>
-        <p class="direct">
-          {{ .direct }}
-          <a href="mailto:{{ site.Params.email }}">{{ site.Params.email }}</a>
-        </p>
+          </form>
+          <p class="direct">
+            {{ .direct }}
+            <a href="mailto:{{ site.Params.email }}">{{ site.Params.email }}</a>
+            <button
+              type="button"
+              class="copy"
+              data-copy="{{ site.Params.email }}"
+              data-done="{{ .copied }}"
+              hidden
+            >
+              {{ .copy }}
+            </button>
+          </p>
+        </div>
+        <div class="start">
+          <h3>{{ .start.title }}</h3>
+          <p>{{ .start.text }}</p>
+        </div>
       </div>
       {{ partial "skyline.html" . }}
     </section>

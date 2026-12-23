@@ -1,6 +1,7 @@
 ---
 title: "xVOWL: making ontologies visible"
 summary: "xVOWL is our attempt to show ontologies more clearly than WebVOWL and LDVOWL do."
+drawing: xvowl
 date: 2024-09-08
 page_link: https://xvowl.raydak.de
 ---

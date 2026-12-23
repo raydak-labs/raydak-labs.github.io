@@ -1,0 +1,61 @@
+{{/* Line drawings of the projects, in the style of the skyline. */}}
+<svg
+  class="drawing"
+  viewBox="0 0 320 180"
+  preserveAspectRatio="xMidYMax slice"
+  aria-hidden="true"
+>
+  <path class="ground" d="M0 158q46 -13 98 -7t104 -3t118 -8V180H0Z" />
+  {{ if eq . "aifred" }}
+    <path
+      d="M98 48h124a8 8 0 0 1 8 8v78a8 8 0 0 1 -8 8H98a8 8 0 0 1 -8 -8V56a8 8 0 0 1 8 -8Z"
+    />
+    <path class="open" d="m92 52 60 47q8 6 16 0l60 -47M112 122h42M112 110h24" />
+    <path
+      class="fill"
+      d="m160 72 -25 -13q-4 -1 -4 3v24q0 4 4 3l25 -13 25 13q4 1 4 -3V62q0 -4 -4 -3Z"
+    />
+    <circle class="fill" cx="160" cy="74" r="6" />
+  {{ else if eq . "crbn" }}
+    <path
+      d="M108 34h58l22 22v84a6 6 0 0 1 -6 6h-74a6 6 0 0 1 -6 -6V40a6 6 0 0 1 6 -6Z"
+    />
+    <path
+      class="open"
+      d="M166 34v16a6 6 0 0 0 6 6h16M118 74h44M118 90h30M118 106h36M118 122h26"
+    />
+    <path
+      class="fill"
+      d="M172 66h52a10 10 0 0 1 10 10v30a10 10 0 0 1 -10 10h-28l-16 14v-14h-8a10 10 0 0 1 -10 -10V76a10 10 0 0 1 10 -10Z"
+    />
+    <path class="open dark" d="m184 92 9 9 19 -20" />
+  {{ else if eq . "configarr" }}
+    <path
+      d="M92 38h136a8 8 0 0 1 8 8v88a8 8 0 0 1 -8 8H92a8 8 0 0 1 -8 -8V46a8 8 0 0 1 8 -8Z"
+    />
+    <path class="open" d="M104 64h112M104 90h112M104 116h112" />
+    <circle class="fill" cx="186" cy="64" r="9" />
+    <circle class="fill" cx="132" cy="90" r="9" />
+    <circle class="fill" cx="166" cy="116" r="9" />
+  {{ else if eq . "travo" }}
+    <path
+      d="M96 104h128a8 8 0 0 1 8 8v24a8 8 0 0 1 -8 8H96a8 8 0 0 1 -8 -8v-24a8 8 0 0 1 8 -8Z"
+    />
+    <path
+      class="open"
+      d="M108 104 98 52M212 104l10 -52M134 82a37 37 0 0 1 52 0M145 93a21 21 0 0 1 30 0M122 70a54 54 0 0 1 76 0M150 124h62"
+    />
+    <circle class="fill" cx="108" cy="124" r="5" />
+    <circle class="fill" cx="126" cy="124" r="5" />
+  {{ else if eq . "xvowl" }}
+    <path
+      class="open"
+      d="m112 62 58 28 50 -40M170 90l-46 38M170 90l54 30M112 62l12 66"
+    />
+    <circle cx="112" cy="62" r="15" />
+    <circle class="fill" cx="170" cy="90" r="19" />
+    <circle cx="220" cy="50" r="12" />
+    <circle cx="124" cy="128" r="12" />
+    <circle cx="224" cy="120" r="15" />
+  {{ end }}
+</svg>

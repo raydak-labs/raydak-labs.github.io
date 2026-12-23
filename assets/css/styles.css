@@ -304,6 +304,10 @@
       color: var(--ink);
       --focus: var(--accent);
     }
+    #menu::backdrop {
+      top: 4.25rem;
+      background: #10112e99;
+    }
     #menu a {
       display: flex;
       min-height: 3.1rem;
@@ -341,7 +345,7 @@
     height: auto;
   }
   .skyline-hill {
-    fill: var(--hill, none);
+    fill: var(--hill, var(--page));
   }
   .skyline-line {
     fill: none;
@@ -351,40 +355,60 @@
     stroke-linejoin: round;
     vector-effect: non-scaling-stroke;
   }
+  .hill {
+    display: block;
+    width: 100%;
+    min-width: 40rem;
+    height: auto;
+    margin-bottom: -1px;
+  }
+
+  /* The hills end these bands. Without the gap, a hairline of sky shows below them. */
+  :is(.hero > .evening, .page-head, .night) {
+    background-size: 100% calc(100% - 3px);
+    background-repeat: no-repeat;
+  }
+
+  /* A dark section in both colour schemes */
+  .night {
+    background: linear-gradient(#10112e, #25266a 70%, #4b45a0);
+    color: #fff;
+    overflow-x: clip;
+    --ink: #fff;
+    --soft: #cfd0f0;
+    --line: #ffffff26;
+    --focus: #fff;
+  }
 
   .hero {
-    overflow-x: clip;
     color: #fff;
   }
   main > .hero {
-    padding-top: clamp(7.5rem, 17vh, 12rem);
+    padding-top: 0;
   }
   .hero > .evening {
-    position: absolute;
-    inset: 0 0 13rem;
-  }
-  .hero > .wrap:first-of-type,
-  .hero h1,
-  .hero .lead {
+    padding-top: clamp(7rem, 14.5vh, 10rem);
+    overflow-x: clip;
     text-align: center;
   }
   .hero h1 span {
     display: block;
   }
   .hero .lead {
+    max-width: 60ch;
     margin-inline: auto;
     font-size: 1.19rem;
     text-wrap: balance;
-    --focus: #fff;
   }
-  .hero > .wrap > .actions {
+  .hero .actions {
     justify-content: center;
-    --focus: #fff;
   }
   .hero .skyline {
-    position: relative;
-    margin-top: -0.5rem;
-    margin-bottom: clamp(-3rem, -3vw, -1.5rem);
+    margin-top: -1.5rem;
+    margin-bottom: -1px;
+  }
+  .hero > .wrap {
+    margin-top: max(-2.4vw, -2.6rem);
   }
 
   /* Sample runs */
@@ -397,11 +421,18 @@
     --focus: var(--accent);
   }
   .tabs {
-    display: flex;
-    flex-direction: column;
-    gap: 0.2rem;
     padding: 1.1rem;
     background: var(--quiet);
+  }
+  .tabs p {
+    margin-bottom: 0.5rem;
+    padding-inline: 0.85rem;
+    font-size: 0.94rem;
+    color: var(--soft);
+  }
+  .tabs > div {
+    display: grid;
+    gap: 0.2rem;
   }
   .tabs button {
     min-height: 2.75rem;
@@ -445,15 +476,8 @@
   .run dd + dt {
     margin-top: 0.9rem;
   }
-  .run-head {
-    display: flex;
-    justify-content: space-between;
-    gap: 1rem;
-    margin-bottom: 0.6rem;
-    color: var(--soft);
-  }
-  .run-head b {
-    color: var(--ink);
+  .run li:first-child {
+    padding-top: 0.1rem;
   }
   .run li {
     display: grid;
@@ -484,8 +508,8 @@
     align-items: center;
     justify-content: space-between;
     gap: 0.75rem;
-    min-height: 4.5rem;
-    margin-top: 0.75rem;
+    min-height: 4.25rem;
+    margin-top: 0.7rem;
     padding: 0.8rem 1rem;
     border-radius: 0.75rem;
     background: var(--tint);
@@ -528,43 +552,158 @@
     border-top: 1px solid var(--line);
     color: var(--soft);
   }
+  .groups .more {
+    margin-top: 0.4rem;
+  }
   .groups b {
     display: block;
     color: var(--ink);
   }
 
-  .sheet {
-    margin-top: 2.75rem;
-    border-radius: 1rem;
-    overflow: hidden;
-    background: var(--card);
-    box-shadow: var(--shadow);
+  /* Platform layers */
+  main > .night {
+    margin-top: clamp(5rem, 10vw, 8.75rem);
   }
-  .sheet li:not(:first-child) {
-    border-top: 1px solid var(--line);
-  }
-  .sheet li:not(:has(a)),
-  .sheet a {
+  .layers {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr) minmax(0, 1fr);
-    gap: 0.15rem 1.75rem;
-    align-items: baseline;
-    padding: 1.15rem 1.6rem;
+    grid-template-columns: 25rem minmax(0, 1fr);
+    margin-top: 1rem;
   }
-  .sheet span {
+  .layers ul {
+    margin-top: 8.125rem;
+  }
+  .layers li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 14rem;
+    column-gap: 2rem;
+    align-content: center;
+    height: 5.5rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .layers li:last-child {
+    border: 0;
+  }
+  .layers b {
+    font-size: 1.2rem;
+    letter-spacing: -0.015em;
+  }
+  .layers :is(span, small) {
     color: var(--soft);
   }
-  .sheet em {
-    font-style: normal;
+  .layers small {
+    grid-area: 1 / 2 / 3 / 3;
+    align-self: center;
+    font-size: 1rem;
     text-align: right;
+  }
+  .stack {
+    width: 25rem;
+    height: 37.5rem;
+    overflow: visible;
+  }
+  .stack path {
+    vector-effect: non-scaling-stroke;
+    stroke: #fff;
+    stroke-width: 1.3;
+    stroke-linejoin: round;
+  }
+  .stack .plate {
+    fill: #2b2c78;
+    transition: fill 0.2s;
+  }
+  .stack .town {
+    fill: #10112e;
+  }
+  .stack .open,
+  .stack .leader {
+    fill: none;
+  }
+  .stack g .open {
+    stroke-opacity: 0.6;
+  }
+  .stack .leader {
+    stroke-opacity: 0.3;
+  }
+  .layers:has(li:nth-child(1):hover) g:nth-child(5) .plate,
+  .layers:has(li:nth-child(2):hover) g:nth-child(4) .plate,
+  .layers:has(li:nth-child(3):hover) g:nth-child(3) .plate,
+  .layers:has(li:nth-child(4):hover) g:nth-child(2) .plate,
+  .layers:has(li:nth-child(5):hover) g:nth-child(1) .plate {
+    fill: #6a5cc4;
+  }
+
+  /* Project drawings */
+  .tile {
+    display: grid;
+    overflow: hidden;
+    background: linear-gradient(#1c1d52, #5a50b8 62%, #c98bb4);
+  }
+  .drawing {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  .drawing :is(path, circle) {
+    fill: #ffffff1f;
+    stroke: #fff;
+    stroke-width: 1.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+  }
+  .drawing .open {
+    fill: none;
+  }
+  .drawing .fill {
+    fill: #fff;
+  }
+  .drawing .dark {
+    stroke: #3a3890;
+    stroke-width: 2;
+  }
+  .drawing .ground {
+    fill: #10112e;
+    stroke-opacity: 0.85;
+  }
+  .works {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+    margin: 2.75rem 0 1rem;
+  }
+  .works a {
+    display: grid;
+    height: 100%;
+    overflow: hidden;
+    grid-template-rows: auto 1fr;
+  }
+  .works a > div:last-child {
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    gap: 0.4rem;
+    padding: 1.4rem 1.6rem 1.5rem;
+  }
+  .works .tile {
+    aspect-ratio: 2.1;
+  }
+  .works :is(p, small) {
+    font-size: 1rem;
+    color: var(--soft);
+  }
+  .works a:hover h3 {
     color: var(--accent);
   }
-  .sheet a:hover {
-    background: var(--tint);
-  }
-  .sheet a:focus-visible {
-    outline-offset: -3px;
+  .works a:focus-visible {
     border-radius: 1rem;
+  }
+  @media (width >= 60rem) {
+    .works li:nth-child(n + 3) a {
+      grid-template: auto / 13rem minmax(0, 1fr);
+    }
+    .works li:nth-child(n + 3) .tile {
+      aspect-ratio: auto;
+      min-height: 100%;
+    }
   }
 
   /* Harness */
@@ -572,7 +711,6 @@
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: clamp(2rem, 6vw, 5.5rem);
-    align-items: start;
     margin-top: 2.75rem;
   }
   .harness label {
@@ -623,9 +761,8 @@
     transform: translateX(1.125rem);
   }
   .outcome {
-    position: sticky;
-    top: 6rem;
-    min-height: 15rem;
+    display: flex;
+    flex-direction: column;
     padding: 1.75rem;
   }
   .outcome p {
@@ -637,8 +774,48 @@
   .outcome b {
     color: var(--accent);
   }
-  .outcome[data-broken] b {
+  .outcome [data-broken] b {
     color: var(--alert);
+  }
+  .outcome ol {
+    margin-top: auto;
+    padding-top: 1.5rem;
+  }
+  .outcome li {
+    position: relative;
+    padding: 0.45rem 0 0.45rem 1.9rem;
+    color: var(--soft);
+  }
+  .outcome li::before,
+  .outcome li::after {
+    content: "";
+    position: absolute;
+    top: 1rem;
+    left: 0.25rem;
+    width: 0.75rem;
+    height: 0.4rem;
+    border: solid var(--accent);
+    border-width: 0 0 2px 2px;
+    transform: rotate(-48deg);
+  }
+  .outcome li::after {
+    content: none;
+  }
+  .outcome [data-off] {
+    color: var(--alert);
+    text-decoration: line-through;
+  }
+  .outcome [data-off]::before,
+  .outcome [data-off]::after {
+    content: "";
+    top: 1.15rem;
+    height: 0;
+    border-color: var(--alert);
+    border-width: 0 0 2px;
+    transform: rotate(-45deg);
+  }
+  .outcome [data-off]::after {
+    transform: rotate(45deg);
   }
 
   /* Team */
@@ -654,12 +831,17 @@
     display: grid;
     grid-template-columns: 9rem minmax(0, 1fr);
     gap: 1.6rem;
-    align-items: center;
+    align-items: start;
   }
   .founders img {
     width: 100%;
     height: auto;
     border-radius: 50%;
+  }
+  .groups li,
+  .layers span,
+  .harness small {
+    text-wrap: pretty;
   }
   .role {
     color: var(--soft);
@@ -766,8 +948,13 @@
     overflow-x: clip;
     --hill: var(--night);
   }
+  .contact .wrap {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    gap: 3rem clamp(2.5rem, 8vw, 7rem);
+    align-items: end;
+  }
   .contact form {
-    max-width: 44rem;
     margin-top: 2rem;
   }
   .contact label {
@@ -775,23 +962,37 @@
     margin-bottom: 0.55rem;
     font-weight: 550;
   }
-  .contact form div {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.625rem;
-  }
-  .contact input[type="text"] {
-    flex: 1 1 20rem;
-    min-width: 0;
-    min-height: 3.25rem;
-    padding: 0.4rem 1.35rem;
-    border-radius: 99px;
+  .contact textarea {
+    display: block;
+    width: 100%;
+    margin-bottom: 0.9rem;
+    padding: 0.9rem 1.2rem;
+    border-radius: 1rem;
     background: #fff;
     color: #14142b;
+    resize: vertical;
   }
-  .contact input::placeholder {
+  .contact textarea::placeholder {
     color: #62637c;
     opacity: 1;
+  }
+  .start {
+    padding-bottom: 0.7rem;
+  }
+  .start p {
+    margin-top: 0.6rem;
+    color: #e6e6ff;
+  }
+  .copy {
+    min-height: 2.75rem;
+    margin-left: 0.75rem;
+    font-weight: 550;
+    color: #e6e6ff;
+    cursor: pointer;
+  }
+  .copy:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.3em;
   }
   .contact .btn {
     min-height: 3.25rem;
@@ -871,8 +1072,15 @@
 
   /* Blog, projects, legal pages */
   .page-head {
-    padding: 8.5rem 0 clamp(2.75rem, 5vw, 4rem);
-    background: linear-gradient(#10112e, #25266a 70%, #3d3a90);
+    padding-top: 8.5rem;
+    overflow-x: clip;
+    background: linear-gradient(#10112e, #25266a 45%, #5a50b8 82%, #a874b6);
+  }
+  .page-head .wrap {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 2rem 4rem;
+    align-items: end;
   }
   .page-head h1 {
     max-width: 26ch;
@@ -886,15 +1094,31 @@
   .page-head .btn {
     margin-top: 1.75rem;
   }
+  .page-head img {
+    width: 12rem;
+    height: auto;
+    border-radius: 1.5rem;
+  }
+  .page-head .drawing {
+    width: 22rem;
+    height: auto;
+    margin: -2rem -2rem -1rem 0;
+  }
+  .page-head .ground {
+    display: none;
+  }
+  .page-head .hill {
+    margin-top: 1rem;
+  }
   .page-body {
-    padding-block: clamp(2.5rem, 6vw, 4.5rem);
+    padding-block: clamp(1.75rem, 3vw, 2.5rem) clamp(2.5rem, 6vw, 4.5rem);
   }
   .entries li + li {
     border-top: 1px solid var(--line);
   }
   .entries a {
     display: grid;
-    grid-template-columns: 11rem minmax(0, 1fr) 9rem;
+    grid-template-columns: 11rem minmax(0, 1fr) auto;
     gap: 0.35rem 2.5rem;
     align-items: start;
     padding-block: 2rem;
@@ -917,11 +1141,9 @@
     margin-top: 0.25rem;
     font-size: 0.97rem;
   }
-  .entries img {
-    width: 100%;
-    height: auto;
+  .entries .tile {
+    width: 13rem;
     border-radius: 0.75rem;
-    background: #fff;
   }
   .pager {
     display: flex;
@@ -929,14 +1151,6 @@
     margin-top: 2rem;
     font-weight: 550;
   }
-  .cover {
-    width: 100%;
-    max-width: 45rem;
-    height: auto;
-    margin-bottom: 2.5rem;
-    border-radius: 1rem;
-  }
-
   @media (width < 60rem) {
     .runs,
     .run,
@@ -951,36 +1165,82 @@
       display: none;
     }
     .tabs {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
       padding: 0.6rem;
     }
-    .outcome {
-      bottom: 1rem;
-      top: auto;
-      min-height: 12.5rem;
-      padding: 1.25rem 1.4rem;
+    .tabs p {
+      margin-block: 0.3rem;
     }
-    .outcome p {
-      font-size: 1.2rem;
+    .tabs > div {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
-    .sheet li:not(:has(a)),
-    .sheet a {
+    .tabs button {
+      box-shadow: 0 0 0 1px var(--line);
+    }
+    .hero .skyline {
+      margin-top: 0.5rem;
+    }
+    .layers {
       grid-template-columns: minmax(0, 1fr);
-      padding: 1rem 1.25rem;
+      margin-top: 2rem;
     }
-    .sheet em {
+    .layers ul {
+      margin-top: 1rem;
+    }
+    .layers li {
+      display: block;
+      height: auto;
+      padding-block: 0.9rem;
+    }
+    .layers :is(b, span, small) {
+      display: block;
       text-align: left;
     }
+    .layers small {
+      font-size: 0.97rem;
+      opacity: 0.8;
+    }
+    .stack {
+      width: 100%;
+      height: 21rem;
+      margin-left: 1rem;
+    }
+    .stack .leader {
+      display: none;
+    }
+    /* The result stays in view above the switches. */
+    .outcome {
+      position: sticky;
+      top: 4.25rem;
+      z-index: 1;
+      order: -1;
+      min-height: 11.5rem;
+      padding: 1.1rem 1.3rem;
+    }
+    .outcome p {
+      margin-top: 0.4rem;
+      font-size: 1.15rem;
+    }
+    .outcome ol,
+    .page-head :is(img, .drawing) {
+      display: none;
+    }
+    .contact .wrap,
+    .page-head .wrap {
+      grid-template-columns: minmax(0, 1fr);
+    }
     .entries a {
-      grid-template-columns: minmax(0, 1fr) 5rem;
+      grid-template-columns: minmax(0, 1fr) 7rem;
       gap: 0.3rem 1.25rem;
       padding-block: 1.5rem;
     }
     .entries .meta {
       grid-column: 1 / -1;
     }
-    .entries a:not(:has(img)) .body {
+    .entries .tile {
+      width: 7rem;
+      margin-top: 0.3rem;
+    }
+    .entries a:not(:has(.tile)) .body {
       grid-column: 1 / -1;
     }
     .skyline {
@@ -1013,7 +1273,32 @@
       align-items: start;
     }
     .site-footer nav {
-      grid-template-columns: repeat(2, auto);
+      gap: 1.5rem;
+      grid-template-columns: minmax(0, 1fr) minmax(0, auto);
+    }
+    .site-footer nav ul:last-child {
+      display: flex;
+      grid-column: 1 / -1;
+      gap: 0.5rem;
+      margin-left: -0.7rem;
+      font-size: 1.3rem;
+    }
+    .site-footer nav ul:last-child a {
+      justify-content: center;
+      width: 2.75rem;
+    }
+    .site-footer nav ul:last-child span {
+      position: absolute;
+      clip-path: inset(50%);
+    }
+    .copy {
+      margin-left: 0;
+    }
+    .works {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .works a > div:last-child {
+      padding: 1.1rem 1.25rem 1.2rem;
     }
   }
 }

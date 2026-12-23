@@ -13,7 +13,7 @@ menu.addEventListener("click", (event) => {
 // Header: transparent on top of the page, then dark or light like the ground below it.
 const header = $(".site-header");
 const skies = $$(".evening");
-const nights = [...skies, $(".site-footer")];
+const nights = [...skies, ...$$(".night"), $(".site-footer")];
 const paintHeader = () => {
   const line = header.offsetHeight / 2;
   const night = nights.some((el) => {
@@ -65,13 +65,17 @@ for (const ask of $$(".ask")) {
 // Harness: every part that is switched off shows what goes wrong without it.
 const harness = $(".harness");
 harness?.addEventListener("change", ({ target }) => {
-  const outcome = harness.querySelector(".outcome");
-  const off = [...harness.querySelectorAll("input:not(:checked)")];
+  const outcome = harness.querySelector(".outcome p");
+  const inputs = [...harness.querySelectorAll("input")];
+  const off = inputs.filter((input) => !input.checked);
   const shown = off.includes(target) ? target : off.at(-1);
   const { title, text } = (shown || outcome).dataset;
   outcome.querySelector("b").textContent = title;
   outcome.querySelector("span").textContent = text;
   outcome.toggleAttribute("data-broken", Boolean(shown));
+  harness.querySelectorAll(".outcome li").forEach((step, i) => {
+    step.toggleAttribute("data-off", !inputs[i].checked);
+  });
 });
 
 // Contact: browsers encode spaces in mailto forms as "+", which mail apps show literally.
@@ -81,6 +85,15 @@ $(".contact form")?.addEventListener("submit", (event) => {
   const { subject, body } = form.elements;
   location.href = `${form.action}?subject=${encodeURIComponent(subject.value)}&body=${encodeURIComponent(body.value)}`;
 });
+
+const copy = $("[data-copy]");
+if (copy && navigator.clipboard) {
+  copy.hidden = false;
+  copy.addEventListener("click", async () => {
+    await navigator.clipboard.writeText(copy.dataset.copy);
+    copy.textContent = copy.dataset.done;
+  });
+}
 
 // Smoke: starts with the first pointer movement, so it costs nothing while the page loads.
 const canvas = $("#smoke");

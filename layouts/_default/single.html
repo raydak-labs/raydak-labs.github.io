@@ -10,26 +10,8 @@
     {{ $action = dict "url" . "text" $l.t.ui.visit }}
   {{ end }}
   <article>
-    {{ partial "page-head.html" (dict "title" $p.Title "above" $above "lead" (cond (in (slice "blog" "projects") $p.Section) $p.Params.summary "") "action" $action) }}
+    {{ partial "page-head.html" (dict "title" $p.Title "above" $above "lead" (cond (in (slice "blog" "projects") $p.Section) $p.Params.summary "") "action" $action "drawing" $p.Params.drawing "image" $p.Params.featured_image) }}
     <div class="wrap page-body">
-      {{ with $p.Params.featured_image }}
-        {{ with resources.Get (strings.TrimPrefix "../assets/" .) }}
-          {{ if ge .Width 700 }}
-            {{ $small := .Process "resize 720x webp q80" }}
-            {{ $large := .Process (printf "resize %dx webp q80" (math.Min .Width 1440 | int)) }}
-            <img
-              class="cover"
-              src="{{ $large.RelPermalink }}"
-              srcset="{{ $small.RelPermalink }} 720w, {{ $large.RelPermalink }} {{ $large.Width }}w"
-              sizes="(min-width: 800px) 720px, calc(100vw - 40px)"
-              fetchpriority="high"
-              width="{{ $large.Width }}"
-              height="{{ $large.Height }}"
-              alt=""
-            />
-          {{ end }}
-        {{ end }}
-      {{ end }}
       <div class="prose">{{ $p.Content }}</div>
     </div>
   </article>

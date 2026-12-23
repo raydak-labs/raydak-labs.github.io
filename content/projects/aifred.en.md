@@ -1,6 +1,7 @@
 ---
 title: "AIFred: replies to project requests for freelancers"
 summary: "AIFred writes replies to project requests that fit your skills, your availability and your rate."
+drawing: aifred
 date: 2024-12-10T11:00:00+01:00
 featured_image: images/pages/products/aifred.jpg
 page_link: https://aifred.raydak.de
