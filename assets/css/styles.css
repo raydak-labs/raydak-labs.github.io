@@ -419,7 +419,8 @@
     color: #fff;
     overflow-x: clip;
     --ink: #fff;
-    --soft: #cfd0f0;
+    --soft: #d6d7f5;
+    --accent: #fff;
     --line: #ffffff26;
     --focus: #fff;
   }
@@ -469,7 +470,7 @@
     margin-left: 0.6rem;
   }
   .hero .skyline {
-    margin-top: -4rem;
+    margin-top: -2.9rem;
     margin-bottom: -1px;
   }
   .hero > .wrap {
@@ -592,6 +593,16 @@
     box-shadow: inset 0 0 0 1.5px var(--accent);
     color: var(--accent);
   }
+  .ask[data-given] span::before {
+    content: "";
+    display: inline-block;
+    width: 0.8rem;
+    height: 0.42rem;
+    margin: 0 0.7rem 0.3rem 0.1rem;
+    border: solid var(--accent);
+    border-width: 0 0 2px 2px;
+    transform: rotate(-48deg);
+  }
   @keyframes arrive {
     from {
       opacity: 0;
@@ -690,7 +701,7 @@
     grid-template-columns: 29rem minmax(0, 1fr);
     column-gap: 1rem;
   }
-  .layers > div {
+  .layers > div:first-child {
     grid-column: 2;
     min-height: 13.5rem;
   }
@@ -722,10 +733,15 @@
     text-align: right;
   }
   .practice {
-    margin-top: 4.5rem;
+    grid-column: 2;
+    margin-top: 1rem;
     color: var(--soft);
   }
-  .practice a {
+  .practice .more {
+    margin-top: 0.4rem;
+    color: #fff;
+  }
+  .practice p a {
     font-weight: 550;
     color: #fff;
     text-decoration: underline;
@@ -812,60 +828,76 @@
   }
   .works {
     display: grid;
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-    gap: 1.5rem;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.25rem;
     margin: 2.75rem 0 1rem;
   }
-  .works li {
-    grid-column: span 2;
-  }
-  .works li:nth-child(-n + 2) {
-    grid-column: span 3;
+  .works li:first-child {
+    grid-column: 1 / -1;
   }
   .works a {
     display: flex;
     flex-direction: column;
     height: 100%;
     overflow: hidden;
+    background: #ffffff12;
+    box-shadow: inset 0 0 0 1px #ffffff1f;
+    transition: background-color 0.2s;
+  }
+  .works a:hover {
+    background: #ffffff1f;
   }
   .works a > div:last-child {
     flex: 1;
-    display: grid;
-    grid-template-rows: auto 1fr auto;
-    gap: 0.4rem;
-    padding: 1.4rem 1.6rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    padding: 1.1rem 1.4rem 1.4rem;
   }
-  .works .tile:not(.window) {
+  .works p {
+    margin: 0.4rem 0 auto;
+  }
+  .works small {
+    margin-top: 1rem;
+  }
+  .works .stars {
+    margin-top: 0.1rem;
+    font-weight: 550;
+    color: #fff;
+  }
+  .works h3 {
+    font-size: 1.3rem;
+  }
+  .works .tile {
     width: 4.5rem;
     height: 4.5rem;
-    margin: 1.6rem 1.6rem 0;
+    margin: 1.4rem 1.4rem 0;
     border-radius: 1rem;
+    box-shadow: 0 0 0 1px #ffffff26;
   }
-  /* A screenshot or a config file, sinking behind the lower edge */
-  .window {
-    height: 20rem;
-    padding: 2.25rem 2.25rem 0;
+  @media (width >= 60rem) {
+    .works li:first-child a {
+      flex-direction: row-reverse;
+      align-items: end;
+      padding: 2.75rem 2.75rem 0 1.35rem;
+    }
+    .works li:first-child a > div {
+      align-self: center;
+      padding: 0 2.75rem 2.75rem 1.4rem;
+    }
+    .works li:first-child h3 {
+      font-size: 2.25rem;
+    }
+    .works li:first-child p {
+      margin-top: 0.8rem;
+      font-size: 1.15rem;
+    }
   }
-  .window > div {
-    overflow: hidden;
+  .works img {
+    width: 62%;
+    height: auto;
     border-radius: 0.75rem 0.75rem 0 0;
     box-shadow: 0 1rem 3rem #10112e80;
-  }
-  .window img {
-    display: block;
-    width: 100%;
-    height: auto;
-  }
-  .window pre {
-    height: 100%;
-    padding: 1.4rem 1.6rem;
-    background: #14162b;
-    color: #c9caec;
-    font: 0.875rem/1.65 var(--font-mono);
-  }
-  .window pre b {
-    font-weight: 400;
-    color: #a5a8ff;
   }
   .works h3::after,
   .entries h2::after,
@@ -892,9 +924,6 @@
   .works :is(p, small) {
     font-size: 1rem;
     color: var(--soft);
-  }
-  .works a:hover h3 {
-    color: var(--accent);
   }
   .works a:focus-visible {
     border-radius: 1rem;
@@ -1133,7 +1162,7 @@
   .links {
     display: flex;
     flex-wrap: wrap;
-    gap: 0 1.1rem;
+    gap: 0 1.5rem;
   }
   .links a,
   .more {
@@ -1595,15 +1624,24 @@
     .head .lead {
       margin-top: 1rem;
     }
-    .works li:nth-child(n) {
+    .works li {
       grid-column: 1 / -1;
     }
-    .works li:nth-child(n + 3) a {
+    .works li:nth-child(n + 2) a {
       flex-direction: row;
     }
-    .works .tile:not(.window) {
+    .works .tile {
       flex: none;
-      margin: 1.25rem 0 0 1.25rem;
+      margin-right: 0;
+    }
+    .works img {
+      align-self: end;
+      width: calc(100% - 1.25rem);
+      height: 14rem;
+      margin: 1.25rem 0 0;
+      object-fit: cover;
+      object-position: 0 0;
+      border-radius: 0.75rem 0 0 0;
     }
     .posts a {
       grid-template-columns: 7rem minmax(0, 1fr);
@@ -1622,12 +1660,15 @@
     .layers {
       grid-template-columns: minmax(0, 1fr);
     }
-    .layers > div,
+    .practice {
+      grid-column: 1;
+    }
+    .layers > div:first-child,
     .layers ul,
     .stack {
       grid-area: auto;
     }
-    .layers > div {
+    .layers > div:first-child {
       min-height: 0;
     }
     .layers ul {
@@ -1663,8 +1704,8 @@
       top: 4.25rem;
       z-index: 1;
       order: -1;
-      padding-block: 0.6rem;
-      background: linear-gradient(var(--page) 85%, transparent);
+      padding-block: 0.6rem 0.75rem;
+      background: var(--page);
     }
     .outcome {
       min-height: 0;
@@ -1674,21 +1715,23 @@
       padding: 0.7rem 1.1rem;
     }
     .houses {
-      height: 2.75rem;
+      /* All six houses, small and centred on their own strip of ground */
+      width: 12rem;
+      height: 3.25rem;
+      margin-inline: auto;
     }
-    .task small {
+    .houses :is(.hill-back, .hill-front) {
       display: none;
     }
-    .task {
-      position: absolute;
-      top: 0.6rem;
-      right: 0;
-      min-height: 0;
+    .outcome .tile {
+      background: linear-gradient(
+        #1c1d52,
+        #c98bb4 calc(100% - 0.55rem),
+        #10112e 0
+      );
     }
-    .task button {
-      margin: 0;
-      padding-inline: 1rem;
-      color: #fff;
+    .task {
+      display: none;
     }
     .outcome p {
       margin-top: 0.3rem;
@@ -1720,7 +1763,7 @@
     .skyline {
       /* Keeps the church and the TV tower in view on a phone. */
       min-width: 50rem;
-      margin-left: max(-17.4rem, 100vw - 50rem);
+      margin-left: max(-18.4rem, 100vw - 50rem);
     }
   }
   @media (width < 23rem) {
@@ -1731,9 +1774,6 @@
   @media (width < 40rem) {
     .posts li:last-child {
       display: none;
-    }
-    .practice {
-      margin-top: 2rem;
     }
     .site-header :is(.switch, .burger) {
       order: 1;
@@ -1790,8 +1830,11 @@
       grid-column: 1 / -1;
       margin: 0;
     }
-    .site-footer nav {
+    .founders {
       gap: 1.5rem;
+    }
+    .site-footer nav {
+      gap: 1.5rem 1rem;
       grid-template-columns: auto minmax(0, 1fr);
     }
     .site-footer nav ul:last-child {
@@ -1810,24 +1853,19 @@
       clip-path: inset(50%);
     }
     .works {
-      gap: 1rem;
+      gap: 0.9rem;
     }
-    .works .tile:not(.window) {
+    .works .tile {
       width: 3.5rem;
       height: 3.5rem;
       margin: 1.2rem 0 0 1.1rem;
       border-radius: 0.8rem;
     }
-    .window {
-      height: 11.5rem;
-      padding: 1.25rem 1.25rem 0;
-    }
-    .window pre {
-      padding: 1rem 1.1rem;
-      font-size: 0.8rem;
-    }
     .works a > div:last-child {
       padding: 1.1rem 1.1rem 1.2rem;
+    }
+    .works small {
+      margin-top: 0.5rem;
     }
     .ours ol {
       grid-template-columns: minmax(0, 1fr);

@@ -24,12 +24,23 @@ const paintHeader = () => {
   header.toggleAttribute("data-night", night && scrollY > 40);
 };
 header.dataset.live = "";
-// On a phone the header button waits until the same button in the hero is gone.
-const heroButton = $(".hero .btn-light");
-if (heroButton) {
-  new IntersectionObserver(([entry]) => {
-    header.toggleAttribute("data-quiet", entry.isIntersecting);
-  }).observe(heroButton);
+// On a phone the header button stays away while the page itself shows the same button.
+const inView = new Set();
+const sameButton = new IntersectionObserver((entries) => {
+  for (const { target, isIntersecting } of entries)
+    inView[isIntersecting ? "add" : "delete"](target);
+  header.toggleAttribute("data-quiet", inView.size > 0);
+});
+for (const button of $$(".hero .btn-light, .contact form"))
+  sameButton.observe(button);
+
+// Page not found: in English for English addresses and for browsers that prefer no German.
+const lost = $$(".notfound > [lang]");
+if (lost.length) {
+  const english =
+    location.pathname.startsWith("/en/") ||
+    !navigator.languages.some((language) => language.startsWith("de"));
+  for (const text of lost) text.hidden = (text.lang === "en") !== english;
 }
 addEventListener("scroll", paintHeader, { passive: true });
 paintHeader();
@@ -63,6 +74,7 @@ for (const ask of $$(".ask")) {
   ask.querySelector("button").addEventListener("click", (event) => {
     const status = ask.querySelector("span");
     status.textContent = ask.dataset.done;
+    ask.dataset.given = "";
     status.tabIndex = -1; // the button goes away, so the focus needs a new place
     status.focus();
     event.target.remove();

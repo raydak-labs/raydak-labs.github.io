@@ -38,6 +38,7 @@ const PASSES = {
       bool page = uv.y < sky.x && uv.y > sky.y;
       float a = (1. - exp(-(length(g) * 2.2 + d * 1.1))) * cap * (page ? .8 : 1.);
       a = max(0., a + (noise(gl_FragCoord.xy) - .5) / 255.);
+      if (page) a *= .55;
       o = vec4((page ? tint : vec3(1.)) * a, a); }`,
 };
 

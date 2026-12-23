@@ -139,16 +139,21 @@
               </li>
             {{ end }}
           </ul>
+          <div class="practice">
+            {{ with .post }}
+              {{ $post := . }}
+              {{ with hugo.Sites.Default.GetPage (printf "/blog/%s" .path) }}
+                <p>
+                  {{ $post.text }}
+                  <a href="{{ .RelPermalink }}" hreflang="en"
+                    >{{ $post.title }}</a
+                  >
+                </p>
+              {{ end }}
+            {{ end }}
+            <a class="more" href="#contact">{{ .cta }}</a>
+          </div>
         </div>
-        {{ with .post }}
-          {{ $post := . }}
-          {{ with hugo.Sites.Default.GetPage (printf "/blog/%s" .path) }}
-            <p class="practice">
-              {{ $post.text }}
-              <a href="{{ .RelPermalink }}" hreflang="en">{{ $post.title }}</a>
-            </p>
-          {{ end }}
-        {{ end }}
       </div>
       {{ partial "hill.html" (dict "flip" true) }}
     </section>
@@ -279,7 +284,8 @@
   {{ end }}
 
   {{ with $h.made }}
-    <section id="projects">
+    <section id="projects" class="night">
+      {{ partial "rise.html" . }}
       <div class="wrap">
         <div class="head">
           <h2>{{ .title }}</h2>
@@ -291,15 +297,24 @@
             {{ with .path }}{{ $url = printf "%s%s/" $l.home . }}{{ end }}
             <li>
               <a class="card" href="{{ $url }}">
-                {{ if .drawing }}
-                  <div class="tile">{{ partial "drawing.html" .drawing }}</div>
+                {{ with .image }}
+                  {{ with (resources.Get .).Process "crop 1036x615 TopRight webp q82" }}
+                    <img
+                      src="{{ .RelPermalink }}"
+                      width="{{ .Width }}"
+                      height="{{ .Height }}"
+                      alt=""
+                      loading="lazy"
+                    />
+                  {{ end }}
                 {{ else }}
-                  {{ partial "window.html" . }}
+                  <div class="tile">{{ partial "drawing.html" .drawing }}</div>
                 {{ end }}
                 <div>
                   <h3>{{ .name }}</h3>
                   <p>{{ .text }}</p>
                   <small>{{ .kind }}</small>
+                  {{ with .stars }}<small class="stars">{{ . }}</small>{{ end }}
                 </div>
               </a>
             </li>
@@ -307,6 +322,7 @@
         </ul>
         <a class="more" href="{{ $l.home }}projects/">{{ .more }}</a>
       </div>
+      {{ partial "hill.html" (dict "flip" false) }}
     </section>
   {{ end }}
 

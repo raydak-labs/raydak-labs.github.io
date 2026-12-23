@@ -8,7 +8,7 @@
       {{ range $l.t.ui.nav }}
         <a
           href="{{ partial "nav-url.html" (dict "home" $l.home "item" .) }}"
-          {{ if and .path (hasPrefix $.page.RelPermalink (printf "%s%s/" $l.home .path)) }}
+          {{ if and .path (eq $.page.Section .path) }}
             aria-current="true"
           {{ end }}
           >{{ .name }}</a

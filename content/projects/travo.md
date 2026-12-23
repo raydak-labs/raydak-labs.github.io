@@ -1,6 +1,6 @@
 ---
 title: "Travo: eine einfache Oberfläche für Reiserouter"
-summary: "Hotel-WLAN, Login-Seiten, VPN und Werbeblocker auf OpenWrt-Routern, bedienbar vom Handy aus."
+summary: "Hotel-WLAN, Login-Seiten, VPN und Werbeblocker auf OpenWrt‑Routern, bedienbar vom Handy aus."
 kind: Open Source
 drawing: travo
 screenshot: images/pages/projects/travo.png

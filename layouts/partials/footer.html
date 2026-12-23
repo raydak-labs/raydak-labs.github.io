@@ -22,11 +22,6 @@
         {{ end }}
       </ul>
       <ul>
-        <li>
-          <a href="{{ $l.home }}{{ $l.t.ui.imprint.path }}/"
-            >{{ $l.t.ui.imprint.name }}</a
-          >
-        </li>
         <li><a href="{{ $l.home }}credits/">{{ $l.t.ui.credits }}</a></li>
         <li>
           <a
@@ -34,6 +29,11 @@
             hreflang="{{ lower $l.t.ui.switch.code }}"
             lang="{{ lower $l.t.ui.switch.code }}"
             >{{ $l.t.ui.switch.label }}</a
+          >
+        </li>
+        <li>
+          <a href="{{ $l.home }}{{ $l.t.ui.imprint.path }}/"
+            >{{ $l.t.ui.imprint.name }}</a
           >
         </li>
       </ul>

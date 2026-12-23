@@ -30,6 +30,7 @@ ui:
       {
         text: Diese Seite gibt es nicht.,
         link: Zur deutschen Startseite,
+        lang: de,
         url: /,
       }
 
@@ -45,10 +46,10 @@ home:
     text: "We plan, build and run platforms on Kubernetes and AWS, plus the AI agents and automation that take work off your team."
     primary: Request a free intro call
     secondary: What we do
-    team: You talk directly to Vincent and Eduard
+    team: You deal directly with Vincent and Eduard
 
   runs:
-    label: "From the night shift: four examples"
+    label: "An agent on the night shift: four examples"
     approve: Approve
     context: Context
     tools: Tools
@@ -91,7 +92,7 @@ home:
         steps:
           - [Pulled 34 supplier invoices from the inbox, 9:04 pm]
           - [Matched them against orders and delivery notes, 9:19 pm]
-          - ["Found two mismatches, attached the evidence", 10:40 pm]
+          - [Found and documented two mismatches, 10:40 pm]
           - [Prepared 32 journal entries, 11:05 pm]
         ask: "Approve 32 journal entries, look into 2 invoices"
         done: "32 posted, 2 are waiting for you"
@@ -121,11 +122,11 @@ home:
             }
           - {
               name: DevOps and CI/CD,
-              text: "From commit to production, no manual steps",
+              text: "Automated from commit to production, approvals included",
             }
       - name: AI and automation
         drawing: agent
-        more: { text: How agents stay under control, home: harness }
+        more: { text: How to keep agents under control, home: harness }
         items:
           - {
               name: AI agents,
@@ -145,7 +146,7 @@ home:
             }
 
   cloud:
-    title: "Kubernetes and AWS for quiet nights"
+    title: Kubernetes and AWS that let you sleep at night
     text: "We build from scratch or work with what you already have. If you like, we run the platform until your team is ready to take over."
     layers:
       - {
@@ -175,10 +176,12 @@ home:
         }
     post:
       {
-        text: "From our blog:",
-        title: "DynamoDB permissions down to single attributes",
+        text: "On this topic:",
+        title: "DynamoDB permissions down to individual attributes",
         path: 2025-10-24-electro-iam-permissions,
       }
+
+    cta: Talk to us about your cluster
 
   harness:
     title: [Models come and go., The harness stays.]
@@ -196,7 +199,7 @@ home:
         title: Everything off.,
         text: "What's left is a chatbot that sounds good.",
       }
-    reset: Switch all on
+    reset: Switch everything on
     parts:
       - {
           name: Context,
@@ -220,7 +223,7 @@ home:
         }
       - {
           name: Checks,
-          text: Tests for every result,
+          text: Every result is checked before it reaches you,
           log: "Tested every service after the upgrade",
           needs: 1,
           fail: "One service won't start after the upgrade. The agent reports success anyway.",
@@ -249,12 +252,12 @@ home:
             text: "Every ticket says what should change and how to tell that it's done.",
           }
         - {
-            name: Build,
+            name: Implementation,
             text: "An agent works in its own branch. If the brief doesn't match the code, it stops and says so.",
           }
         - {
             name: Check,
-            text: "Tests, linters and the build have to pass, before every single commit.",
+            text: "Tests, linters and the build have to pass before every single commit.",
           }
         - {
             name: Review,
@@ -263,7 +266,7 @@ home:
 
   made:
     title: Built by us
-    text: Products and open-source projects that we run and use ourselves.
+    text: Products and open-source projects we've developed ourselves.
     more: More about these projects
     items:
       - name: Travo
@@ -271,25 +274,17 @@ home:
         kind: Open source
         path: projects/travo
         image: images/pages/projects/travo.png
-      - name: Configarr
-        text: "Keeps media server settings in sync. One YAML file, run with Docker or as a CronJob in Kubernetes."
-        kind: "Open source, more than 600 stars on GitHub"
-        path: projects/configarr
-        code: |
-          sonarr:
-            series:
-              base_url: http://localhost:8989
-              api_key: !secret SONARR_API_KEY
-              quality_definition:
-                type: series
-              include:
-                - template: sonarr-v4-quality-profile-web-1080p
-                - template: sonarr-v4-custom-formats-web-1080p
       - name: Pulumi linter
         text: "Catches Pulumi values that would otherwise end up as error text in your cloud resources. For ESLint and Oxlint."
         kind: Open source
         path: projects/pulumi-linter
         drawing: pulumi
+      - name: Configarr
+        text: "Keeps media server settings in sync. One YAML file, run with Docker or as a CronJob in Kubernetes."
+        kind: Open source
+        stars: more than 600 stars on GitHub
+        path: projects/configarr
+        drawing: configarr
       - name: AIFred
         text: "Writes replies to project inquiries for freelancers, based on their skills, availability and rate."
         kind: Product
@@ -302,7 +297,7 @@ home:
         drawing: crbn
 
   founders:
-    title: The people you talk to do the work
+    title: You talk to the people who do the work
     text: "Two founders, more than 15 years of experience with software and cloud."
     role: Co-founder and managing director
     people:
@@ -317,14 +312,14 @@ home:
       - {
           name: Eduard Marbach,
           image: images/pages/home/eddi.png,
-          text: "Right now I mostly consult on Kubernetes and AWS. And I'm nowhere near done learning.",
+          text: "Most of my consulting is on Kubernetes and AWS, where there's always more to learn.",
           github: BlackDark,
           linkedin: eduard-marbach-716445134,
           homepage: "https://eduard-marbach.de",
         }
 
   blog:
-    title: Field notes
+    title: From our blog
     text: We write down what we learn while building.
 
   faq:
@@ -333,7 +328,7 @@ home:
       - q: Do you take on cloud projects without AI?
         a: "Yes. Kubernetes, AWS and DevOps are one of our two specialties. We only suggest an agent when it really takes work off your hands."
       - q: Where does our data go?
-        a: "We agree on that with you before we write any code: which data an agent may see, which model processes it, and which cloud or servers it runs on."
+        a: "We settle that with you before we build anything: which data an agent may see, which model processes it, and where that happens, whether in a particular cloud region or on your own servers."
       - q: Which models do you work with?
         a: "Whichever fits the job. We aren't tied to a vendor, and we build the harness so you can switch models later. The checks then show whether the new one does the job as well."
       - q: What's a good place to start?
@@ -344,7 +339,7 @@ home:
     text: "One sentence about your cluster, your cloud or your AI idea is enough. The intro call is free, with no obligation."
     label: What do you need help with?
     placeholder: "for example: We've been putting off our Kubernetes upgrade for months."
-    button: Request an intro call by email
+    button: Request a free intro call by email
     hint: Opens your mail app.
     fallback: No mail app opened? Just send the text to hello@raydak.de.
     subject: Inquiry via raydak.de

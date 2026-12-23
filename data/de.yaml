@@ -30,6 +30,7 @@ ui:
       {
         text: "This page doesn't exist.",
         link: Go to the English home page,
+        lang: en,
         url: /en/,
       }
 
@@ -39,12 +40,12 @@ home:
   hero:
     title: ["Cloud, die läuft.", "KI&#8209;Agenten, die&nbsp;mitarbeiten."]
     text: "Wir planen, bauen und betreiben Plattformen auf Kubernetes und AWS, dazu KI-Agenten und Automatisierung, die Eurem Team Arbeit abnehmen."
-    primary: Erstgespräch anfragen
+    primary: Kostenloses Erstgespräch anfragen
     secondary: Was wir machen
     team: Ihr sprecht direkt mit Vincent und Eduard
 
   runs:
-    label: "Aus der Nachtschicht: vier Beispiele"
+    label: "Ein Agent in der Nachtschicht: vier Beispiele"
     approve: Freigeben
     context: Kontext
     tools: Werkzeuge
@@ -117,7 +118,7 @@ home:
             }
           - {
               name: DevOps und CI/CD,
-              text: "Vom Commit bis in die Produktion, ohne Handarbeit",
+              text: "Automatisiert vom Commit bis in die Produktion, Freigaben inklusive",
             }
       - name: KI und Automatisierung
         drawing: agent
@@ -133,7 +134,7 @@ home:
             }
           - {
               name: Workshops,
-              text: "Den Umgang mit ChatGPT, Claude und Copilot an echten Aufgaben üben",
+              text: "ChatGPT, Claude und Copilot, geübt an echten Aufgaben",
             }
           - {
               name: KI-Strategie,
@@ -151,7 +152,7 @@ home:
         }
       - {
           name: Auslieferung,
-          text: "Automatisch getestet, ausgerollt und zurückgerollt",
+          text: "Getestet und automatisch ausgerollt, leicht zurückzurollen",
           tools: "CI/CD, Container",
         }
       - {
@@ -171,14 +172,16 @@ home:
         }
     post:
       {
-        text: "Aus unserem Blog:",
-        title: "Zugriffsrechte in DynamoDB bis auf einzelne Attribute",
+        text: "Dazu im Blog:",
+        title: "DynamoDB-Zugriffsrechte auf Ebene einzelner Attribute",
         path: 2025-10-24-electro-iam-permissions,
       }
 
+    cta: Über Euren Cluster sprechen
+
   harness:
     title: [Modelle kommen und gehen., Das Harness bleibt.]
-    text: "Ein Harness ist die Arbeitsumgebung für ein Sprachmodell. Erst damit wird aus einem Chatbot ein Agent, dem Ihr eine Aufgabe überlassen könnt. Schaltet ein Teil ab und seht, was passiert."
+    text: "Ein Harness ist die Arbeitsumgebung für ein Sprachmodell. Erst damit wird aus einem Chatbot ein Agent, dem Ihr eine Aufgabe überlassen könnt. Schaltet einen Baustein ab und seht, was passiert."
     task: "Auftrag: ein Cluster-Upgrade vorbereiten"
     ok:
       {
@@ -213,7 +216,7 @@ home:
         }
       - {
           name: Prüfungen,
-          text: Tests für jedes Ergebnis,
+          text: "Jedes Ergebnis wird geprüft, bevor es zu Euch kommt",
           log: "Alle Dienste nach dem Upgrade getestet",
           needs: 1,
           fail: "Ein Dienst startet nach dem Upgrade nicht mehr. Der Agent meldet trotzdem Vollzug.",
@@ -246,7 +249,7 @@ home:
           }
         - {
             name: Prüfung,
-            text: "Tests, Linter und Build müssen durchlaufen, vor jedem einzelnen Commit.",
+            text: "Vor jedem einzelnen Commit müssen Tests, Linter und Build fehlerfrei durchlaufen.",
           }
         - {
             name: Review,
@@ -255,7 +258,7 @@ home:
 
   made:
     title: Selbst gebaut
-    text: Produkte und Open-Source-Projekte, die wir selbst betreiben und benutzen.
+    text: "Produkte und Open-Source-Projekte, die wir selbst entwickelt haben."
     more: Mehr zu den Projekten
     items:
       - name: Travo
@@ -263,25 +266,17 @@ home:
         kind: Open Source
         path: projects/travo
         image: images/pages/projects/travo.png
-      - name: Configarr
-        text: "Hält die Einstellungen von Medienservern synchron. Eine YAML-Datei, ausgeführt mit Docker oder als CronJob in Kubernetes."
-        kind: "Open Source, über 600 Sterne auf GitHub"
-        path: projects/configarr
-        code: |
-          sonarr:
-            series:
-              base_url: http://localhost:8989
-              api_key: !secret SONARR_API_KEY
-              quality_definition:
-                type: series
-              include:
-                - template: sonarr-v4-quality-profile-web-1080p
-                - template: sonarr-v4-custom-formats-web-1080p
       - name: Pulumi-Linter
         text: "Findet Pulumi-Werte, die sonst als Fehlertext in Euren Cloud-Ressourcen landen. Für ESLint und Oxlint."
         kind: Open Source
         path: projects/pulumi-linter
         drawing: pulumi
+      - name: Configarr
+        text: "Hält die Einstellungen von Medienservern synchron. Eine YAML-Datei, ausgeführt mit Docker oder als CronJob in Kubernetes."
+        kind: Open Source
+        stars: über 600 Sterne auf GitHub
+        path: projects/configarr
+        drawing: configarr
       - name: AIFred
         text: "Schreibt für Freelancer Antworten auf Projektanfragen, passend zu Skills, Verfügbarkeit und Stundensatz."
         kind: Produkt
@@ -309,15 +304,15 @@ home:
       - {
           name: Eduard Marbach,
           image: images/pages/home/eddi.png,
-          text: "Zurzeit berate ich vor allem zu Kubernetes und AWS. Ausgelernt habe ich noch lange nicht.",
+          text: "Ich berate vor allem zu Kubernetes und AWS. Ausgelernt hat man da nie.",
           github: BlackDark,
           linkedin: eduard-marbach-716445134,
           homepage: "https://eduard-marbach.de",
         }
 
   blog:
-    title: Aus der Werkstatt
-    text: "Was wir beim Bauen lernen, halten wir im Blog fest. Auf Englisch, damit alle etwas davon haben."
+    title: Aus unserem Blog
+    text: "Was wir beim Bauen lernen, schreiben wir hier auf. Auf Englisch, damit alle etwas davon haben."
 
   faq:
     title: Häufige Fragen
@@ -325,7 +320,7 @@ home:
       - q: Macht Ihr auch reine Cloud-Projekte, ganz ohne KI?
         a: "Ja. Kubernetes, AWS und DevOps sind einer unserer beiden Schwerpunkte. Einen Agenten schlagen wir nur vor, wenn er Euch wirklich Arbeit abnimmt."
       - q: Wo landen unsere Daten?
-        a: "Das legen wir gemeinsam fest, bevor die erste Zeile Code entsteht: welche Daten ein Agent sehen darf, welches Modell sie verarbeitet und in welcher Cloud oder auf welchen Servern das passiert."
+        a: "Das legen wir mit Euch fest, bevor wir etwas bauen: welche Daten ein Agent sehen darf, welches Modell sie verarbeitet und in welcher Cloud und Region oder auf welchen eigenen Servern das passiert."
       - q: Mit welchen Modellen arbeitet Ihr?
         a: "Mit dem, das zur Aufgabe passt. Wir sind an keinen Anbieter gebunden und bauen das Harness so, dass Ihr das Modell später wechseln könnt. Die Prüfungen zeigen dann, ob das neue genauso gut arbeitet."
       - q: Womit fangen wir am besten an?
