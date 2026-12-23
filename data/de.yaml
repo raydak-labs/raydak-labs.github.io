@@ -61,16 +61,16 @@ home:
         context: "Manifeste, Release Notes, Runbooks"
         tools: "Cluster auslesen, Staging ändern, Pull Requests öffnen"
         rights: Produktion nur nach Freigabe
-      - name: AWS-Kosten
+      - name: AWS-Rechte
         steps:
-          - [Kosten der letzten 30 Tage aufgeschlüsselt, "21:02"]
-          - [Ungenutzte Volumes und Snapshots gefunden, "21:20"]
-          - [Instanzgrößen mit der Auslastung verglichen, "21:55"]
+          - [Rollen mit zu vielen Rechten gefunden, "21:02"]
+          - [Mit den tatsächlichen Zugriffen verglichen, "21:20"]
+          - [Engere Policies in Terraform geschrieben, "21:55"]
           - [Terraform-Plan erstellt und geprüft, "22:30"]
         ask: Terraform-Plan freigeben
         done: Plan freigegeben
-        context: "Kostenberichte, Terraform-Code"
-        tools: "Cost Explorer, CloudWatch und EC2 auslesen, Terraform-Plan erstellen"
+        context: "IAM-Rollen, CloudTrail, Terraform-Code"
+        tools: "IAM und CloudTrail auslesen, Terraform-Plan erstellen"
         rights: Änderungen nur über den freigegebenen Plan
       - name: Build-Fehler
         steps:
@@ -83,17 +83,20 @@ home:
         context: "Repository, CI-Logs, Architekturregeln"
         tools: "Branch anlegen, Tests ausführen, Pull Request öffnen"
         rights: Kein Schreibzugriff auf main
-      - name: Rechnungen
+      - name: Alarm um zwei
         steps:
-          - [34 Eingangsrechnungen aus dem Postfach geholt, "21:04"]
-          - [Mit Bestellungen und Lieferscheinen abgeglichen, "21:19"]
-          - [Zwei Abweichungen gefunden und dokumentiert, "22:40"]
-          - [32 Buchungen vorbereitet, "23:05"]
-        ask: "32 Buchungen freigeben, 2 Rechnungen klären"
-        done: "32 gebucht, 2 liegen bei Euch"
-        context: "Bestellungen, Lieferscheine, Rahmenverträge"
-        tools: "Postfach und ERP auslesen, Buchungen vorbereiten"
-        rights: Buchen nur nach Freigabe
+          - ["Alarm angenommen: Der Shop antwortet langsam", "02:13"]
+          - ["Logs, Metriken und letzte Deployments verglichen", "02:16"]
+          - [
+              "Ursache gefunden: Speicherlimit im neuen Release zu knapp",
+              "02:21",
+            ]
+          - ["Rollback vorbereitet, Bericht geschrieben", "02:24"]
+        ask: Rollback freigeben
+        done: "Rollback läuft, der Bericht liegt im Ticket"
+        context: "Runbooks, Dashboards, Deployment-Verlauf"
+        tools: "Logs und Metriken auslesen, Rollback vorbereiten, Tickets anlegen"
+        rights: Eingriffe nur nach Freigabe
 
   services:
     title: "Zwei Schwerpunkte, ein Team"

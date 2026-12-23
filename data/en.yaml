@@ -65,17 +65,17 @@ home:
         context: "Manifests, release notes, runbooks"
         tools: "Read the cluster, change staging, open pull requests"
         rights: Production only after approval
-      - name: AWS costs
+      - name: AWS access
         steps:
-          - [Broke down the last 30 days of spending, 9:02 pm]
-          - [Found unused volumes and snapshots, 9:20 pm]
-          - [Compared instance sizes with actual load, 9:55 pm]
-          - [Generated and checked a Terraform plan, 10:30 pm]
+          - [Found roles with more access than they need, 9:02 pm]
+          - [Compared them with what's really being used, 9:20 pm]
+          - [Wrote tighter policies in Terraform, 9:55 pm]
+          - [Created and checked the Terraform plan, 10:30 pm]
         ask: Approve the Terraform plan
         done: Plan approved
-        context: "Cost reports, Terraform code"
-        tools: "Read Cost Explorer, CloudWatch and EC2, create a Terraform plan"
-        rights: Resources change only through the approved plan
+        context: "IAM roles, CloudTrail, Terraform code"
+        tools: "Read IAM and CloudTrail, create Terraform plans"
+        rights: Changes only through the approved plan
       - name: Broken build
         steps:
           - [Looked into a failed build, 9:10 pm]
@@ -87,17 +87,17 @@ home:
         context: "Repository, CI logs, architecture rules"
         tools: "Create a branch, run tests, open a pull request"
         rights: No write access to main
-      - name: Invoices
+      - name: Alert at 2 am
         steps:
-          - [Pulled 34 supplier invoices from the inbox, 9:04 pm]
-          - [Matched them against orders and delivery notes, 9:19 pm]
-          - [Found and documented two mismatches, 10:40 pm]
-          - [Prepared 32 journal entries, 11:05 pm]
-        ask: "Approve 32 journal entries, look into 2 invoices"
-        done: "32 posted, 2 are waiting for you"
-        context: "Orders, delivery notes, framework agreements"
-        tools: "Read the inbox and ERP, prepare entries"
-        rights: Entries posted only after approval
+          - ["Picked up the alert: the shop is responding slowly", 2:13 am]
+          - ["Compared logs, metrics and recent deployments", 2:16 am]
+          - ["Found the cause: the new release has too little memory", 2:21 am]
+          - ["Prepared a rollback, wrote the report", 2:24 am]
+        ask: Approve the rollback
+        done: "Rollback is running, the report is in the ticket"
+        context: "Runbooks, dashboards, deployment history"
+        tools: "Read logs and metrics, prepare rollbacks, open tickets"
+        rights: No changes without approval
 
   services:
     title: "Two specialties, one team"
