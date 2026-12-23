@@ -24,6 +24,13 @@ const paintHeader = () => {
   header.toggleAttribute("data-night", night && scrollY > 40);
 };
 header.dataset.live = "";
+// On a phone the header button waits until the same button in the hero is gone.
+const heroButton = $(".hero .btn-light");
+if (heroButton) {
+  new IntersectionObserver(([entry]) => {
+    header.toggleAttribute("data-quiet", entry.isIntersecting);
+  }).observe(heroButton);
+}
 addEventListener("scroll", paintHeader, { passive: true });
 paintHeader();
 

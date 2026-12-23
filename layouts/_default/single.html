@@ -1,18 +1,28 @@
 {{ define "main" }}
   {{ $l := .l }}
   {{ $p := .page }}
-  {{ $above := "" }}
+  {{ $meta := "" }}
+  {{ $back := false }}
   {{ $action := false }}
   {{ if eq $p.Section "blog" }}
-    {{ $above = printf "%s, %d %s" (partial "date.html" (dict "date" $p.Date "code" $l.code)) $p.ReadingTime $l.t.ui.minutes }}
+    {{ $meta = printf "%s, %d %s" (partial "date.html" (dict "date" $p.Date "code" $l.code)) $p.ReadingTime $l.t.ui.minutes }}
+  {{ end }}
+  {{ if in (slice "blog" "projects") $p.Section }}
+    {{ $back = dict "url" (printf "%s%s/" $l.home $p.Section) "text" (cond (eq $p.Section "blog") $l.t.ui.all_posts $l.t.ui.all_projects) }}
   {{ end }}
   {{ with $p.Params.page_link }}
-    {{ $action = dict "url" . "text" $l.t.ui.visit }}
+    {{ $action = dict "url" . "text" (printf $l.t.ui.visit (cond (in . "github.com") "GitHub" (urls.Parse .).Host)) }}
   {{ end }}
   <article>
-    {{ partial "page-head.html" (dict "title" $p.Title "above" $above "lead" (cond (in (slice "blog" "projects") $p.Section) $p.Params.summary "") "action" $action "drawing" $p.Params.drawing "image" $p.Params.featured_image) }}
+    {{ partial "page-head.html" (dict "title" $p.Title "back" $back "meta" $meta "lead" (cond (in (slice "blog" "projects") $p.Section) $p.Params.summary "") "action" $action "drawing" $p.Params.drawing "image" $p.Params.featured_image) }}
     <div class="wrap page-body">
       <div class="prose">{{ $p.Content }}</div>
+      {{ if and (eq $p.Section "blog") (gt (len (findRE "<li>" $p.TableOfContents)) 2) }}
+        <nav class="toc" aria-label="{{ $l.t.ui.toc }}">
+          <p>{{ $l.t.ui.toc }}</p>
+          {{ $p.TableOfContents }}
+        </nav>
+      {{ end }}
     </div>
   </article>
   {{ if in (slice "blog" "projects") $p.Section }}

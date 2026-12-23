@@ -84,7 +84,8 @@
         <p class="lead">{{ .text }}</p>
         <div class="groups">
           {{ range .groups }}
-            <div>
+            <div class="card">
+              {{ partial "service.html" .drawing }}
               <h3>{{ .name }}</h3>
               <ul>
                 {{ range .items }}
@@ -120,8 +121,17 @@
             {{ end }}
           </ul>
         </div>
+        {{ with .post }}
+          {{ $text := .text }}
+          {{ with hugo.Sites.Default.GetPage (printf "/blog/%s" .path) }}
+            <p class="practice">
+              {{ $text }}
+              <a href="{{ .RelPermalink }}" hreflang="en">{{ .Title }}</a>
+            </p>
+          {{ end }}
+        {{ end }}
       </div>
-      {{ partial "hill.html" . }}
+      {{ partial "hill.html" (dict "flip" true) }}
     </section>
   {{ end }}
 
@@ -141,25 +151,27 @@
                   type="checkbox"
                   role="switch"
                   checked
-                  data-title="{{ $harness.without }} {{ .name }}."
+                  data-title="{{ .without | default (printf "%s %s" $harness.without (cond (eq $l.code "en") (lower .name) .name)) }}."
                   data-text="{{ .fail }}"
                   autocomplete="off"
                 />
               </label>
             {{ end }}
           </fieldset>
-          <div class="outcome card">
-            <small>{{ .task }}</small>
-            <p
-              role="status"
-              data-title="{{ .ok.title }}"
-              data-text="{{ .ok.text }}"
-            >
-              <b>{{ .ok.title }}</b> <span>{{ .ok.text }}</span>
-            </p>
-            <ol aria-hidden="true">
-              {{ range .parts }}<li>{{ .log }}</li>{{ end }}
-            </ol>
+          <div class="pin">
+            <div class="outcome card">
+              <small>{{ .task }}</small>
+              <p
+                role="status"
+                data-title="{{ .ok.title }}"
+                data-text="{{ .ok.text }}"
+              >
+                <b>{{ .ok.title }}</b> <span>{{ .ok.text }}</span>
+              </p>
+              <ol aria-hidden="true">
+                {{ range .parts }}<li>{{ .log }}</li>{{ end }}
+              </ol>
+            </div>
           </div>
         </div>
       </div>
@@ -192,8 +204,10 @@
               />
             {{ end }}
             <figcaption>
-              <h3>{{ .name }}</h3>
-              <p class="role">{{ $role }}</p>
+              <div>
+                <h3>{{ .name }}</h3>
+                <p class="role">{{ $role }}</p>
+              </div>
               <p>{{ .text }}</p>
               <p class="links">
                 <a href="{{ .homepage }}" rel="noopener"
@@ -301,7 +315,8 @@
               placeholder="{{ .placeholder }}"
               autocomplete="off"
             ></textarea>
-            <button class="btn">{{ .button }}</button>
+            <button class="btn btn-light">{{ .button }}</button>
+            <small>{{ .hint }}</small>
           </form>
           <p class="direct">
             {{ .direct }}
@@ -317,9 +332,11 @@
             </button>
           </p>
         </div>
-        <div class="start">
-          <h3>{{ .start.title }}</h3>
-          <p>{{ .start.text }}</p>
+        <div class="next">
+          <h3>{{ .next.title }}</h3>
+          <ol>
+            {{ range .next.steps }}<li>{{ . }}</li>{{ end }}
+          </ol>
         </div>
       </div>
       {{ partial "skyline.html" . }}

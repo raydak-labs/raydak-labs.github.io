@@ -12,8 +12,9 @@ ui:
   imprint: { name: Legal notice and privacy, path: legal-notice }
   credits: Credits
   footer: Cloud, Kubernetes and AI agents from Stuttgart, Germany.
+  toc: In this article
   minutes: min read
-  visit: Open project
+  visit: View on %s
   all_posts: All articles
   all_projects: All projects
   older: Older articles
@@ -32,11 +33,11 @@ home:
   hero:
     title: ["Cloud that holds up.", "AI agents that pitch in."]
     text: "We plan, build and run platforms on Kubernetes and AWS, plus the AI agents and automation that take work off your team."
-    primary: Ask for a free intro call
+    primary: Request a free intro call
     secondary: What we do
 
   runs:
-    label: Sample runs
+    label: "What an agent got done overnight, in four examples:"
     approve: Approve
     context: Context
     tools: Tools
@@ -89,10 +90,11 @@ home:
 
   services:
     title: "Two specialties, one team"
-    text: AI only earns its keep when the platform underneath holds up. That's why we do both.
+    text: AI is only useful day to day if the platform underneath is solid. That's why we do both.
     groups:
       - name: Cloud and platform
-        more: { text: Our platform work, home: cloud }
+        drawing: platform
+        more: { text: How we build platforms, home: cloud }
         items:
           - {
               name: Kubernetes,
@@ -111,6 +113,7 @@ home:
               text: "From commit to production, no manual steps",
             }
       - name: AI and automation
+        drawing: agent
         more: { text: Try the harness, home: harness }
         items:
           - {
@@ -123,7 +126,7 @@ home:
             }
           - {
               name: Workshops,
-              text: "Hands-on with ChatGPT, Claude, Copilot and Cursor on real tasks",
+              text: "Hands-on with ChatGPT, Claude and Copilot, using real tasks",
             }
           - {
               name: AI strategy,
@@ -131,8 +134,8 @@ home:
             }
 
   cloud:
-    title: "Kubernetes and AWS for quiet nights"
-    text: "We start wherever you are today, and if you like, we stay until your team is ready to run it alone."
+    title: "Kubernetes and AWS that let you sleep at night"
+    text: "We start where you are today and, if you like, stay until your team is ready to run the platform on its own."
     layers:
       - {
           name: Applications and agents,
@@ -159,10 +162,11 @@ home:
           text: "Accounts, networks and permissions, all of it as code",
           tools: "AWS, Terraform, Pulumi",
         }
+    post: { text: "From our work:", path: 2025-10-24-electro-iam-permissions }
 
   harness:
-    title: [Models change., The harness stays.]
-    text: "The harness is everything around the model. It turns a clever chatbot into an agent you can hand a job to. Switch a part off and see what happens."
+    title: [Models come and go., The harness stays.]
+    text: "The harness is everything a language model needs to do real work: context, tools, permissions and checks. It turns a chatbot into an agent you can hand a job to. Switch a part off and see what happens."
     task: "The job: prepare a cluster upgrade"
     ok:
       {
@@ -175,19 +179,20 @@ home:
           name: Context,
           text: "Your docs, rules and quirks",
           log: "Read the runbook and release notes",
-          fail: "The agent has no idea that one service still relies on the old API, and rates the upgrade as harmless.",
+          fail: "The agent has no idea that one service still relies on the old API, and calls the upgrade safe.",
         }
       - {
           name: Tools,
           text: "Access to the cluster, Git, tickets and mail",
           log: "Found deprecated APIs in the cluster",
-          fail: "The agent explains beautifully how one might test the upgrade. It hasn't tested anything.",
+          fail: "The agent explains convincingly how you would test the upgrade. It hasn't tested anything.",
         }
       - {
           name: Permissions,
           text: What the agent may and may not do,
+          without: Without defined permissions,
           log: "Worked in staging, production locked",
-          fail: "The agent could go straight to production. It shouldn't be able to.",
+          fail: "Nothing stops the agent from going straight to production.",
         }
       - {
           name: Checks,
@@ -228,7 +233,7 @@ home:
         }
       - {
           name: Configarr,
-          text: "Keeps Sonarr and Radarr in sync with the TRaSH Guides. More than 600 stars on GitHub.",
+          text: "Keeps Sonarr and Radarr in sync with the TRaSH Guides, also as a CronJob in Kubernetes. More than 600 stars on GitHub.",
           kind: Open source,
           path: projects/configarr,
           drawing: configarr,
@@ -278,17 +283,23 @@ home:
         a: "We settle that together before the first line of code: which data an agent may see, which model processes it, and in which cloud or on which servers that happens."
       - q: Which models do you work with?
         a: "Whichever fits the job. We aren't tied to a vendor, and a good harness lets you switch at any time."
+      - q: What's a good place to start?
+        a: "Whatever costs you the most time right now: a shaky deployment, an overdue migration, or a task that keeps coming back. We'll look at it in the intro call, and we'll say so if a simple script is enough."
 
   contact:
     title: What are you working on?
-    text: "One sentence about your cluster, your cloud or your AI idea is enough. The intro call is free and commits you to nothing."
+    text: "One sentence about your cluster, your cloud or your AI idea is enough. The intro call is free, with no obligation."
     label: What's it about?
     placeholder: "for example: We've been putting off our Kubernetes upgrade for months."
-    button: Open as email
+    button: Write the email
+    hint: Opens your mail app.
     subject: Inquiry via raydak.de
     direct: Or write to
     copy: Copy address
     copied: Copied
-    start:
-      title: What's a good place to start?
-      text: "Whatever costs you the most time right now: a shaky deployment, an overdue migration, or a task that keeps coming back. We'll look at it in the intro call, and we'll say so if a simple script is enough."
+    next:
+      title: What happens next
+      steps:
+        - "You tell us what you are working on."
+        - "We get back to you and suggest a time."
+        - "In the intro call we work out what helps you soonest. Sometimes that's just a script."

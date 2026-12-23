@@ -1,9 +1,12 @@
 <header class="page-head evening">
   <div class="wrap">
     <div>
-      {{ with .above }}<p>{{ . }}</p>{{ end }}
+      {{ with .back }}
+        <p class="back"><a href="{{ .url }}">{{ .text }}</a></p>
+      {{ end }}
       <h1>{{ .title }}</h1>
       {{ with .lead }}<p class="lead">{{ . }}</p>{{ end }}
+      {{ with .meta }}<p class="meta">{{ . }}</p>{{ end }}
       {{ with .action }}
         <a class="btn btn-light" href="{{ .url }}" rel="noopener"
           >{{ .text }}</a
@@ -26,5 +29,5 @@
       {{ end }}
     {{ end }}
   </div>
-  {{ partial "hill.html" . }}
+  {{ partial "hill.html" (dict "tower" (not (or .drawing .image)) "flip" .drawing) }}
 </header>

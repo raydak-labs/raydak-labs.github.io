@@ -29,6 +29,9 @@
             <div class="body">
               <h2>{{ .Title }}</h2>
               <p>{{ .Params.summary | default .Description }}</p>
+              {{ with .Params.tags }}
+                <p class="tags">{{ delimit (first 3 .) ", " }}</p>
+              {{ end }}
             </div>
             {{ with .Params.drawing }}
               <div class="tile">{{ partial "drawing.html" . }}</div>

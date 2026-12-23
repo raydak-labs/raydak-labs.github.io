@@ -12,8 +12,9 @@ ui:
   imprint: { name: Impressum und Datenschutz, path: impressum }
   credits: Credits
   footer: Cloud, Kubernetes und KI-Agenten aus Stuttgart.
+  toc: In diesem Artikel
   minutes: Min. Lesezeit
-  visit: Projekt öffnen
+  visit: Auf %s ansehen
   all_posts: Alle Artikel
   all_projects: Alle Projekte
   older: Ältere Artikel
@@ -36,7 +37,7 @@ home:
     secondary: Was wir machen
 
   runs:
-    label: Beispielabläufe
+    label: "Das hat ein Agent über Nacht erledigt, vier Beispiele:"
     approve: Freigeben
     context: Kontext
     tools: Werkzeuge
@@ -92,7 +93,8 @@ home:
     text: KI bringt im Alltag nur etwas, wenn das Fundament darunter trägt. Deshalb machen wir beides.
     groups:
       - name: Cloud und Plattform
-        more: { text: Unsere Plattform-Arbeit, home: cloud }
+        drawing: platform
+        more: { text: So bauen wir Plattformen, home: cloud }
         items:
           - {
               name: Kubernetes,
@@ -111,6 +113,7 @@ home:
               text: "Vom Commit bis in die Produktion, ohne Handarbeit",
             }
       - name: KI und Automatisierung
+        drawing: agent
         more: { text: Das Harness ausprobieren, home: harness }
         items:
           - {
@@ -123,7 +126,7 @@ home:
             }
           - {
               name: Workshops,
-              text: "ChatGPT, Claude, Copilot und Cursor an echten Aufgaben üben",
+              text: "Den Umgang mit ChatGPT, Claude und Copilot an echten Aufgaben üben",
             }
           - {
               name: KI-Strategie,
@@ -159,10 +162,11 @@ home:
           text: "Accounts, Netze und Rechte, komplett als Code",
           tools: "AWS, Terraform, Pulumi",
         }
+    post: { text: "Aus der Praxis:", path: 2025-10-24-electro-iam-permissions }
 
   harness:
-    title: [Modelle wechseln., Das Harness bleibt.]
-    text: "Das Harness ist alles rund um das Modell. Es macht aus einem klugen Chatbot einen Agenten, dem Ihr eine Aufgabe überlassen könnt. Schaltet ein Teil ab und seht, was passiert."
+    title: [Modelle kommen und gehen., Das Harness bleibt.]
+    text: "Das Harness ist alles, was ein Sprachmodell zum Arbeiten braucht: Kontext, Werkzeuge, Rechte und Kontrolle. Erst damit wird aus einem Chatbot ein Agent, dem Ihr eine Aufgabe überlassen könnt. Schaltet ein Teil ab und seht, was passiert."
     task: "Auftrag: ein Cluster-Upgrade vorbereiten"
     ok:
       {
@@ -186,8 +190,9 @@ home:
       - {
           name: Rechte,
           text: Was der Agent darf und was nicht,
+          without: Ohne geregelte Rechte,
           log: "In Staging gearbeitet, Produktion gesperrt",
-          fail: "Der Agent könnte auch gleich in der Produktion loslegen. Das sollte er nicht können.",
+          fail: "Nichts hindert den Agenten daran, direkt in der Produktion loszulegen.",
         }
       - {
           name: Prüfungen,
@@ -199,7 +204,7 @@ home:
           name: Freigabe,
           text: Ein Mensch hat das letzte Wort,
           log: "Freigabe für die Produktion angefragt",
-          fail: "Das Upgrade läuft am Freitagabend los, bevor jemand darauf geschaut hat.",
+          fail: "Das Upgrade startet am Freitagabend, bevor jemand drübergeschaut hat.",
         }
       - {
           name: Protokoll,
@@ -228,7 +233,7 @@ home:
         }
       - {
           name: Configarr,
-          text: "Hält Sonarr und Radarr mit den TRaSH Guides synchron. Über 600 Sterne auf GitHub.",
+          text: "Hält Sonarr und Radarr mit den TRaSH Guides synchron, auch als CronJob in Kubernetes. Über 600 Sterne auf GitHub.",
           kind: Open Source,
           path: projects/configarr,
           drawing: configarr,
@@ -270,25 +275,31 @@ home:
   faq:
     title: Häufige Fragen
     items:
-      - q: Macht Ihr auch nur Cloud, ganz ohne KI?
-        a: "Ja. Kubernetes, AWS und DevOps sind für sich ein Schwerpunkt. Einen Agenten schlagen wir nur vor, wenn er Euch wirklich Arbeit abnimmt."
+      - q: Macht Ihr auch reine Cloud-Projekte, ganz ohne KI?
+        a: "Ja. Kubernetes, AWS und DevOps sind bei uns ein eigener Schwerpunkt. Einen Agenten schlagen wir nur vor, wenn er Euch wirklich Arbeit abnimmt."
       - q: Was ist ein Harness?
         a: "Alles, was ein Sprachmodell braucht, um verlässlich zu arbeiten: Kontext, Werkzeuge, Rechte, Prüfungen, Freigaben und Protokolle. Das Modell liefert die Ideen. Das Harness sorgt dafür, dass daraus ein nachvollziehbares Ergebnis wird."
       - q: Wo landen unsere Daten?
         a: "Das legen wir gemeinsam fest, bevor die erste Zeile Code entsteht: welche Daten ein Agent sehen darf, welches Modell sie verarbeitet und in welcher Cloud oder auf welchen Servern das passiert."
       - q: Mit welchen Modellen arbeitet Ihr?
         a: "Mit dem, das zur Aufgabe passt. Wir sind an keinen Anbieter gebunden, und ein gutes Harness lässt den Wechsel jederzeit zu."
+      - q: Womit fangen wir am besten an?
+        a: "Mit dem, was Euch gerade am meisten Zeit kostet: ein wackliges Deployment, eine überfällige Migration oder eine Aufgabe, die ständig wiederkehrt. Im Erstgespräch schauen wir uns das an und sagen Euch auch, wenn ein einfaches Skript genügt."
 
   contact:
     title: Woran sitzt Ihr gerade?
     text: "Ein Satz zu Eurem Cluster, Eurer Cloud oder Eurer KI-Idee genügt. Das Erstgespräch ist kostenlos und unverbindlich."
     label: Worum geht es?
-    placeholder: "zum Beispiel: Wir schieben unser Kubernetes-Upgrade seit Monaten vor uns her."
-    button: Als E-Mail öffnen
+    placeholder: "zum Beispiel: Unser Kubernetes-Upgrade ist seit Monaten überfällig."
+    button: E-Mail schreiben
+    hint: Öffnet Euer Mailprogramm.
     subject: Anfrage über raydak.de
     direct: Oder direkt an
     copy: Adresse kopieren
     copied: Kopiert
-    start:
-      title: Womit fangen wir am besten an?
-      text: "Mit dem, was Euch gerade am meisten Zeit kostet: ein wackliges Deployment, eine überfällige Migration oder ein Ablauf, der sich ständig wiederholt. Im Erstgespräch schauen wir es uns an und sagen auch, wenn ein einfaches Skript genügt."
+    next:
+      title: So geht es weiter
+      steps:
+        - "Ihr schreibt uns, woran Ihr sitzt."
+        - "Wir melden uns mit einem Terminvorschlag."
+        - "Im Erstgespräch klären wir, was Euch am schnellsten hilft. Manchmal ist das nur ein Skript."
