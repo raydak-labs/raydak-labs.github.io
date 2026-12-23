@@ -2,26 +2,20 @@
   {{ $l := .l }}
   <canvas id="smoke" aria-hidden="true"></canvas>
   <section class="notfound evening">
-    {{/* GitHub Pages has one 404 page for both languages. The script shows the one that fits. */}}
-    {{ range $code, $texts := hugo.Data }}
-      {{ $home := cond (eq $code "de") "/" "/en/" }}
-      {{ with $texts.ui.notfound }}
-        <div
-          class="wrap"
-          lang="{{ $code }}"
-          {{ if ne $code $l.code }}hidden{{ end }}
+    <div class="wrap">
+      <h1>{{ $l.t.ui.notfound.title }}</h1>
+      <p class="lead">{{ $l.t.ui.notfound.text }}</p>
+      <div class="actions">
+        <a class="btn btn-light" href="{{ $l.home }}"
+          >{{ $l.t.ui.notfound.button }}</a
         >
-          <h1>{{ .title }}</h1>
-          <p class="lead">{{ .text }}</p>
-          <div class="actions">
-            <a class="btn btn-light" href="{{ $home }}">{{ .button }}</a>
-          </div>
-          <p class="other" lang="{{ .other.lang }}">
-            {{ .other.text }} <a href="{{ .other.url }}">{{ .other.link }}</a>
-          </p>
-        </div>
+      </div>
+      {{ with $l.t.ui.notfound.other }}
+        <p class="other" lang="{{ lower $l.t.ui.switch.code }}">
+          {{ .text }} <a href="{{ .url }}">{{ .link }}</a>
+        </p>
       {{ end }}
-    {{ end }}
+    </div>
     {{ partial "skyline.html" . }}
   </section>
 {{ end }}

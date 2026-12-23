@@ -30,7 +30,6 @@ ui:
       {
         text: "This page doesn't exist.",
         link: Go to the English home page,
-        lang: en,
         url: /en/,
       }
 
@@ -59,7 +58,7 @@ home:
           - ["Alle Dienste geprüft, keine Auffälligkeiten", "23:05"]
         ask: Upgrade für die Produktion freigeben
         done: "Freigegeben, läuft im Wartungsfenster"
-        context: "Manifeste, Versionshinweise, Runbooks"
+        context: "Manifeste, Release Notes, Runbooks"
         tools: "Cluster auslesen, Staging ändern, Pull Requests öffnen"
         rights: Produktion nur nach Freigabe
       - name: AWS-Kosten
@@ -81,7 +80,7 @@ home:
           - [Pull Request mit Beschreibung geöffnet, "23:30"]
         ask: Pull Request freigeben
         done: Pull Request übernommen
-        context: "Repository, CI-Protokolle, Architekturregeln"
+        context: "Repository, CI-Logs, Architekturregeln"
         tools: "Branch anlegen, Tests ausführen, Pull Request öffnen"
         rights: Kein Schreibzugriff auf main
       - name: Rechnungen
@@ -126,7 +125,7 @@ home:
         items:
           - {
               name: KI-Agenten,
-              text: "Über MCP angebunden an die Systeme, die Ihr schon habt",
+              text: "Über MCP an Eure vorhandenen Systeme angebunden",
             }
           - {
               name: Harness Engineering,
@@ -134,7 +133,7 @@ home:
             }
           - {
               name: Workshops,
-              text: "ChatGPT, Claude und Copilot, geübt an echten Aufgaben",
+              text: "Mit ChatGPT, Claude und Copilot an echten Aufgaben üben",
             }
           - {
               name: KI-Strategie,
@@ -152,7 +151,7 @@ home:
         }
       - {
           name: Auslieferung,
-          text: "Getestet und automatisch ausgerollt, leicht zurückzurollen",
+          text: "Automatisch getestet und ausgerollt, schnell zurückgerollt",
           tools: "CI/CD, Container",
         }
       - {
@@ -173,7 +172,7 @@ home:
     post:
       {
         text: "Dazu im Blog:",
-        title: "DynamoDB-Zugriffsrechte auf Ebene einzelner Attribute",
+        title: "DynamoDB-Rechte bis aufs einzelne Attribut",
         path: 2025-10-24-electro-iam-permissions,
       }
 
@@ -197,7 +196,7 @@ home:
       - {
           name: Kontext,
           text: "Eure Doku, Regeln und Eigenheiten",
-          log: "Runbook und Versionshinweise gelesen",
+          log: "Runbook und Release Notes gelesen",
           fail: "Der Agent weiß nicht, dass ein Dienst noch an der alten API hängt, und stuft das Upgrade als harmlos ein.",
         }
       - {
@@ -225,6 +224,7 @@ home:
           name: Freigabe,
           text: Ein Mensch hat das letzte Wort,
           log: "Freigabe für die Produktion angefragt",
+          needs: 1,
           fail: "Das Upgrade startet am Freitagabend, bevor jemand drübergeschaut hat.",
         }
       - {
@@ -241,14 +241,14 @@ home:
       steps:
         - {
             name: Auftrag,
-            text: "Jedes Ticket legt fest, was sich ändern soll und woran man merkt, dass es fertig ist.",
+            text: "Jedes Ticket legt fest, was sich ändern soll und wann es als erledigt gilt.",
           }
         - {
             name: Umsetzung,
             text: "Ein Agent arbeitet in seinem eigenen Branch. Passt der Auftrag nicht zum Code, hält er an und meldet sich.",
           }
         - {
-            name: Prüfung,
+            name: Tests,
             text: "Vor jedem einzelnen Commit müssen Tests, Linter und Build fehlerfrei durchlaufen.",
           }
         - {
@@ -257,8 +257,8 @@ home:
           }
 
   made:
-    title: Selbst gebaut
-    text: "Produkte und Open-Source-Projekte, die wir selbst entwickelt haben."
+    title: Eigene Projekte
+    text: "Drei Open-Source-Projekte und zwei Produkte von uns."
     more: Mehr zu den Projekten
     items:
       - name: Travo
@@ -267,7 +267,7 @@ home:
         path: projects/travo
         image: images/pages/projects/travo.png
       - name: Pulumi-Linter
-        text: "Findet Pulumi-Werte, die sonst als Fehlertext in Euren Cloud-Ressourcen landen. Für ESLint und Oxlint."
+        text: "Findet Pulumi-Outputs, die sonst als Fehlertext in Euren Cloud-Ressourcen landen. Für ESLint und Oxlint."
         kind: Open Source
         path: projects/pulumi-linter
         drawing: pulumi
@@ -289,7 +289,7 @@ home:
         drawing: crbn
 
   founders:
-    title: "Wer mit Euch plant, baut auch selbst"
+    title: "Wer mit Euch plant, der baut auch"
     text: "Zwei Gründer, über 15 Jahre Erfahrung mit Software und Cloud."
     role: Gründer und Geschäftsführer
     people:
@@ -312,15 +312,15 @@ home:
 
   blog:
     title: Aus unserem Blog
-    text: "Was wir beim Bauen lernen, schreiben wir hier auf. Auf Englisch, damit alle etwas davon haben."
+    text: "Hier schreiben wir auf, was wir beim Bauen lernen. Die Artikel sind auf Englisch."
 
   faq:
     title: Häufige Fragen
     items:
       - q: Macht Ihr auch reine Cloud-Projekte, ganz ohne KI?
-        a: "Ja. Kubernetes, AWS und DevOps sind einer unserer beiden Schwerpunkte. Einen Agenten schlagen wir nur vor, wenn er Euch wirklich Arbeit abnimmt."
+        a: "Ja. Kubernetes, AWS und DevOps könnt Ihr bei uns auch einzeln beauftragen. Einen Agenten schlagen wir nur vor, wenn er Euch wirklich Arbeit abnimmt."
       - q: Wo landen unsere Daten?
-        a: "Das legen wir mit Euch fest, bevor wir etwas bauen: welche Daten ein Agent sehen darf, welches Modell sie verarbeitet und in welcher Cloud und Region oder auf welchen eigenen Servern das passiert."
+        a: "Das legen wir mit Euch fest, bevor wir etwas bauen: welche Daten ein Agent sehen darf, welches Modell sie verarbeitet und wo das passiert, ob in einer bestimmten Cloud-Region oder auf Euren eigenen Servern."
       - q: Mit welchen Modellen arbeitet Ihr?
         a: "Mit dem, das zur Aufgabe passt. Wir sind an keinen Anbieter gebunden und bauen das Harness so, dass Ihr das Modell später wechseln könnt. Die Prüfungen zeigen dann, ob das neue genauso gut arbeitet."
       - q: Womit fangen wir am besten an?

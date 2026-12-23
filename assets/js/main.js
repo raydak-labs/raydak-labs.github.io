@@ -34,13 +34,13 @@ const sameButton = new IntersectionObserver((entries) => {
 for (const button of $$(".hero .btn-light, .contact form"))
   sameButton.observe(button);
 
-// Page not found: in English for English addresses and for browsers that prefer no German.
-const lost = $$(".notfound > [lang]");
-if (lost.length) {
+// Page not found: GitHub Pages always answers with the German page. English addresses and
+// browsers that prefer no German get the English one.
+if ($(".notfound") && document.documentElement.lang === "de") {
   const english =
     location.pathname.startsWith("/en/") ||
     !navigator.languages.some((language) => language.startsWith("de"));
-  for (const text of lost) text.hidden = (text.lang === "en") !== english;
+  if (english) location.replace("/en/404.html");
 }
 addEventListener("scroll", paintHeader, { passive: true });
 paintHeader();

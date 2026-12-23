@@ -69,7 +69,7 @@
   h3 {
     font-size: 1.5rem;
     line-height: 1.25;
-    letter-spacing: -0.022em;
+    letter-spacing: -0.014em;
   }
   b,
   strong {
@@ -196,7 +196,7 @@
     content: "";
     position: absolute;
     inset: 100% 0 auto;
-    height: 1.5rem;
+    height: 0.6rem;
     background: linear-gradient(var(--bar, transparent), transparent);
     pointer-events: none;
   }
@@ -409,8 +409,8 @@
     --hill: #10112e;
   }
   .rise .hill-back {
-    fill: light-dark(#4e52e0, #8a8cff);
-    fill-opacity: 0.15;
+    fill: light-dark(#4e52e026, #8a8cff45);
+    fill-opacity: 1;
   }
 
   /* A dark section in both colour schemes */
@@ -641,9 +641,16 @@
     margin-top: 2.75rem;
   }
   .groups > div {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
     padding: 2rem 2.25rem 1.25rem;
   }
+  .groups .more {
+    margin-top: auto;
+  }
   .groups ul {
+    width: 100%;
     margin-top: 1rem;
   }
   .groups li {
@@ -797,7 +804,7 @@
   .tile {
     display: grid;
     overflow: hidden;
-    background: linear-gradient(#1c1d52, #5a50b8 62%, #c98bb4);
+    background: linear-gradient(#1c1d52, #5a50b8 62%, #c98bb4 94%, #10112e 0);
   }
   .drawing {
     display: block;
@@ -1422,6 +1429,10 @@
     --hill: var(--night);
   }
 
+  /* Nobody home */
+  .notfound .windows {
+    fill: #1a1746;
+  }
   .other {
     margin-top: 2rem;
     color: #e6e6ff;
@@ -1655,7 +1666,7 @@
       box-shadow: 0 0 0 1px var(--line);
     }
     .hero .skyline {
-      margin-top: -0.75rem;
+      margin-top: 0.25rem;
     }
     .layers {
       grid-template-columns: minmax(0, 1fr);
@@ -1835,7 +1846,7 @@
     }
     .site-footer nav {
       gap: 1.5rem 1rem;
-      grid-template-columns: auto minmax(0, 1fr);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
     .site-footer nav ul:last-child {
       display: flex;
