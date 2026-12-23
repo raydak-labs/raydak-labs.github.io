@@ -1,6 +1,6 @@
 # raydak Homepage
 
-Source of [www.raydak.de](https://www.raydak.de): Hugo with Tailwind 4 and Alpine.js, deployed to GitHub Pages on merge to `main`.
+Source of [www.raydak.de](https://www.raydak.de): Hugo with Tailwind 4, in German and English, deployed to GitHub Pages on merge to `main`.
 
 ## Development
 
@@ -14,4 +14,14 @@ pnpm dev          # http://localhost:1313, keeps running
 
 `mise run check` runs the same Hugo build as CI.
 
-On the first run after a clone some styles are missing, because Tailwind reads `hugo_stats.json`, which Hugo only writes during a build. Restart `pnpm dev` once.
+## Where things are
+
+| What                                    | Where                                                        |
+| --------------------------------------- | ------------------------------------------------------------ |
+| Texts of the home page, menu and footer | `data/de.yaml`, `data/en.yaml` (same structure, change both) |
+| Blog posts, projects, legal pages       | `content/`, English translations as `*.en.md`                |
+| Colours, light and dark                 | the variables at the top of `assets/css/styles.css`          |
+| Smoke behind the pointer                | `assets/js/smoke.js`                                         |
+| Preview images for shared links         | `assets/images/og/`, one per language                        |
+
+Blog posts are written in English, live once under `/blog/` and carry `language: en` in their front matter.

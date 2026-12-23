@@ -1,13 +1,16 @@
 {{ define "main" }}
   {{ $l := .l }}
-  {{ partial "valley-symbols.html" . }}
-  <canvas id="fog" aria-hidden="true"></canvas>
-  <section class="hero dark" data-fog=".6 .6 .95" data-valley>
-    {{ partial "valley.html" . }}
+  <canvas id="smoke" aria-hidden="true"></canvas>
+  <section class="notfound evening">
     <div class="wrap">
       <h1>{{ $l.t.ui.notfound.title }}</h1>
-      <p>{{ $l.t.ui.notfound.text }}</p>
-      <div class="actions"><a class="btn" href="{{ $l.home }}">{{ $l.t.ui.notfound.button }}</a></div>
+      <p class="lead">{{ $l.t.ui.notfound.text }}</p>
+      <div class="actions">
+        <a class="btn btn-light" href="{{ $l.home }}"
+          >{{ $l.t.ui.notfound.button }}</a
+        >
+      </div>
     </div>
+    {{ partial "skyline.html" . }}
   </section>
 {{ end }}

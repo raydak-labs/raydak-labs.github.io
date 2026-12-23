@@ -1,123 +1,155 @@
 {{ define "main" }}
   {{ $l := .l }}
   {{ $h := $l.t.home }}
-  {{ partial "valley-symbols.html" . }}
-  <canvas id="fog" aria-hidden="true"></canvas>
+  <canvas id="smoke" aria-hidden="true"></canvas>
 
-  <section class="hero" data-fog=".96 .86 .95" data-valley>
-    {{ partial "valley.html" . }}
+  <section class="hero">
+    <div class="evening"></div>
     <div class="wrap">
-      <h1>{{ range $h.hero.title }}<span>{{ . | safeHTML }}</span> {{ end }}</h1>
-      <p>{{ $h.hero.text }}</p>
+      <h1>{{ range $h.hero.title }}<span>{{ . | safeHTML }}</span>{{ end }}</h1>
+      <p class="lead">{{ $h.hero.text }}</p>
       <div class="actions">
-        <a class="btn" href="#contact">{{ $h.hero.primary }}</a>
-        <a class="btn btn-ghost" href="#services">{{ $h.hero.secondary }}</a>
+        <a class="btn btn-light" href="#contact">{{ $h.hero.primary }}</a>
+        <a class="btn btn-glass" href="#services">{{ $h.hero.secondary }}</a>
       </div>
     </div>
+    {{ partial "skyline.html" . }}
+    {{ with $h.runs }}
+      {{ $runs := . }}
+      <div class="wrap">
+        <div class="runs card">
+          <div class="tabs" role="tablist" aria-label="{{ .label }}">
+            {{ range $i, $run := .items }}
+              <button
+                role="tab"
+                id="tab-{{ $i }}"
+                aria-controls="run-{{ $i }}"
+                aria-selected="{{ eq $i 0 }}"
+                {{ if $i }}tabindex="-1"{{ end }}
+              >
+                {{ .name }}
+              </button>
+            {{ end }}
+          </div>
+          {{ range $i, $run := .items }}
+            <div
+              class="run"
+              role="tabpanel"
+              id="run-{{ $i }}"
+              aria-labelledby="tab-{{ $i }}"
+              {{ if $i }}hidden{{ end }}
+            >
+              <div>
+                <p class="run-head">
+                  <b>{{ .name }}</b> <span>{{ $runs.sample }}</span>
+                </p>
+                <ol>
+                  {{ range .steps }}
+                    <li>
+                      <svg viewBox="0 0 18 18" aria-hidden="true">
+                        <circle cx="9" cy="9" r="9" />
+                        <path d="m5.4 9.3 2.4 2.4 4.8-5.2" />
+                      </svg>
+                      <span>{{ index . 0 }}</span> <time>{{ index . 1 }}</time>
+                    </li>
+                  {{ end }}
+                </ol>
+                <div class="ask" data-done="{{ .done }}">
+                  <span role="status">{{ .ask }}</span>
+                  <button type="button" class="btn">{{ $runs.approve }}</button>
+                </div>
+              </div>
+              <dl>
+                <dt>{{ $runs.context }}</dt>
+                <dd>{{ .context }}</dd>
+                <dt>{{ $runs.tools }}</dt>
+                <dd>{{ .tools }}</dd>
+                <dt>{{ $runs.rights }}</dt>
+                <dd>{{ .rights }}</dd>
+              </dl>
+            </div>
+          {{ end }}
+        </div>
+      </div>
+    {{ end }}
   </section>
 
-  {{ with $h.shift }}
-    <section class="night night-1" id="services" data-fog=".5 .5 .92">
+  {{ with $h.services }}
+    <section id="services">
       <div class="wrap">
-        <h2><time>{{ .time }}</time> {{ .title }}</h2>
+        <h2>{{ .title }}</h2>
         <p class="lead">{{ .text }}</p>
-        <div class="shift">
-          <div class="tabs" role="tablist" aria-label="{{ .label }}">
-            {{ range $i, $run := .runs }}
-              <button role="tab" id="tab-{{ $i }}" aria-controls="run-{{ $i }}" aria-selected="{{ eq $i 0 }}" {{ if $i }}tabindex="-1"{{ end }}>{{ .name }}</button>
-            {{ end }}
-          </div>
-          <div class="runs">
-            {{ range $i, $run := .runs }}
-              <div role="tabpanel" id="run-{{ $i }}" aria-labelledby="tab-{{ $i }}" {{ if $i }}hidden{{ end }}>
-                <ol class="log">
-                  {{ range .steps }}<li><b>{{ index . 0 }}</b> <span>{{ index . 1 }}</span></li>{{ end }}
-                </ol>
-              </div>
-            {{ end }}
-            <p class="note">{{ .note }}</p>
-          </div>
+        <div class="groups">
+          {{ range .groups }}
+            <div>
+              <h3>{{ .name }}</h3>
+              <ul>
+                {{ range .items }}
+                  <li><b>{{ .name }}</b> {{ .text }}</li>
+                {{ end }}
+              </ul>
+            </div>
+          {{ end }}
         </div>
+      </div>
+    </section>
+  {{ end }}
+
+  {{ with $h.cloud }}
+    <section id="cloud">
+      <div class="wrap">
+        <h2>{{ .title }}</h2>
+        <p class="lead">{{ .text }}</p>
+        <ul class="sheet">
+          {{ range .layers }}
+            <li>
+              <b>{{ .name }}</b><span>{{ .text }}</span><em>{{ .tools }}</em>
+            </li>
+          {{ end }}
+        </ul>
       </div>
     </section>
   {{ end }}
 
   {{ with $h.harness }}
     {{ $harness := . }}
-    <section class="night night-2" id="harness" data-fog=".36 .36 .82">
+    <section id="harness">
       <div class="wrap">
-        <h2><time>{{ .time }}</time> {{ .title }}</h2>
+        <h2>{{ delimit .title "<br />" | safeHTML }}</h2>
         <p class="lead">{{ .text }}</p>
         <div class="harness">
-          <svg class="dial" viewBox="0 0 500 500" aria-hidden="true">
-            {{ range $i, $part := .parts }}
-              {{/* Six 60° segments, starting at the top. Labels in the lower half run the other way, so they stay readable. */}}
-              {{ $mid := sub (mul $i 60) 90 }}
-              {{ $flip := and (ge $i 2) (le $i 4) }}
-              {{ $r := cond $flip 204 191 }}
-              {{ $a := mul (sub $mid 27.5) (div math.Pi 180) }}
-              {{ $b := mul (add $mid 27.5) (div math.Pi 180) }}
-              {{ $x := dict "a" (add 250 (mul 198 (math.Cos $a))) "b" (add 250 (mul 198 (math.Cos $b))) "ta" (add 250 (mul $r (math.Cos $a))) "tb" (add 250 (mul $r (math.Cos $b))) }}
-              {{ $y := dict "a" (add 250 (mul 198 (math.Sin $a))) "b" (add 250 (mul 198 (math.Sin $b))) "ta" (add 250 (mul $r (math.Sin $a))) "tb" (add 250 (mul $r (math.Sin $b))) }}
-              <g data-part="{{ $i }}">
-                <path class="arc" d="M{{ printf "%.1f %.1f" $x.a $y.a }}A198 198 0 0 1 {{ printf "%.1f %.1f" $x.b $y.b }}" />
-                {{ if $flip }}
-                  <path id="arc-{{ $i }}" fill="none" d="M{{ printf "%.1f %.1f" $x.tb $y.tb }}A{{ $r }} {{ $r }} 0 0 0 {{ printf "%.1f %.1f" $x.ta $y.ta }}" />
-                {{ else }}
-                  <path id="arc-{{ $i }}" fill="none" d="M{{ printf "%.1f %.1f" $x.ta $y.ta }}A{{ $r }} {{ $r }} 0 0 1 {{ printf "%.1f %.1f" $x.tb $y.tb }}" />
-                {{ end }}
-                <text><textPath href="#arc-{{ $i }}" startOffset="50%">{{ .name }}</textPath></text>
-              </g>
-            {{ end }}
-            <circle class="core" cx="250" cy="250" r="84" />
-            <text class="core-label" x="250" y="258">Agent</text>
-          </svg>
           <fieldset>
-            <legend>{{ .task }}</legend>
-            {{ range $i, $part := .parts }}
+            <legend class="sr-only">{{ .task }}</legend>
+            {{ range .parts }}
               <label>
-                <input type="checkbox" role="switch" checked data-part="{{ $i }}" data-title="{{ $harness.without }} {{ .name }}" data-fail="{{ .fail }}" autocomplete="off" />
-                <span><strong>{{ .name }}</strong> <small>{{ .text }}</small></span>
+                <span><b>{{ .name }}</b> <small>{{ .text }}</small></span>
+                <input
+                  type="checkbox"
+                  role="switch"
+                  checked
+                  data-title="{{ $harness.without }} {{ .name }}."
+                  data-text="{{ .fail }}"
+                  autocomplete="off"
+                />
               </label>
             {{ end }}
-            <p class="outcome" role="status" data-title="{{ .ok.title }}" data-text="{{ .ok.text }}"><b>{{ .ok.title }}</b> <span>{{ .ok.text }}</span></p>
           </fieldset>
-        </div>
-      </div>
-    </section>
-  {{ end }}
-
-  {{ with $h.ops }}
-    <section class="night night-3" id="operations" data-fog=".46 .5 .95">
-      <div class="wrap">
-        <h2><time>{{ .time }}</time> {{ .title }}</h2>
-        <p class="lead">{{ .text }}</p>
-        <div class="pairs">
-          {{ range .items }}<div><h3>{{ .name }}</h3><p>{{ .text }}</p></div>{{ end }}
-        </div>
-      </div>
-    </section>
-  {{ end }}
-
-  <div class="dawn" data-fog="1 .93 .9" data-valley>
-    <div class="sun"></div>
-    {{ partial "valley.html" . }}
-  </div>
-
-  {{ with $h.team }}
-    <section class="day" id="team" data-fog=".62 .65 .98" data-tone="day">
-      <div class="wrap">
-        <h2><time>{{ .time }}</time> {{ .title }}</h2>
-        <p class="lead">{{ .text }}</p>
-        <div class="trio">
-          {{ range .items }}<div><h3>{{ .name }}</h3><p>{{ .text }}</p></div>{{ end }}
+          <div
+            class="outcome card"
+            role="status"
+            data-title="{{ .ok.title }}"
+            data-text="{{ .ok.text }}"
+          >
+            <small>{{ .task }}</small>
+            <p><b>{{ .ok.title }}</b> <span>{{ .ok.text }}</span></p>
+          </div>
         </div>
       </div>
     </section>
   {{ end }}
 
   {{ with $h.founders }}
-    <section class="day" id="founders" data-tone="day">
+    <section id="team">
       <div class="wrap founders">
         <div>
           <h2>{{ .title }}</h2>
@@ -129,16 +161,34 @@
             {{ with resources.Get .image }}
               {{ $small := .Process "fill 160x160 webp q82" }}
               {{ $large := .Process "fill 320x320 webp q82" }}
-              <img src="{{ $small.RelPermalink }}" srcset="{{ $small.RelPermalink }} 1x, {{ $large.RelPermalink }} 2x" width="160" height="160" alt="" loading="lazy" />
+              <img
+                src="{{ $small.RelPermalink }}"
+                srcset="
+                  {{ $small.RelPermalink }} 1x,
+                  {{ $large.RelPermalink }} 2x
+                "
+                width="160"
+                height="160"
+                alt=""
+                loading="lazy"
+              />
             {{ end }}
             <figcaption>
               <h3>{{ .name }}</h3>
               <p class="role">{{ $role }}</p>
               <p>{{ .text }}</p>
               <p class="links">
-                <a href="{{ .homepage }}" rel="noopener">Website<span class="sr-only">: {{ .name }}</span></a>
-                <a href="https://github.com/{{ .github }}" rel="noopener">GitHub<span class="sr-only">: {{ .name }}</span></a>
-                <a href="https://www.linkedin.com/in/{{ .linkedin }}" rel="noopener">LinkedIn<span class="sr-only">: {{ .name }}</span></a>
+                <a href="{{ .homepage }}" rel="noopener"
+                  >Website<span class="sr-only">: {{ .name }}</span></a
+                >
+                <a href="https://github.com/{{ .github }}" rel="noopener"
+                  >GitHub<span class="sr-only">: {{ .name }}</span></a
+                >
+                <a
+                  href="https://www.linkedin.com/in/{{ .linkedin }}"
+                  rel="noopener"
+                  >LinkedIn<span class="sr-only">: {{ .name }}</span></a
+                >
               </p>
             </figcaption>
           </figure>
@@ -148,23 +198,33 @@
   {{ end }}
 
   {{ with $h.made }}
-    <section class="made" id="made" data-tone="brand" data-fog=".62 .65 .98">
+    <section id="projects">
       <div class="wrap">
         <h2>{{ .title }}</h2>
         <p class="lead">{{ .text }}</p>
-        <ul class="rows">
+        <ul class="sheet">
           {{ range .items }}
             {{ $url := .url }}
             {{ with .path }}{{ $url = printf "%s%s/" $l.home . }}{{ end }}
-            {{ with .post }}{{ $url = (index hugo.Sites.Default.RegularPages.ByDate.Reverse 0).RelPermalink }}{{ with hugo.Sites.Default.GetPage (printf "/blog/%s" .) }}{{ $url = .RelPermalink }}{{ end }}{{ end }}
-            <li><a href="{{ $url }}"><strong>{{ .name }}</strong><span>{{ .text }}</span><em>{{ .kind }}</em></a></li>
+            {{ with .post }}
+              {{ $url = (index hugo.Sites.Default.RegularPages.ByDate.Reverse 0).RelPermalink }}{{ with hugo.Sites.Default.GetPage (printf "/blog/%s" .) }}
+                {{ $url = .RelPermalink }}
+              {{ end }}
+            {{ end }}
+            <li>
+              <a href="{{ $url }}"
+                ><b>{{ .name }}</b><span>{{ .text }}</span
+                ><em>{{ .kind }}</em></a
+              >
+            </li>
           {{ end }}
         </ul>
       </div>
     </section>
   {{ end }}
 
-  <section class="day day-split" data-tone="day">
+
+  <section>
     <div class="wrap split">
       {{ with $h.blog }}
         <div id="blog">
@@ -172,7 +232,13 @@
           <p class="lead">{{ .text }}</p>
           <ul class="posts">
             {{ range first 3 (where hugo.Sites.Default.RegularPages "Section" "blog").ByDate.Reverse }}
-              <li><a href="{{ .RelPermalink }}" hreflang="en"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ partial "date.html" (dict "date" .Date "code" $l.code) }}</time><span>{{ .Title }}</span></a></li>
+              <li>
+                <a href="{{ .RelPermalink }}" hreflang="en"
+                  ><time datetime="{{ .Date.Format "2006-01-02" }}"
+                    >{{ partial "date.html" (dict "date" .Date "code" $l.code) }}</time
+                  ><span>{{ .Title }}</span></a
+                >
+              </li>
             {{ end }}
           </ul>
           <a class="more" href="{{ $l.home }}blog/">{{ $l.t.ui.all_posts }}</a>
@@ -183,7 +249,10 @@
           <h2>{{ .title }}</h2>
           <div class="faq">
             {{ range .items }}
-              <details><summary>{{ .q }}</summary><p>{{ .a }}</p></details>
+              <details>
+                <summary>{{ .q }}</summary>
+                <p>{{ .a }}</p>
+              </details>
             {{ end }}
           </div>
         </div>
@@ -192,20 +261,30 @@
   </section>
 
   {{ with $h.contact }}
-    <section class="contact" id="contact" data-fog="1 .95 .86" data-tone="lamp">
+    <section class="contact evening" id="contact">
       <div class="wrap">
-        <h2><time>{{ .time }}</time> {{ .title }}</h2>
+        <h2>{{ .title }}</h2>
         <p class="lead">{{ .text }}</p>
         <form action="mailto:{{ site.Params.email }}" method="get">
           <input type="hidden" name="subject" value="{{ .subject }}" />
           <label for="wish">{{ .label }}</label>
           <div>
-            <input id="wish" name="body" type="text" placeholder="{{ .placeholder }}" autocomplete="off" />
+            <input
+              id="wish"
+              name="body"
+              type="text"
+              placeholder="{{ .placeholder }}"
+              autocomplete="off"
+            />
             <button class="btn">{{ .button }}</button>
           </div>
         </form>
-        <p class="direct">{{ .direct }} <a href="mailto:{{ site.Params.email }}">{{ site.Params.email }}</a></p>
+        <p class="direct">
+          {{ .direct }}
+          <a href="mailto:{{ site.Params.email }}">{{ site.Params.email }}</a>
+        </p>
       </div>
+      {{ partial "skyline.html" . }}
     </section>
   {{ end }}
 {{ end }}

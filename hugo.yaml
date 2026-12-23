@@ -75,10 +75,8 @@ module:
       disableWatch: true
     - source: node_modules/@fortawesome/fontawesome-free/svgs/brands
       target: assets/icons
-    - source: node_modules/@fontsource-variable/zalando-sans/files/zalando-sans-latin-wght-normal.woff2
-      target: assets/fonts/text.woff2
-    - source: node_modules/@fontsource-variable/zalando-sans-semiexpanded/files/zalando-sans-semiexpanded-latin-wght-normal.woff2
-      target: assets/fonts/head.woff2
+    - source: node_modules/@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2
+      target: assets/fonts/instrument-sans.woff2
 
 build:
   writeStats: true

@@ -5,15 +5,23 @@
   <div class="wrap page-body">
     {{ with $p.Content }}<div class="prose">{{ . }}</div>{{ end }}
     {{ $pages := $p.RegularPages }}
-    {{ if eq $p.Type "blog" }}{{ $pages = where hugo.Sites.Default.RegularPages "Section" "blog" }}{{ end }}
+    {{ if eq $p.Type "blog" }}
+      {{ $pages = where hugo.Sites.Default.RegularPages "Section" "blog" }}
+    {{ end }}
     {{ $pager := $p.Paginate $pages.ByDate.Reverse }}
     <ul class="entries">
       {{ range $pager.Pages }}
         <li>
-          <a href="{{ .RelPermalink }}" {{ with .Params.language }}hreflang="{{ . }}"{{ end }}>
+          <a
+            href="{{ .RelPermalink }}"
+            {{ with .Params.language }}hreflang="{{ . }}"{{ end }}
+          >
             <p class="meta">
               {{ if eq .Section "blog" }}
-                <time datetime="{{ .Date.Format "2006-01-02" }}">{{ partial "date.html" (dict "date" .Date "code" $l.code) }}</time><br />{{ .ReadingTime }} {{ $l.t.ui.minutes }}
+                <time datetime="{{ .Date.Format "2006-01-02" }}"
+                  >{{ partial "date.html" (dict "date" .Date "code" $l.code) }}</time
+                ><br />{{ .ReadingTime }}
+                {{ $l.t.ui.minutes }}
               {{ else }}
                 {{ .Date.Year }}
               {{ end }}
@@ -26,7 +34,13 @@
               {{ with resources.Get (strings.TrimPrefix "../assets/" .) }}
                 {{ $size := cond (gt .Width .Height) "384x288" "384x384" }}
                 {{ $thumb := .Process (printf "fill %s webp q80" $size) }}
-                <img src="{{ $thumb.RelPermalink }}" width="{{ $thumb.Width }}" height="{{ $thumb.Height }}" alt="" loading="lazy" />
+                <img
+                  src="{{ $thumb.RelPermalink }}"
+                  width="{{ $thumb.Width }}"
+                  height="{{ $thumb.Height }}"
+                  alt=""
+                  loading="lazy"
+                />
               {{ end }}
             {{ end }}
           </a>
@@ -35,8 +49,12 @@
     </ul>
     {{ if gt $pager.TotalPages 1 }}
       <nav class="pager" aria-label="Pagination">
-        {{ if $pager.HasPrev }}<a rel="prev" href="{{ $pager.Prev.URL }}">{{ $l.t.ui.newer }}</a>{{ end }}
-        {{ if $pager.HasNext }}<a rel="next" href="{{ $pager.Next.URL }}">{{ $l.t.ui.older }}</a>{{ end }}
+        {{ if $pager.HasPrev }}
+          <a rel="prev" href="{{ $pager.Prev.URL }}">{{ $l.t.ui.newer }}</a>
+        {{ end }}
+        {{ if $pager.HasNext }}
+          <a rel="next" href="{{ $pager.Next.URL }}">{{ $l.t.ui.older }}</a>
+        {{ end }}
       </nav>
     {{ end }}
   </div>

@@ -3,5 +3,7 @@
 {{- $other := cond (eq $l.code "en") "de" "en" -}}
 {{- $url := cond (eq $other "en") "/en/" "/" -}}
 {{- if eq .Section "blog" }}{{ $url = printf "%sblog/" $url }}{{ end -}}
-{{- range .Translations }}{{ if eq .Language.Lang $other }}{{ $url = .RelPermalink }}{{ end }}{{ end -}}
+{{- range .Translations }}
+  {{ if eq .Language.Lang $other }}{{ $url = .RelPermalink }}{{ end }}
+{{ end -}}
 {{- return $url -}}

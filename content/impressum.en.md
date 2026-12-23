@@ -22,4 +22,4 @@ We are neither willing nor obliged to take part in dispute resolution proceeding
 
 ## Privacy
 
-The [privacy policy](/impressum/#datenschutz) is available in German. If you have questions about your data, write to us in English at any time.
+The <a href="/impressum/#datenschutz" hreflang="de">privacy policy</a> is available in German. If you have questions about your data, write to us in English at any time.

@@ -3,8 +3,12 @@
   {{ $p := .page }}
   {{ $above := "" }}
   {{ $action := false }}
-  {{ if eq $p.Section "blog" }}{{ $above = printf "%s, %d %s" (partial "date.html" (dict "date" $p.Date "code" $l.code)) $p.ReadingTime $l.t.ui.minutes }}{{ end }}
-  {{ with $p.Params.page_link }}{{ $action = dict "url" . "text" $l.t.ui.visit }}{{ end }}
+  {{ if eq $p.Section "blog" }}
+    {{ $above = printf "%s, %d %s" (partial "date.html" (dict "date" $p.Date "code" $l.code)) $p.ReadingTime $l.t.ui.minutes }}
+  {{ end }}
+  {{ with $p.Params.page_link }}
+    {{ $action = dict "url" . "text" $l.t.ui.visit }}
+  {{ end }}
   <article>
     {{ partial "page-head.html" (dict "title" $p.Title "above" $above "lead" (cond (in (slice "blog" "projects") $p.Section) $p.Params.summary "") "action" $action) }}
     <div class="wrap page-body">
@@ -13,7 +17,16 @@
           {{ if ge .Width 700 }}
             {{ $small := .Process "resize 720x webp q80" }}
             {{ $large := .Process (printf "resize %dx webp q80" (math.Min .Width 1440 | int)) }}
-            <img class="cover" src="{{ $large.RelPermalink }}" srcset="{{ $small.RelPermalink }} 720w, {{ $large.RelPermalink }} {{ $large.Width }}w" sizes="(min-width: 800px) 720px, 100vw" width="{{ $large.Width }}" height="{{ $large.Height }}" alt="" />
+            <img
+              class="cover"
+              src="{{ $large.RelPermalink }}"
+              srcset="{{ $small.RelPermalink }} 720w, {{ $large.RelPermalink }} {{ $large.Width }}w"
+              sizes="(min-width: 800px) 720px, calc(100vw - 40px)"
+              fetchpriority="high"
+              width="{{ $large.Width }}"
+              height="{{ $large.Height }}"
+              alt=""
+            />
           {{ end }}
         {{ end }}
       {{ end }}
@@ -21,15 +34,20 @@
     </div>
   </article>
   {{ if in (slice "blog" "projects") $p.Section }}
-    <aside class="end">
+    <aside class="end evening">
       <div class="wrap">
         <h2>{{ $l.t.ui.end.title }}</h2>
         <p class="lead">{{ $l.t.ui.end.text }}</p>
         <div class="actions">
-          <a class="btn" href="{{ $l.home }}#contact">{{ $l.t.home.hero.primary }}</a>
-          <a class="btn btn-ghost" href="{{ $l.home }}{{ $p.Section }}/">{{ cond (eq $p.Section "blog") $l.t.ui.all_posts $l.t.ui.all_projects }}</a>
+          <a class="btn btn-light" href="{{ $l.home }}#contact"
+            >{{ $l.t.home.hero.primary }}</a
+          >
+          <a class="btn btn-glass" href="{{ $l.home }}{{ $p.Section }}/"
+            >{{ cond (eq $p.Section "blog") $l.t.ui.all_posts $l.t.ui.all_projects }}</a
+          >
         </div>
       </div>
+      {{ partial "skyline.html" . }}
     </aside>
   {{ end }}
 {{ end }}

@@ -1,28 +1,33 @@
-import { createFog } from "./fog.js";
+import { createSmoke } from "./smoke.js";
 
 const $ = (selector) => document.querySelector(selector);
 const $$ = (selector) => [...document.querySelectorAll(selector)];
 
 // Menu: a native popover on small screens. Close it once a link was followed.
 const menu = $("#menu");
-menu.addEventListener("click", (event) => event.target.closest("a") && menu.matches(":popover-open") && menu.hidePopover());
+menu.addEventListener("click", (event) => {
+  if (event.target.closest("a") && menu.matches(":popover-open"))
+    menu.hidePopover();
+});
 
-// Header: transparent over the hero, then in the colours of the section below it.
+// Header: transparent on top of the page, then dark or light like the ground below it.
 const header = $(".site-header");
-const zones = $$("[data-tone]");
+const skies = $$(".evening");
+const nights = [...skies, $(".site-footer")];
 const paintHeader = () => {
   const line = header.offsetHeight / 2;
-  header.toggleAttribute("data-solid", scrollY > 24);
-  const zone = zones.find((el) => {
+  const night = nights.some((el) => {
     const { top, bottom } = el.getBoundingClientRect();
     return top <= line && bottom > line;
   });
-  header.dataset.tone = zone ? zone.dataset.tone : "night";
+  header.toggleAttribute("data-solid", !night);
+  header.toggleAttribute("data-night", night && scrollY > 40);
 };
+header.dataset.live = "";
 addEventListener("scroll", paintHeader, { passive: true });
 paintHeader();
 
-// Night shift: tabs with arrow keys.
+// Sample runs: tabs with arrow keys, and an approval that can be given.
 const tabs = $$("[role=tab]");
 const openTab = (tab) => {
   for (const other of tabs) {
@@ -31,13 +36,15 @@ const openTab = (tab) => {
     other.tabIndex = on ? 0 : -1;
     const panel = document.getElementById(other.getAttribute("aria-controls"));
     panel.hidden = !on;
-    panel.classList.toggle("play", on);
+    panel.toggleAttribute("data-play", on);
   }
 };
 tabs.forEach((tab, i) => {
   tab.addEventListener("click", () => openTab(tab));
   tab.addEventListener("keydown", (event) => {
-    const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[event.key];
+    const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[
+      event.key
+    ];
     if (!step) return;
     event.preventDefault();
     const next = tabs[(i + step + tabs.length) % tabs.length];
@@ -45,72 +52,51 @@ tabs.forEach((tab, i) => {
     openTab(next);
   });
 });
-
-// Harness: every part that is switched off shows what goes wrong without it.
-let fog = null;
-const harness = $(".harness");
-if (harness) {
-  const parts = [...harness.querySelectorAll("input")];
-  const outcome = harness.querySelector(".outcome");
-  const dial = harness.querySelector(".dial");
-  harness.addEventListener("change", ({ target }) => {
-    const off = parts.filter((part) => !part.checked);
-    const shown = off.includes(target) ? target : off.at(-1);
-    outcome.firstElementChild.textContent = (shown || outcome).dataset.title;
-    outcome.lastElementChild.textContent = shown ? shown.dataset.fail : outcome.dataset.text;
-    harness.toggleAttribute("data-broken", Boolean(shown));
-    const segment = dial.querySelector(`[data-part="${target.dataset.part}"]`);
-    segment.toggleAttribute("data-off", !target.checked);
-    if (fog && !target.checked) {
-      const box = segment.getBoundingClientRect();
-      fog.puff((box.left + box.width / 2) / innerWidth, 1 - (box.top + box.height / 2) / innerHeight);
-    }
+for (const ask of $$(".ask")) {
+  ask.querySelector("button").addEventListener("click", (event) => {
+    const status = ask.querySelector("span");
+    status.textContent = ask.dataset.done;
+    status.tabIndex = -1; // the button goes away, so the focus needs a new place
+    status.focus();
+    event.target.remove();
   });
 }
+
+// Harness: every part that is switched off shows what goes wrong without it.
+const harness = $(".harness");
+harness?.addEventListener("change", ({ target }) => {
+  const outcome = harness.querySelector(".outcome");
+  const off = [...harness.querySelectorAll("input:not(:checked)")];
+  const shown = off.includes(target) ? target : off.at(-1);
+  const { title, text } = (shown || outcome).dataset;
+  outcome.querySelector("b").textContent = title;
+  outcome.querySelector("span").textContent = text;
+  outcome.toggleAttribute("data-broken", Boolean(shown));
+});
 
 // Contact: browsers encode spaces in mailto forms as "+", which mail apps show literally.
 $(".contact form")?.addEventListener("submit", (event) => {
   event.preventDefault();
   const form = event.target;
-  const label = form.querySelector("label").textContent;
-  const body = `${label}: ${form.body.value}`;
-  location.href = `${form.action}?subject=${encodeURIComponent(form.subject.value)}&body=${encodeURIComponent(form.body.value ? body : "")}`;
+  const { subject, body } = form.elements;
+  location.href = `${form.action}?subject=${encodeURIComponent(subject.value)}&body=${encodeURIComponent(body.value)}`;
 });
 
-// Fog: decoration, so it waits until the page is loaded and the browser has nothing better to do.
-const canvas = $("#fog");
-if (canvas) {
-  const scenes = $$("[data-fog]");
-  const valleys = $$("[data-valley]");
-  let stops = [];
-  let basins = [];
-  const measure = () => {
-    stops = scenes.map((el) => ({ top: el.offsetTop, color: el.dataset.fog.split(" ").map(Number) }));
-    basins = valleys.map((el) => el.offsetTop + el.offsetHeight * 0.76);
+// Smoke: starts with the first pointer movement, so it costs nothing while the page loads.
+const canvas = $("#smoke");
+if (canvas && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const dark = matchMedia("(prefers-color-scheme: dark)");
+  const tint = () => (dark.matches ? [0.72, 0.73, 1] : [0.34, 0.36, 0.9]);
+  const sky = () => {
+    const edges = skies.map((el) => el.getBoundingClientRect());
+    const end = document.body.scrollHeight;
+    return [
+      edges[0].bottom + scrollY,
+      edges.length > 1 ? edges.at(-1).top + scrollY : end,
+    ];
   };
-  const color = (y, height) => {
-    const middle = y + height / 2;
-    let result = stops[0].color;
-    for (const { top, color: next } of stops) {
-      const t = Math.min(1, Math.max(0, (middle - top) / 260));
-      result = result.map((value, i) => value + (next[i] - value) * t);
-    }
-    return result;
-  };
-  // The fog lies in whichever valley is closest to the screen.
-  const band = (y, height) => {
-    const spots = basins.map((bottom) => 1 - (bottom - y) / height);
-    const nearest = spots.reduce((a, b) => (Math.abs(a - 0.3) < Math.abs(b - 0.3) ? a : b));
-    return [nearest, 0.14, 1.15];
-  };
-  const start = async () => {
-    measure();
-    new ResizeObserver(measure).observe(document.body);
-    fog = await createFog(canvas, { color, band });
-    if (fog) canvas.dataset.ready = "";
-  };
-  const idle = window.requestIdleCallback || ((callback) => setTimeout(callback, 200));
-  const whenLoaded = () => idle(start, { timeout: 3000 });
-  if (document.readyState === "complete") whenLoaded();
-  else addEventListener("load", whenLoaded, { once: true });
+  addEventListener("pointermove", () => createSmoke(canvas, { tint, sky }), {
+    once: true,
+    passive: true,
+  });
 }

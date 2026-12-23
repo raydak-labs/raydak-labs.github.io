@@ -1,15 +1,30 @@
 {{- $l := .l -}}
 <header class="site-header">
   <div class="wrap">
-    <a class="brand" href="{{ $l.home }}" aria-label="raydak">{{ partial "logo.html" . }}<span>raydak</span></a>
+    <a class="brand" href="{{ $l.home }}" aria-label="raydak"
+      >{{ partial "logo.html" . }}<span>raydak</span></a
+    >
     <nav id="menu" popover aria-label="{{ $l.t.ui.menu }}">
       {{ range $l.t.ui.nav }}
-        <a href="{{ partial "nav-url.html" (dict "home" $l.home "item" .) }}">{{ .name }}</a>
+        <a href="{{ partial "nav-url.html" (dict "home" $l.home "item" .) }}"
+          >{{ .name }}</a
+        >
       {{ end }}
     </nav>
-    <a class="switch" href="{{ partial "switch-url.html" .page }}" hreflang="{{ lower $l.t.ui.switch.code }}" lang="{{ lower $l.t.ui.switch.code }}" title="{{ $l.t.ui.switch.label }}">
-      {{ $l.t.ui.switch.code }}<span class="sr-only">, {{ $l.t.ui.switch.label }}</span>
+    <a
+      class="switch"
+      href="{{ partial "switch-url.html" .page }}"
+      hreflang="{{ lower $l.t.ui.switch.code }}"
+      lang="{{ lower $l.t.ui.switch.code }}"
+      title="{{ $l.t.ui.switch.label }}"
+    >
+      {{ $l.t.ui.switch.code }}<span class="sr-only"
+        >, {{ $l.t.ui.switch.label }}</span
+      >
     </a>
-    <button class="burger" popovertarget="menu" aria-label="{{ $l.t.ui.menu }}"><span></span><span></span></button>
+    <a class="btn btn-small" href="{{ $l.home }}#contact">{{ $l.t.ui.cta }}</a>
+    <button class="burger" popovertarget="menu" aria-label="{{ $l.t.ui.menu }}">
+      <span></span><span></span>
+    </button>
   </div>
 </header>

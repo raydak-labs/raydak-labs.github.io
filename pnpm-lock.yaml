@@ -8,10 +8,7 @@ importers:
 
   .:
     dependencies:
-      '@fontsource-variable/zalando-sans':
-        specifier: 5.3.1
-        version: 5.3.1
-      '@fontsource-variable/zalando-sans-semiexpanded':
+      '@fontsource-variable/instrument-sans':
         specifier: 5.3.1
         version: 5.3.1
       '@fortawesome/fontawesome-free':
@@ -58,11 +55,8 @@ packages:
   '@borewit/text-codec@0.2.3':
     resolution: {integrity: sha512-49CycTz1aAZmvFcwkeFyhud1HUmRIB5Tabf7ALV+VA4Iu85MTfz2cUwzPagMFAdVBvrWdkCxG67I30tUwwpKsw==}
 
-  '@fontsource-variable/zalando-sans-semiexpanded@5.3.1':
-    resolution: {integrity: sha512-ByyW7pZFuhF4rlPFvwXJOB8tJurQxSi+gRjEfoMhiyK5OHrI75160hDPykEJsxF+W/r8hoLDCYmurFjJzo/oyw==}
-
-  '@fontsource-variable/zalando-sans@5.3.1':
-    resolution: {integrity: sha512-IRf9WwhuhMLgvFLCN2WjRFZ7EGbpF1o6CdggjGKmDdLuBJV8Yntitxx1kKhyWyXzMtCUusxoPnXqItS+RPDm/w==}
+  '@fontsource-variable/instrument-sans@5.3.1':
+    resolution: {integrity: sha512-wzGCv+XcXpLmEGHols6perKNHgP9yzf4Qvrr2Q7z10wb2SxAHmYJDsVzXSGhBrabKMalfFHBC0zOIL6MiGkK9A==}
 
   '@fortawesome/fontawesome-free@7.3.1':
     resolution: {integrity: sha512-wmglKKPDIkgV3aWlZzWECCPoGIkYCulzBwxG9+w7rc5BGapZ6cPMpoPOT8k36J0Ni7PPX6c/rsoMWfS4d1MUMg==}
@@ -1006,9 +1000,7 @@ snapshots:
 
   '@borewit/text-codec@0.2.3': {}
 
-  '@fontsource-variable/zalando-sans-semiexpanded@5.3.1': {}
-
-  '@fontsource-variable/zalando-sans@5.3.1': {}
+  '@fontsource-variable/instrument-sans@5.3.1': {}
 
   '@fortawesome/fontawesome-free@7.3.1': {}
 

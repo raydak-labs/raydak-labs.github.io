@@ -3,14 +3,19 @@
 {{- $isPost := and $p.IsPage (eq $p.Section "blog") -}}
 {{- $image := resources.Get (printf "images/og/%s.jpg" $l.code) -}}
 {{- with $p.Params.featured_image }}
-  {{- with resources.Get (strings.TrimPrefix "../assets/" .) }}{{ $image = .Process "fill 1200x630 jpg q85" }}{{ end -}}
+  {{- with resources.Get (strings.TrimPrefix "../assets/" .) }}
+    {{ $image = .Process "fill 1200x630 jpg q85" }}
+  {{ end -}}
 {{ end -}}
 <meta property="og:type" content="{{ cond $isPost "article" "website" }}" />
 <meta property="og:site_name" content="raydak" />
 <meta property="og:title" content="{{ .title }}" />
 <meta property="og:description" content="{{ .description }}" />
 <meta property="og:url" content="{{ $p.Permalink }}" />
-<meta property="og:locale" content="{{ cond (eq $l.code "en") "en_US" "de_DE" }}" />
+<meta
+  property="og:locale"
+  content="{{ cond (eq $l.code "en") "en_US" "de_DE" }}"
+/>
 {{ with $image }}
   <meta property="og:image" content="{{ .Permalink }}" />
   <meta property="og:image:width" content="{{ .Width }}" />
@@ -18,7 +23,10 @@
 {{ end }}
 <meta name="twitter:card" content="summary_large_image" />
 {{ if $isPost }}
-  <meta property="article:published_time" content="{{ $p.Date.Format "2006-01-02T15:04:05Z07:00" }}" />
+  <meta
+    property="article:published_time"
+    content="{{ $p.Date.Format "2006-01-02T15:04:05Z07:00" }}"
+  />
 {{ end }}
 
 {{- $base := strings.TrimSuffix "/" (absURL "/") -}}
@@ -34,7 +42,7 @@
   "address" (dict "@type" "PostalAddress" "streetAddress" "Kalifenweg 48" "postalCode" "70567" "addressLocality" "Stuttgart" "addressCountry" "DE")
   "founder" (apply $l.t.home.founders.people "partial" "schema-person.html" ".")
   "sameAs" (apply site.Params.socialmedia "index" "." "link")
-  "knowsAbout" (slice "AI agents" "Agent harness engineering" "Workflow automation" "Model Context Protocol" "Kubernetes" "DevOps")
+  "knowsAbout" (slice "Kubernetes" "Amazon Web Services" "DevOps" "Infrastructure as code" "AI agents" "Agent harness engineering" "Workflow automation" "Model Context Protocol")
 -}}
 {{- $graph := slice -}}
 {{- if $p.IsHome -}}
@@ -45,7 +53,9 @@
     "datePublished" ($p.Date.Format "2006-01-02T15:04:05Z07:00") "dateModified" ($p.Lastmod.Format "2006-01-02T15:04:05Z07:00")
     "author" (dict "@type" "Organization" "name" "raydak GmbH" "url" (printf "%s/" $base)) "publisher" (dict "@type" "Organization" "name" "raydak GmbH" "url" (printf "%s/" $base))
   -}}
-  {{- with $image }}{{ $post = merge $post (dict "image" .Permalink) }}{{ end -}}
+  {{- with $image }}
+    {{ $post = merge $post (dict "image" .Permalink) }}
+  {{ end -}}
   {{- $graph = $graph | append $post -}}
 {{- end -}}
 {{- with $graph }}

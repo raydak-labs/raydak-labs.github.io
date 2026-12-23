@@ -1,6 +1,6 @@
 # raydak-labs.github.io
 
-The raydak GmbH website (www.raydak.de), in German: Hugo with Tailwind 4 and Alpine.js, on GitHub Pages.
+The raydak GmbH website (www.raydak.de), in German (`/`) and English (`/en/`): Hugo with Tailwind 4, on GitHub Pages.
 
 ## Verify
 
@@ -10,13 +10,13 @@ The raydak GmbH website (www.raydak.de), in German: Hugo with Tailwind 4 and Alp
 
 Presets: https://github.com/BlackDark/agent-presets (aligned 2026-12-22; read `stack/core.md` or the relevant preset when choosing a new library/pattern or when asked to align with presets — bump the date after aligning; do not fetch during routine edits).
 Deviations:
-- Hugo (via `hugo-bin`) and Alpine.js instead of the React stack: static content site.
+- Hugo (via `hugo-bin`) and a few lines of plain JavaScript instead of the React stack: static content site.
 - Prettier instead of Biome: go-template and Tailwind class-sorting plugins.
 - No tests or type check: templates and content only; the build is the check.
 
 ## Every change
 
-Same PR, only what the change touches: the docs and README that describe it.
+Same PR, only what the change touches: the docs and README that describe it. Texts change in both languages: `data/de.yaml` and `data/en.yaml` have the same structure.
 
 ## Boundaries
 
@@ -30,4 +30,5 @@ Same PR, only what the change touches: the docs and README that describe it.
 
 ## Gotchas
 
-- The first build after a clone misses CSS classes: `hugo_stats.json` does not exist yet. Build or restart `pnpm dev` once more.
+- Do not name a component class like a Tailwind utility (`table`, `ring`): Tailwind generates the utility as well, and it wins.
+- Overrides for `.prose` stand outside the CSS layers, because the typography plugin's rules sit in a later layer.

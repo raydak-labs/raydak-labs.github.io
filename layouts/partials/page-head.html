@@ -1,8 +1,10 @@
-<header class="page-head">
+<header class="page-head evening">
   <div class="wrap">
     {{ with .above }}<p>{{ . }}</p>{{ end }}
     <h1>{{ .title }}</h1>
     {{ with .lead }}<p class="lead">{{ . }}</p>{{ end }}
-    {{ with .action }}<a class="btn" href="{{ .url }}" rel="noopener">{{ .text }}</a>{{ end }}
+    {{ with .action }}
+      <a class="btn btn-light" href="{{ .url }}" rel="noopener">{{ .text }}</a>
+    {{ end }}
   </div>
 </header>

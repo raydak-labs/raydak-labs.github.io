@@ -2,24 +2,48 @@
 <footer class="site-footer">
   <div class="wrap">
     <div>
-      <a class="brand" href="{{ $l.home }}" aria-label="raydak">{{ partial "logo.html" . }}<span>raydak</span></a>
+      <a class="brand" href="{{ $l.home }}" aria-label="raydak"
+        >{{ partial "logo.html" . }}<span>raydak</span></a
+      >
       <p>{{ $l.t.ui.footer }}</p>
-      <p><a href="mailto:{{ site.Params.email }}">{{ site.Params.email }}</a></p>
+      <p>
+        <a href="mailto:{{ site.Params.email }}">{{ site.Params.email }}</a>
+      </p>
     </div>
     <nav aria-label="Footer">
       <ul>
         {{ range $l.t.ui.nav }}
-          <li><a href="{{ partial "nav-url.html" (dict "home" $l.home "item" .) }}">{{ .name }}</a></li>
+          <li>
+            <a
+              href="{{ partial "nav-url.html" (dict "home" $l.home "item" .) }}"
+              >{{ .name }}</a
+            >
+          </li>
         {{ end }}
       </ul>
       <ul>
-        <li><a href="{{ $l.home }}{{ $l.t.ui.imprint.path }}/">{{ $l.t.ui.imprint.name }}</a></li>
+        <li>
+          <a href="{{ $l.home }}{{ $l.t.ui.imprint.path }}/"
+            >{{ $l.t.ui.imprint.name }}</a
+          >
+        </li>
         <li><a href="{{ $l.home }}credits/">{{ $l.t.ui.credits }}</a></li>
-        <li><a href="{{ partial "switch-url.html" .page }}" hreflang="{{ lower $l.t.ui.switch.code }}" lang="{{ lower $l.t.ui.switch.code }}">{{ $l.t.ui.switch.label }}</a></li>
+        <li>
+          <a
+            href="{{ partial "switch-url.html" .page }}"
+            hreflang="{{ lower $l.t.ui.switch.code }}"
+            lang="{{ lower $l.t.ui.switch.code }}"
+            >{{ $l.t.ui.switch.label }}</a
+          >
+        </li>
       </ul>
       <ul>
         {{ range site.Params.socialmedia }}
-          <li><a href="{{ .link }}" rel="me noopener">{{ partial "icon.html" .icon }}{{ .title }}</a></li>
+          <li>
+            <a href="{{ .link }}" rel="me noopener"
+              >{{ partial "icon.html" .icon }}{{ .title }}</a
+            >
+          </li>
         {{ end }}
       </ul>
     </nav>

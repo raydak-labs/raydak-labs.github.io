@@ -60,7 +60,7 @@ Pre-built **binaries and `.ipk` packages** for aarch64 and x86_64 land on [GitHu
 
 If you want to contribute or extend the UI:
 
-1. Clone [https://github.com/raydak-labs/travo](https://github.com/raydak-labs/travo).  
+1. Clone [raydak-labs/travo](https://github.com/raydak-labs/travo).  
 2. Install Node (≥ 20), pnpm (≥ 9), and Go (≥ 1.23) as documented in the README.  
 3. `pnpm install`, `cd backend && go mod tidy`, then `make dev` for the dev servers.  
 4. Use `make test`, `make lint`, and `make build` before opening a PR (see `CONTRIBUTING.md` in the repo).

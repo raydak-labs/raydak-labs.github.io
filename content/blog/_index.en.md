@@ -1,4 +1,4 @@
 ---
 title: Blog
-description: What we learn while building agents, infrastructure and tools.
+description: What we learn while building infrastructure, tools and agents.
 ---

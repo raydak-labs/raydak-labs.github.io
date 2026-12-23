@@ -4,7 +4,7 @@
   <head>
     {{ partial "head.html" (dict "page" . "l" $l) }}
   </head>
-  <body class="{{ if or .IsHome (eq .Kind "404") }}home{{ else }}inner{{ end }}">
+  <body>
     <a class="skip" href="#content">{{ $l.t.ui.skip }}</a>
     {{ partial "header.html" (dict "page" . "l" $l) }}
     <main id="content">{{ block "main" (dict "page" . "l" $l) }}{{ end }}</main>

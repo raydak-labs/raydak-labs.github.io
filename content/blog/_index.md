@@ -1,4 +1,4 @@
 ---
 title: Blog
-description: Was wir beim Bauen von Agenten, Infrastruktur und Werkzeugen lernen. Die Artikel sind auf Englisch.
+description: Was wir beim Bauen von Infrastruktur, Werkzeugen und Agenten lernen. Die Artikel sind auf Englisch.
 ---
