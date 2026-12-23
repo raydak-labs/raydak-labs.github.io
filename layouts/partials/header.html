@@ -4,32 +4,44 @@
     <a class="brand" href="{{ $l.home }}" aria-label="raydak"
       >{{ partial "logo.html" . }}<span>raydak</span></a
     >
-    <nav id="menu" popover aria-label="{{ $l.t.ui.menu }}">
+    {{/* On a phone this is a bar at the bottom of the screen: every way in sight, no menu to open. */}}
+    <nav aria-label="{{ $l.t.ui.menu }}">
       {{ range $l.t.ui.nav }}
         <a
           href="{{ partial "nav-url.html" (dict "home" $l.home "item" .) }}"
           {{ if and .path (eq $.page.Section .path) }}
             aria-current="true"
           {{ end }}
+          {{ if eq .home "team" }}class="wide"{{ end }}
           >{{ .name }}</a
         >
       {{ end }}
-      <a class="btn" href="{{ $l.home }}#contact">{{ $l.t.ui.cta }}</a>
-    </nav>
-    <a
-      class="switch"
-      href="{{ partial "switch-url.html" .page }}"
-      hreflang="{{ lower $l.t.ui.switch.code }}"
-      lang="{{ lower $l.t.ui.switch.code }}"
-      title="{{ $l.t.ui.switch.label }}"
-    >
-      {{ $l.t.ui.switch.code }}<span class="sr-only"
-        >, {{ $l.t.ui.switch.label }}</span
+      <a
+        class="switch wide"
+        href="{{ partial "switch-url.html" .page }}"
+        hreflang="{{ lower $l.t.ui.switch.code }}"
+        lang="{{ lower $l.t.ui.switch.code }}"
+        title="{{ $l.t.ui.switch.label }}"
+        >{{ $l.t.ui.switch.code }}</a
       >
-    </a>
-    <a class="btn btn-small" href="{{ $l.home }}#contact">{{ $l.t.ui.cta }}</a>
-    <button class="burger" popovertarget="menu" aria-label="{{ $l.t.ui.menu }}">
-      <span></span><span></span>
-    </button>
+      <a class="btn btn-lamp" href="{{ $l.home }}#contact"
+        ><span>{{ $l.t.ui.cta }}</span><span>{{ $l.t.ui.cta_short }}</span></a
+      >
+    </nav>
+    <div class="narrow">
+      {{ range $l.t.ui.nav }}
+        {{ if eq .home "team" }}
+          <a href="{{ $l.home }}#team">{{ .name }}</a>
+        {{ end }}
+      {{ end }}
+      <a
+        class="switch"
+        href="{{ partial "switch-url.html" .page }}"
+        hreflang="{{ lower $l.t.ui.switch.code }}"
+        lang="{{ lower $l.t.ui.switch.code }}"
+        title="{{ $l.t.ui.switch.label }}"
+        >{{ $l.t.ui.switch.code }}</a
+      >
+    </div>
   </div>
 </header>

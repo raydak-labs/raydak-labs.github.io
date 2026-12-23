@@ -3,17 +3,10 @@ import { createSmoke } from "./smoke.js";
 const $ = (selector) => document.querySelector(selector);
 const $$ = (selector) => [...document.querySelectorAll(selector)];
 
-// Menu: a native popover on small screens. Close it once a link was followed.
-const menu = $("#menu");
-menu.addEventListener("click", (event) => {
-  if (event.target.closest("a") && menu.matches(":popover-open"))
-    menu.hidePopover();
-});
-
 // Header: transparent on top of the page, then dark or light like the ground below it.
 const header = $(".site-header");
 const skies = $$(".evening");
-const nights = [...skies, ...$$(".night"), $(".site-footer")];
+const nights = $$(".evening, .morning, .night, .hero, .site-footer");
 const paintHeader = () => {
   const line = header.offsetHeight / 2;
   const night = nights.some((el) => {
@@ -24,15 +17,14 @@ const paintHeader = () => {
   header.toggleAttribute("data-night", night && scrollY > 40);
 };
 header.dataset.live = "";
-// On a phone the header button stays away while the page itself shows the same button.
-const inView = new Set();
-const sameButton = new IntersectionObserver((entries) => {
-  for (const { target, isIntersecting } of entries)
-    inView[isIntersecting ? "add" : "delete"](target);
-  header.toggleAttribute("data-quiet", inView.size > 0);
-});
-for (const button of $$(".hero .btn-light, .contact form"))
-  sameButton.observe(button);
+// The button in the header keeps quiet while the opening picture shows the same one.
+const opening = $(".hero .btn-lamp");
+if (opening)
+  new IntersectionObserver(
+    ([{ isIntersecting }]) =>
+      header.toggleAttribute("data-quiet", isIntersecting),
+    { rootMargin: "-68px 0px 0px" },
+  ).observe(opening);
 
 // Page not found: GitHub Pages always answers with the German page. English addresses and
 // browsers that prefer no German get the English one.
@@ -45,95 +37,133 @@ if ($(".notfound") && document.documentElement.lang === "de") {
 addEventListener("scroll", paintHeader, { passive: true });
 paintHeader();
 
-// Sample runs: tabs with arrow keys, and an approval that can be given.
-const tabs = $$("[role=tab]");
-const openTab = (tab) => {
-  for (const other of tabs) {
-    const on = other === tab;
-    other.setAttribute("aria-selected", on);
-    other.tabIndex = on ? 0 : -1;
-    const panel = document.getElementById(other.getAttribute("aria-controls"));
-    panel.hidden = !on;
-    panel.toggleAttribute("data-play", on);
-  }
-};
-tabs.forEach((tab, i) => {
-  tab.addEventListener("click", () => openTab(tab));
-  tab.addEventListener("keydown", (event) => {
-    const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[
-      event.key
-    ];
-    if (!step) return;
-    event.preventDefault();
-    const next = tabs[(i + step + tabs.length) % tabs.length];
-    next.focus();
-    openTab(next);
-  });
-});
-for (const ask of $$(".ask")) {
-  ask.querySelector("button").addEventListener("click", (event) => {
-    const status = ask.querySelector("span");
-    status.textContent = ask.dataset.done;
-    ask.dataset.given = "";
-    status.tabIndex = -1; // the button goes away, so the focus needs a new place
-    status.focus();
-    event.target.remove();
-  });
-}
-
-// Harness: every part that is switched off shows what goes wrong without it.
-const harness = $(".harness");
-if (harness) {
-  const card = harness.querySelector(".outcome");
-  const status = card.querySelector("p");
-  const reset = card.querySelector("button");
-  const inputs = [...harness.querySelectorAll("input")];
-  const TOOLS = 1; // without tools nothing else can happen, so that comes first
-
-  const describe = (off, latest) => {
-    if (!off.length) return status.dataset;
-    if (off.length === inputs.length) {
-      const [title, text] = card.dataset.none.split("|");
-      return { title, text };
-    }
-    const names = off.map((input) => input.dataset.name);
-    const list = [names.slice(0, -1).join(", "), names.at(-1)]
-      .filter(Boolean)
-      .join(` ${card.dataset.and} `);
-    const cause = [inputs[TOOLS], latest, off.at(-1)].find((input) =>
-      off.includes(input),
+// The town: comes after everything else, so that the page itself is there first.
+const stages = $$(".stage");
+if (stages.length) {
+  const still = matchMedia("(prefers-reduced-motion: reduce)");
+  const request = $(".request");
+  const status = request.querySelector("[role=status]");
+  const buttons = {
+    ask: request.querySelector("[data-approve]"),
+    done: request.querySelector("[data-fail]"),
+  };
+  let phase = "ask";
+  let back = 0;
+  // Say what is going on, and offer the button that fits.
+  const say = (name, values = {}) => {
+    status.textContent = request.dataset[name].replace(
+      /{(\w+)}/g,
+      (_, key) => values[key],
     );
-    return {
-      title:
-        (off.length === 1 && off[0].dataset.title) ||
-        `${card.dataset.without} ${list}.`,
-      text: cause.dataset.text,
-    };
+    for (const [key, button] of Object.entries(buttons))
+      button.hidden = key !== name;
   };
-  const update = (latest) => {
-    const off = inputs.filter((input) => !input.checked);
-    const { title, text } = describe(off, latest);
-    status.querySelector("b").textContent = title;
-    status.querySelector("span").textContent = text;
-    status.toggleAttribute("data-broken", off.length > 0);
-    reset.hidden = !off.length;
-    harness.querySelectorAll(".houses g").forEach((house, i) => {
-      house.toggleAttribute("data-off", !inputs[i].checked);
+  const onEvent = (name, values) => {
+    if (name === "block") return say("running", values);
+    if (name === "outage" || name === "healed") {
+      say(name);
+      clearTimeout(back);
+      if (name === "healed" && phase !== "running")
+        back = setTimeout(() => say(phase), 6000);
+      return;
+    }
+    phase = name;
+    if (name !== "running") say(name);
+  };
+
+  // Harness: one job, with everything or with one part missing
+  const outcome = $(".outcome");
+  const choice = () => $(".lab input:checked");
+  const showOutcome = () => {
+    const { value, dataset } = choice();
+    outcome.querySelector("h3").textContent =
+      choice().nextElementSibling.textContent;
+    outcome.querySelector("p").textContent = dataset.text;
+    outcome.querySelector("small").textContent = dataset.note;
+    outcome.toggleAttribute("data-broken", value !== "all");
+  };
+  if (choice().value !== "all") showOutcome();
+
+  const start = {
+    dusk(director) {
+      phase = "rehearse";
+      say(phase);
+      director.opening();
+    },
+    night: (director) => director.job(choice().value),
+    layers: (director) => director.takeApart(),
+    dawn: (director) => director.rest(),
+  };
+
+  const load = async () => {
+    const { createCity } = await import($("main").dataset.city);
+    const canvas = document.createElement("canvas");
+    canvas.setAttribute("aria-hidden", "true");
+    const city = await createCity(canvas, {
+      still,
+      onEvent,
+      stages: stages.map((element) => ({
+        element,
+        light: element.dataset.light,
+        labels: [...element.querySelectorAll(".sign")],
+        start: start[element.dataset.light],
+      })),
     });
-    harness.querySelectorAll(".outcome li").forEach((step, i) => {
-      const { needs = i } = step.dataset;
-      step.toggleAttribute(
-        "data-off",
-        !inputs[i].checked || !inputs[needs].checked,
+    if (!city) return;
+
+    // The button goes away, so the focus needs a new place.
+    const press = (button, action) =>
+      button.addEventListener("click", () => {
+        status.tabIndex = -1;
+        status.focus({ preventScroll: true });
+        action();
+      });
+    press(buttons.ask, () => city.approve());
+    press(buttons.done, () => city.fail());
+    $(".lab").addEventListener("change", () => city.job(choice().value));
+
+    // The platform opens on the way in, and the layer in the middle of the window lights up.
+    const model = $(".stage-layers");
+    const layers = $$(".layers li");
+    let lit = -1;
+    const follow = () => {
+      const { top, bottom } = model.getBoundingClientRect();
+      if (bottom < 0 || top > innerHeight) return;
+      city.spread(Math.min(1, Math.max(0, 1.25 - top / innerHeight / 0.6)));
+      const line = innerHeight * (innerWidth < 960 ? 0.68 : 0.55);
+      const next = layers.findLastIndex(
+        (layer, i) => i === 0 || layer.getBoundingClientRect().top < line,
       );
-    });
+      if (next === lit) return;
+      lit = next;
+      layers.forEach((layer, i) => layer.toggleAttribute("data-on", i === lit));
+      city.light(lit);
+    };
+    addEventListener("scroll", follow, { passive: true });
+    follow();
   };
-  harness.addEventListener("change", ({ target }) => update(target));
-  reset.addEventListener("click", () => {
-    for (const input of inputs) input.checked = true;
-    update();
-    inputs[0].focus({ preventScroll: true }); // the button goes away
-  });
+  $(".lab").addEventListener("change", showOutcome);
+  // Where the processor would have to draw everything, the still images stay until somebody does something.
+  const hasCard = () => {
+    const gl = document.createElement("canvas").getContext("webgl2");
+    const info = gl?.getExtension("WEBGL_debug_renderer_info");
+    const name = info ? gl.getParameter(info.UNMASKED_RENDERER_WEBGL) : "";
+    gl?.getExtension("WEBGL_lose_context")?.loseContext();
+    return gl && !/swiftshader|llvmpipe|software|basic render/i.test(name);
+  };
+  const signs = ["pointermove", "pointerdown", "wheel", "scroll", "keydown"];
+  const once = () => {
+    for (const sign of signs) removeEventListener(sign, once);
+    load().catch((error) => console.warn(error));
+  };
+  const begin = () => {
+    if (hasCard()) return once();
+    for (const sign of signs) addEventListener(sign, once, { passive: true });
+  };
+  const idle = window.requestIdleCallback ?? ((run) => setTimeout(run, 200));
+  const wait = () => idle(begin, { timeout: 1500 });
+  if (document.readyState === "complete") wait();
+  else addEventListener("load", wait);
 }
 
 // Contact: browsers encode spaces in mailto forms as "+", which mail apps show literally.

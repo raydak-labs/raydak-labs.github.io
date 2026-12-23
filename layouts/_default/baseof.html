@@ -7,7 +7,17 @@
   <body>
     <a class="skip" href="#content">{{ $l.t.ui.skip }}</a>
     {{ partial "header.html" (dict "page" . "l" $l) }}
-    <main id="content">{{ block "main" (dict "page" . "l" $l) }}{{ end }}</main>
+    {{ $city := "" }}
+    {{ if .IsHome }}
+      {{ $city = resources.Get "js/city.js" | js.Build (dict "minify" hugo.IsProduction "target" "es2022" "format" "esm") }}
+      {{ if hugo.IsProduction }}{{ $city = $city | fingerprint }}{{ end }}
+    {{ end }}
+    <main
+      id="content"
+      {{ with $city }}data-city="{{ .RelPermalink }}"{{ end }}
+    >
+      {{ block "main" (dict "page" . "l" $l) }}{{ end }}
+    </main>
     {{ partial "footer.html" (dict "page" . "l" $l) }}
     {{ $js := resources.Get "js/main.js" | js.Build (dict "minify" hugo.IsProduction "target" "es2022" "format" "esm") }}
     {{ if hugo.IsProduction }}{{ $js = $js | fingerprint }}{{ end }}

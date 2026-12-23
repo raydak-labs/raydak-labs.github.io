@@ -1,91 +1,38 @@
 {{ define "main" }}
   {{ $l := .l }}
   {{ $h := $l.t.home }}
-  <canvas id="smoke" aria-hidden="true"></canvas>
-
   <section class="hero">
-    <div class="evening">
-      <div class="wrap">
-        <h1>
-          {{ range $h.hero.title }}<span>{{ . | safeHTML }}</span>{{ end }}
-        </h1>
-        <p class="lead">{{ $h.hero.text }}</p>
-        <div class="actions">
-          <a class="btn btn-light" href="#contact">{{ $h.hero.primary }}</a>
-          <a class="btn btn-glass" href="#services">{{ $h.hero.secondary }}</a>
-        </div>
-        <a class="faces" href="#team">
-          {{ range $h.founders.people }}
-            {{ with resources.Get .image }}
-              {{ $face := .Process "fill 64x64 webp q82" }}
-              <img
-                src="{{ $face.RelPermalink }}"
-                width="32"
-                height="32"
-                alt=""
-              />
-            {{ end }}
-          {{ end }}
-          <span>{{ $h.hero.team }}</span>
-        </a>
+    {{ partial "stage.html" (dict "light" "dusk" "alt" $h.city.alt "eager" true "labels" $h.city) }}
+    <div class="wrap">
+      <h1>
+        {{ range $h.hero.title }}<span>{{ . | safeHTML }}</span>{{ end }}
+      </h1>
+      <p class="lead">{{ $h.hero.text }}</p>
+      <div class="actions">
+        <a class="btn btn-lamp" href="#contact">{{ $h.hero.primary }}</a>
       </div>
-      {{ partial "skyline.html" . }}
     </div>
-    {{ with $h.runs }}
-      {{ $runs := . }}
+    {{ with $h.city }}
       <div class="wrap">
-        <div class="runs card">
-          <h2 id="runs">{{ .label }}</h2>
-          <div class="tabs">
-            <div role="tablist" aria-labelledby="runs">
-              {{ range $i, $run := .items }}
-                <button
-                  role="tab"
-                  id="tab-{{ $i }}"
-                  aria-controls="run-{{ $i }}"
-                  aria-selected="{{ eq $i 0 }}"
-                  {{ if $i }}tabindex="-1"{{ end }}
-                >
-                  {{ .name }}
-                </button>
-              {{ end }}
-            </div>
+        <div
+          class="request"
+          data-rehearse="{{ .rehearse }}"
+          data-ask="{{ .ask }}"
+          data-running="{{ .running }}"
+          data-done="{{ .done }}"
+          data-outage="{{ .outage }}"
+          data-healed="{{ .healed }}"
+        >
+          <div>
+            <p>{{ .legend }}</p>
+            <p role="status">{{ .rest }}</p>
           </div>
-          {{ range $i, $run := .items }}
-            <div
-              class="run"
-              role="tabpanel"
-              id="run-{{ $i }}"
-              aria-labelledby="tab-{{ $i }}"
-              {{ if $i }}hidden{{ end }}
-            >
-              <div>
-                <ol>
-                  {{ range .steps }}
-                    <li>
-                      <svg viewBox="0 0 18 18" aria-hidden="true">
-                        <circle cx="9" cy="9" r="9" />
-                        <path d="m5.4 9.3 2.4 2.4 4.8-5.2" />
-                      </svg>
-                      <span>{{ index . 0 }}</span> <time>{{ index . 1 }}</time>
-                    </li>
-                  {{ end }}
-                </ol>
-                <div class="ask" data-done="{{ .done }}">
-                  <span role="status">{{ .ask }}</span>
-                  <button type="button" class="btn">{{ $runs.approve }}</button>
-                </div>
-              </div>
-              <dl>
-                <dt>{{ $runs.context }}</dt>
-                <dd>{{ .context }}</dd>
-                <dt>{{ $runs.tools }}</dt>
-                <dd>{{ .tools }}</dd>
-                <dt>{{ $runs.rights }}</dt>
-                <dd>{{ .rights }}</dd>
-              </dl>
-            </div>
-          {{ end }}
+          <button type="button" class="btn btn-plain" data-approve hidden>
+            {{ .approve }}
+          </button>
+          <button type="button" class="btn btn-plain" data-fail hidden>
+            {{ .fail }}
+          </button>
         </div>
       </div>
     {{ end }}
@@ -100,8 +47,16 @@
         </div>
         <div class="groups">
           {{ range .groups }}
-            <div class="card">
-              {{ partial "service.html" .drawing }}
+            <div>
+              {{ with resources.Get (printf "images/city/%s.webp" .drawing) }}
+                <img
+                  src="{{ .RelPermalink }}"
+                  width="{{ .Width }}"
+                  height="{{ .Height }}"
+                  alt=""
+                  loading="lazy"
+                />
+              {{ end }}
               <h3>{{ .name }}</h3>
               <ul>
                 {{ range .items }}
@@ -120,17 +75,18 @@
     </section>
   {{ end }}
 
-  {{ with $h.cloud }}
-    <section id="cloud" class="night">
-      {{ partial "rise.html" . }}
-      <div class="wrap">
-        <div class="layers">
+
+  <div class="night">
+    {{ partial "rise.html" . }}
+    {{ with $h.cloud }}
+      <section id="cloud">
+        <div class="wrap layers">
           <div>
             <h2>{{ .title }}</h2>
             <p class="lead">{{ .text }}</p>
           </div>
-          {{ partial "stack.html" . }}
-          <ul>
+          {{ partial "stage.html" (dict "light" "layers") }}
+          <ol>
             {{ range .layers }}
               <li>
                 <b>{{ .name }}</b>
@@ -138,7 +94,7 @@
                 <small>{{ .tools }}</small>
               </li>
             {{ end }}
-          </ul>
+          </ol>
           <div class="practice">
             {{ with .post }}
               {{ $post := . }}
@@ -154,83 +110,101 @@
             <a class="more" href="#contact">{{ .cta }}</a>
           </div>
         </div>
-      </div>
-      {{ partial "hill.html" (dict "flip" true) }}
-    </section>
-  {{ end }}
+      </section>
+    {{ end }}
 
-  {{ with $h.harness }}
-    {{ $harness := . }}
-    <section id="harness">
-      <div class="wrap">
-        <h2>{{ delimit .title "<br />" | safeHTML }}</h2>
-        <p class="lead">{{ .text }}</p>
-        <div class="harness">
-          <fieldset>
-            <legend class="sr-only">{{ .task }}</legend>
-            {{ range .parts }}
-              <label>
-                <span><b>{{ .name }}</b> <small>{{ .text }}</small></span>
-                <input
-                  type="checkbox"
-                  role="switch"
-                  checked
-                  data-name="{{ cond (eq $l.code "en") (lower .name) .name }}"
-                  {{ with .without }}data-title="{{ . }}."{{ end }}
-                  data-text="{{ .fail }}"
-                  autocomplete="off"
-                />
-              </label>
-            {{ end }}
-          </fieldset>
-          <div class="pin">
-            <div
-              class="outcome card"
-              data-without="{{ .without }}"
-              data-and="{{ .and }}"
-              data-none="{{ .none.title }}|{{ .none.text }}"
-            >
-              <div class="tile">{{ partial "houses.html" . }}</div>
-              <div>
-                <div class="task">
-                  <small>{{ .task }}</small>
-                  <button type="button" hidden>{{ .reset }}</button>
-                </div>
-                <p
-                  role="status"
-                  data-title="{{ .ok.title }}"
-                  data-text="{{ .ok.text }}"
-                >
-                  <b>{{ .ok.title }}</b> <span>{{ .ok.text }}</span>
-                </p>
-                <ol aria-hidden="true">
-                  {{ range .parts }}
-                    <li {{ with .needs }}data-needs="{{ . }}"{{ end }}>
-                      {{ .log }}
-                    </li>
-                  {{ end }}
-                </ol>
-              </div>
+    {{ with $h.harness }}
+      {{ $harness := . }}
+      <section id="harness">
+        <div class="wrap">
+          <h2>{{ delimit .title "<br />" | safeHTML }}</h2>
+          <p class="lead">{{ .text }}</p>
+          <div class="lab">
+            <p class="task"><b>{{ .label }}</b> {{ .task }}</p>
+            {{ partial "stage.html" (dict "light" "night" "labels" $h.city) }}
+            <div class="outcome" role="status">
+              <h3>{{ .ok.name }}</h3>
+              <p>{{ .ok.text }}</p>
+              <small>{{ .ok.note }}</small>
             </div>
+            <fieldset>
+              <legend class="sr-only">{{ .label }}</legend>
+              <label>
+                <input
+                  type="radio"
+                  name="harness"
+                  value="all"
+                  checked
+                  autocomplete="off"
+                  data-text="{{ .ok.text }}"
+                  data-note="{{ .ok.note }}"
+                />
+                <span>{{ .ok.name }}</span>
+              </label>
+              {{ range .parts }}
+                <label>
+                  <input
+                    type="radio"
+                    name="harness"
+                    value="{{ .key }}"
+                    autocomplete="off"
+                    data-text="{{ .fail }}"
+                    data-note="{{ .name }}: {{ .text }}."
+                  />
+                  <span
+                    ><i>{{ $harness.without }}&nbsp;</i
+                    >{{ cond (eq $l.code "en") (lower .name) .name }}</span
+                  >
+                </label>
+              {{ end }}
+            </fieldset>
           </div>
         </div>
-        {{ with .ours }}
-          <div class="ours">
-            <div>
-              <h3>{{ .title }}</h3>
-              <p>{{ .text }}</p>
-              <a class="more" href="{{ .url }}" rel="noopener">{{ .link }}</a>
-            </div>
-            <ol>
-              {{ range .steps }}
-                <li><b>{{ .name }}</b> {{ .text }}</li>
-              {{ end }}
-            </ol>
+      </section>
+    {{ end }}
+    {{ with $h.jobs }}
+      <section id="jobs">
+        <div class="wrap">
+          <div class="head">
+            <h2>{{ .title }}</h2>
+            <p class="lead">{{ .text }}</p>
           </div>
-        {{ end }}
-      </div>
-    </section>
-  {{ end }}
+          <ol class="shift">
+            {{ range .items }}
+              <li>
+                <time>{{ .at }}</time>
+                <h3>{{ .name }}</h3>
+                <p>{{ .text }}</p>
+                <p>{{ $h.jobs.you }} <b>{{ .you }}</b></p>
+              </li>
+            {{ end }}
+            {{ with .morning }}
+              <li>
+                <time>{{ .at }}</time>
+                <h3>{{ .name }}</h3>
+                <p>{{ .text }}</p>
+              </li>
+            {{ end }}
+          </ol>
+          {{ with $h.harness.ours }}
+            <div class="ours">
+              <div>
+                <h3>{{ .title }}</h3>
+                <p>{{ .text }}</p>
+                <a class="more" href="{{ .url }}" rel="noopener">{{ .link }}</a>
+              </div>
+              <ol>
+                {{ range .steps }}
+                  <li><b>{{ .name }}</b> {{ .text }}</li>
+                {{ end }}
+              </ol>
+            </div>
+          {{ end }}
+        </div>
+      </section>
+    {{ end }}
+    {{ partial "hill.html" (dict "flip" true) }}
+  </div>
 
   {{ with $h.founders }}
     <section id="team">
@@ -241,7 +215,7 @@
         </div>
         {{ $role := .role }}
         {{ range .people }}
-          <figure class="card">
+          <figure>
             {{ with resources.Get .image }}
               {{ $small := .Process "fill 160x160 webp q82" }}
               {{ $large := .Process "fill 320x320 webp q82" }}
@@ -284,8 +258,7 @@
   {{ end }}
 
   {{ with $h.made }}
-    <section id="projects" class="night">
-      {{ partial "rise.html" . }}
+    <section id="projects">
       <div class="wrap">
         <div class="head">
           <h2>{{ .title }}</h2>
@@ -296,16 +269,18 @@
             {{ $url := .url }}
             {{ with .path }}{{ $url = printf "%s%s/" $l.home . }}{{ end }}
             <li>
-              <a class="card" href="{{ $url }}">
+              <a href="{{ $url }}">
                 {{ with .image }}
                   {{ with (resources.Get .).Process "crop 1036x615 TopRight webp q82" }}
-                    <img
-                      src="{{ .RelPermalink }}"
-                      width="{{ .Width }}"
-                      height="{{ .Height }}"
-                      alt=""
-                      loading="lazy"
-                    />
+                    <div class="screen">
+                      <img
+                        src="{{ .RelPermalink }}"
+                        width="{{ .Width }}"
+                        height="{{ .Height }}"
+                        alt=""
+                        loading="lazy"
+                      />
+                    </div>
                   {{ end }}
                 {{ else }}
                   <div class="tile">{{ partial "drawing.html" .drawing }}</div>
@@ -313,8 +288,7 @@
                 <div>
                   <h3>{{ .name }}</h3>
                   <p>{{ .text }}</p>
-                  <small>{{ .kind }}</small>
-                  {{ with .stars }}<small class="stars">{{ . }}</small>{{ end }}
+                  <small>{{ .kind }}{{ with .stars }}, {{ . }}{{ end }}</small>
                 </div>
               </a>
             </li>
@@ -322,7 +296,6 @@
         </ul>
         <a class="more" href="{{ $l.home }}projects/">{{ .more }}</a>
       </div>
-      {{ partial "hill.html" (dict "flip" false) }}
     </section>
   {{ end }}
 
@@ -372,7 +345,7 @@
   {{ end }}
 
   {{ with $h.contact }}
-    <section class="contact evening" id="contact">
+    <section class="contact morning" id="contact">
       {{ partial "rise.html" . }}
       <div class="wrap">
         <div>
@@ -388,7 +361,7 @@
               placeholder="{{ .placeholder }}"
               autocomplete="off"
             ></textarea>
-            <button class="btn btn-light">{{ .button }}</button>
+            <button class="btn btn-lamp">{{ .button }}</button>
             <small role="status" data-fallback="{{ .fallback }}"
               >{{ .hint }}</small
             >
@@ -423,7 +396,7 @@
           </p>
         </div>
       </div>
-      {{ partial "skyline.html" . }}
+      {{ partial "stage.html" (dict "light" "dawn") }}
     </section>
   {{ end }}
 {{ end }}

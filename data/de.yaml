@@ -4,11 +4,12 @@ ui:
   menu: Menü
   nav:
     - { name: Leistungen, home: services }
-    - { name: Eigene Projekte, path: projects }
+    - { name: Projekte, path: projects }
     - { name: Über uns, home: team }
     - { name: Blog, path: blog }
   switch: { code: EN, label: English version }
   cta: Erstgespräch
+  cta_short: Erstgespräch
   imprint: { name: Impressum und Datenschutz, path: impressum }
   credits: Credits
   footer: Cloud, Kubernetes und KI-Agenten aus Stuttgart.
@@ -38,65 +39,24 @@ home:
   description: raydak berät, baut und betreibt Cloud-Plattformen mit Kubernetes und AWS, dazu KI-Agenten und Automatisierung. Kostenloses Erstgespräch.
   hero:
     title: ["Cloud, die läuft.", "KI&#8209;Agenten, die&nbsp;mitarbeiten."]
-    text: "Wir planen, bauen und betreiben Plattformen auf Kubernetes und AWS, dazu KI-Agenten und Automatisierung, die Eurem Team Arbeit abnehmen."
+    text: "Wir bauen und betreiben Plattformen auf Kubernetes und AWS, dazu KI-Agenten, die Eurem Team Arbeit abnehmen."
     primary: Kostenloses Erstgespräch anfragen
-    secondary: Was wir machen
-    team: Ihr sprecht direkt mit Vincent und Eduard
 
-  runs:
-    label: "Ein Agent in der Nachtschicht: vier Beispiele"
+  # The live town in the hero: the agent rehearses in staging, the visitor approves.
+  city:
+    alt: "Modell von Stuttgart in der Abenddämmerung: Häuser mit hellen Fenstern stehen auf Platten im Nebel, auf dem Hügel der Fernsehturm."
+    staging: Staging
+    production: Produktion
+    legend: "Jedes Haus ein Dienst, jede Laterne ein Agent."
+    rest: In Staging geprobt. In die Produktion geht es erst mit Eurer Freigabe.
+    rehearse: Der Agent probt ein Cluster-Upgrade in Staging.
+    ask: "Das Upgrade ist geprobt. Darf es in die Produktion?"
     approve: Freigeben
-    context: Kontext
-    tools: Werkzeuge
-    rights: Rechte
-    items:
-      - name: Cluster-Upgrade
-        steps:
-          - [Veraltete APIs in 14 Manifesten gefunden, "21:04"]
-          - [Änderungen als Pull Request vorbereitet, "21:38"]
-          - [Upgrade in Staging durchgespielt, "22:40"]
-          - ["Alle Dienste geprüft, keine Auffälligkeiten", "23:05"]
-        ask: Upgrade für die Produktion freigeben
-        done: "Freigegeben, läuft im Wartungsfenster"
-        context: "Manifeste, Release Notes, Runbooks"
-        tools: "Cluster auslesen, Staging ändern, Pull Requests öffnen"
-        rights: Produktion nur nach Freigabe
-      - name: AWS-Rechte
-        steps:
-          - [Rollen mit zu vielen Rechten gefunden, "21:02"]
-          - [Mit den tatsächlichen Zugriffen verglichen, "21:20"]
-          - [Engere Policies in Terraform geschrieben, "21:55"]
-          - [Terraform-Plan erstellt und geprüft, "22:30"]
-        ask: Terraform-Plan freigeben
-        done: Plan freigegeben
-        context: "IAM-Rollen, CloudTrail, Terraform-Code"
-        tools: "IAM und CloudTrail auslesen, Terraform-Plan erstellen"
-        rights: Änderungen nur über den freigegebenen Plan
-      - name: Build-Fehler
-        steps:
-          - [Fehlgeschlagenen Build untersucht, "21:10"]
-          - ["Ursache gefunden, Fix geschrieben", "21:52"]
-          - ["Tests ergänzt, alle laufen durch", "22:20"]
-          - [Pull Request mit Beschreibung geöffnet, "23:30"]
-        ask: Pull Request freigeben
-        done: Pull Request übernommen
-        context: "Repository, CI-Logs, Architekturregeln"
-        tools: "Branch anlegen, Tests ausführen, Pull Request öffnen"
-        rights: Kein Schreibzugriff auf main
-      - name: Alarm um zwei
-        steps:
-          - ["Alarm angenommen: Der Shop antwortet langsam", "02:13"]
-          - ["Logs, Metriken und letzte Deployments verglichen", "02:16"]
-          - [
-              "Ursache gefunden: Speicherlimit im neuen Release zu knapp",
-              "02:21",
-            ]
-          - ["Rollback vorbereitet, Bericht geschrieben", "02:24"]
-        ask: Rollback freigeben
-        done: "Rollback läuft, der Bericht liegt im Ticket"
-        context: "Runbooks, Dashboards, Deployment-Verlauf"
-        tools: "Logs und Metriken auslesen, Rollback vorbereiten, Tickets anlegen"
-        rights: Eingriffe nur nach Freigabe
+    running: "Freigegeben: {done} von {all} Blöcken sind aktualisiert."
+    done: "Fertig, kein Licht ging aus. Und wenn ein ganzer Block ausfällt?"
+    fail: Ausprobieren
+    outage: Ein Block ist ausgefallen. Der nächste Agent ist unterwegs.
+    healed: "Läuft wieder. Neu starten darf er allein, ein Upgrade nur mit Eurer Freigabe."
 
   services:
     title: "Zwei Schwerpunkte, ein Team"
@@ -183,58 +143,51 @@ home:
 
   harness:
     title: [Modelle kommen und gehen., Das Harness bleibt.]
-    text: "Ein Harness ist die Arbeitsumgebung für ein Sprachmodell. Erst damit wird aus einem Chatbot ein Agent, dem Ihr eine Aufgabe überlassen könnt. Schaltet einen Baustein ab und seht, was passiert."
-    task: "Auftrag: ein Cluster-Upgrade vorbereiten"
+    text: "Ein Harness ist die Arbeitsumgebung für ein Sprachmodell. Erst damit wird aus einem Chatbot ein Agent, dem Ihr eine Aufgabe überlassen könnt."
+    task: "Er soll ein Cluster-Upgrade vorbereiten. Nehmt ihm einen Baustein weg."
+    label: "Und wenn dem Agenten etwas fehlt?"
+    without: Ohne
     ok:
       {
-        title: Alles an.,
+        name: Mit allem,
         text: "Upgrade in Staging durchgespielt, Pull Request vorbereitet, Freigabe angefragt. Ihr entscheidet beim ersten Kaffee.",
+        note: "Alle sechs Bausteine sind da.",
       }
-    without: Ohne
-    and: und
-    none:
-      { title: Alles aus., text: "Übrig bleibt ein Chatbot, der gut klingt." }
-    reset: Alles einschalten
     parts:
       - {
+          key: context,
           name: Kontext,
           text: "Eure Doku, Regeln und Eigenheiten",
-          log: "Runbook und Release Notes gelesen",
           fail: "Der Agent weiß nicht, dass ein Dienst noch an der alten API hängt, und stuft das Upgrade als harmlos ein.",
         }
       - {
+          key: tools,
           name: Werkzeuge,
-          text: "Zugriff auf Cluster, Git, Tickets und E-Mail",
-          log: "Veraltete APIs im Cluster gefunden",
+          text: "Zugriff auf Cluster, Git, Tickets und E‑Mail",
           fail: "Der Agent beschreibt überzeugend, wie man das Upgrade testen würde. Getestet hat er nichts.",
         }
       - {
-          name: Rechte,
+          key: rights,
+          name: Grenzen,
           text: Was der Agent darf und was nicht,
-          without: Ohne geregelte Rechte,
-          log: "In Staging gearbeitet, Produktion gesperrt",
-          needs: 1,
           fail: "Nichts hindert den Agenten daran, direkt in der Produktion loszulegen.",
         }
       - {
+          key: checks,
           name: Prüfungen,
           text: "Jedes Ergebnis wird geprüft, bevor es zu Euch kommt",
-          log: "Alle Dienste nach dem Upgrade getestet",
-          needs: 1,
           fail: "Ein Dienst startet nach dem Upgrade nicht mehr. Der Agent meldet trotzdem Vollzug.",
         }
       - {
+          key: approval,
           name: Freigabe,
           text: Ein Mensch hat das letzte Wort,
-          log: "Freigabe für die Produktion angefragt",
-          needs: 1,
           fail: "Das Upgrade startet am Freitagabend, bevor jemand drübergeschaut hat.",
         }
       - {
+          key: log,
           name: Protokoll,
-          without: Ohne Protokoll,
           text: Jeder Schritt nachvollziehbar,
-          log: "Jeden Schritt aufgezeichnet",
           fail: "Am Morgen stimmt etwas nicht, und niemand kann sagen, was sich geändert hat.",
         }
     ours:
@@ -259,6 +212,32 @@ home:
             name: Review,
             text: "Ein zweiter Agent liest die Änderung mit frischem Blick, bis nichts mehr offen ist.",
           }
+
+  jobs:
+    title: Vier Aufträge für die Nachtschicht
+    text: "Eine Nacht als Beispiel: Der Agent bereitet vor, entscheiden müsst Ihr."
+    you: Ihr entscheidet über
+    items:
+      - at: "21:00"
+        name: Cluster-Upgrade
+        text: "Findet veraltete APIs, bereitet die Änderungen als Pull Request vor und spielt das Upgrade in Staging durch."
+        you: die Produktion
+      - at: "23:30"
+        name: AWS-Rechte
+        text: "Vergleicht Rollen mit den tatsächlichen Zugriffen und schreibt engere Policies in Terraform."
+        you: den Terraform-Plan
+      - at: "02:13"
+        name: Alarm
+        text: "Vergleicht Logs, Metriken und die letzten Deployments, bereitet den Rollback vor und schreibt den Bericht."
+        you: "den Rollback, noch in der Nacht"
+      - at: "04:40"
+        name: Build-Fehler
+        text: "Liest die CI-Logs, schreibt den Fix, ergänzt Tests und öffnet einen Pull Request."
+        you: den Pull Request
+    morning:
+      at: "07:00"
+      name: Guten Morgen
+      text: "Alle Ergebnisse liegen bereit, mit Tests und Protokoll. Jetzt seid Ihr dran."
 
   made:
     title: Eigene Projekte
