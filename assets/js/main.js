@@ -162,7 +162,8 @@ for (const copy of $$("[data-copy]")) {
 
 // Smoke: starts with the first pointer movement, so it costs nothing while the page loads.
 const canvas = $("#smoke");
-if (canvas && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+if (canvas) {
+  const still = matchMedia("(prefers-reduced-motion: reduce)");
   const dark = matchMedia("(prefers-color-scheme: dark)");
   const tint = () => (dark.matches ? [0.72, 0.73, 1] : [0.34, 0.36, 0.9]);
   const sky = () => {
@@ -173,8 +174,10 @@ if (canvas && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
       edges.length > 1 ? edges.at(-1).top + scrollY : end,
     ];
   };
-  addEventListener("pointermove", () => createSmoke(canvas, { tint, sky }), {
-    once: true,
-    passive: true,
-  });
+  const start = () => {
+    if (still.matches) return;
+    removeEventListener("pointermove", start);
+    createSmoke(canvas, { tint, sky, still });
+  };
+  addEventListener("pointermove", start, { passive: true });
 }

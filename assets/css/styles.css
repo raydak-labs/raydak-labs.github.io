@@ -1452,7 +1452,7 @@
     background: linear-gradient(
       #10112e,
       #25266a 40%,
-      #5a50b8 calc(100% - 9rem),
+      #5a50b8 max(62%, 100% - 9rem),
       #b57db5
     );
   }
@@ -1815,6 +1815,9 @@
     .hero .btn,
     .contact .btn {
       flex: 1 1 100%;
+      padding-inline: 1rem;
+      text-align: center;
+      white-space: normal;
     }
     .run > div {
       padding: 1.1rem 1.1rem 1.2rem;

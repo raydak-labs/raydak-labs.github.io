@@ -23,4 +23,4 @@ Travo is where we show in public how we work with AI agents. Every ticket has ac
 
 ## Getting started
 
-You need a router with OpenWrt 25.12 or newer. The guide and the source code are on [GitHub](https://github.com/raydak-labs/travo).
+You need an aarch64 router with OpenWrt 25.12 or newer. The guide and the source code are on [GitHub](https://github.com/raydak-labs/travo).

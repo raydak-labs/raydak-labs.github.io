@@ -23,4 +23,4 @@ An Travo zeigen wir offen, wie wir mit KI-Agenten arbeiten. Jedes Ticket hat pr√
 
 ## Loslegen
 
-Ihr braucht einen Router mit OpenWrt 25.12 oder neuer. Die Anleitung und den Quellcode findet Ihr auf [GitHub](https://github.com/raydak-labs/travo).
+Ihr braucht einen Router mit aarch64-Prozessor und OpenWrt 25.12 oder neuer. Die Anleitung und den Quellcode findet Ihr auf [GitHub](https://github.com/raydak-labs/travo).

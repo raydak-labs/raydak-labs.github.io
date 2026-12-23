@@ -229,6 +229,7 @@ home:
         }
       - {
           name: Protokoll,
+          without: Ohne Protokoll,
           text: Jeder Schritt nachvollziehbar,
           log: "Jeden Schritt aufgezeichnet",
           fail: "Am Morgen stimmt etwas nicht, und niemand kann sagen, was sich geändert hat.",

@@ -42,7 +42,7 @@ const PASSES = {
       o = vec4((page ? tint : vec3(1.)) * a, a); }`,
 };
 
-export async function createSmoke(canvas, { tint, sky }) {
+export async function createSmoke(canvas, { tint, sky, still }) {
   const gl = canvas.getContext("webgl2", {
     antialias: false,
     depth: false,
@@ -235,7 +235,7 @@ export async function createSmoke(canvas, { tint, sky }) {
   const loop = (now) => {
     step(Math.min((now - last) / 1000, 1 / 30));
     last = now;
-    if (now < until) frame = requestAnimationFrame(loop);
+    if (now < until && !still.matches) frame = requestAnimationFrame(loop);
     else {
       frame = 0;
       gl.bindFramebuffer(gl.FRAMEBUFFER, null);
@@ -244,7 +244,7 @@ export async function createSmoke(canvas, { tint, sky }) {
   };
   const wake = () => {
     until = performance.now() + SECONDS * 1000;
-    if (frame || document.hidden) return;
+    if (frame || document.hidden || still.matches) return;
     last = performance.now();
     frame = requestAnimationFrame(loop);
   };

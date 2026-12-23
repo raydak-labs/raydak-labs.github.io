@@ -12,7 +12,7 @@ Pulumi beschreibt Cloud-Infrastruktur in echtem Code. Viele Werte stehen dabei e
 ## Was der Linter macht
 
 - **Er findet solche Stellen** schon im Editor und in der CI-Pipeline.
-- **Er korrigiert sie selbst** und stellt auf `pulumi.interpolate` um.
+- **Er korrigiert sie selbst** und stellt auf `pulumi.interpolate` um, sofern die Datei `pulumi` als Namespace importiert.
 - **Er passt zu Eurem Werkzeug:** dieselben Regeln gibt es für ESLint und für Oxlint.
 
 ## Loslegen
