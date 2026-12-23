@@ -12,7 +12,7 @@ Germany
 
 Commercial register: HRB 782768, Amtsgericht Stuttgart
 
-Represented by its managing directors Vincent Link and Eduard Marbach
+Represented by its managing directors Eduard Marbach and Vincent Link
 
 Email: [hello@raydak.de](mailto:hello@raydak.de)
 

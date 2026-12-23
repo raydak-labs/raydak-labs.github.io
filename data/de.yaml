@@ -277,20 +277,20 @@ home:
     role: Gründer und Geschäftsführer
     people:
       - {
-          name: Vincent Link,
-          image: images/pages/home/vincent.jpg,
-          text: "Mich reizen Probleme, die kompliziert aussehen und am Ende eine einfache Lösung haben.",
-          github: linkvt,
-          linkedin: linkvt,
-          homepage: "https://www.linkvt.de",
-        }
-      - {
           name: Eduard Marbach,
           image: images/pages/home/eddi.png,
           text: "Ich berate vor allem zu Kubernetes und AWS. Ausgelernt hat man da nie.",
           github: BlackDark,
           linkedin: eduard-marbach-716445134,
           homepage: "https://eduard-marbach.de",
+        }
+      - {
+          name: Vincent Link,
+          image: images/pages/home/vincent.jpg,
+          text: "Mich reizen Probleme, die kompliziert aussehen und am Ende eine einfache Lösung haben.",
+          github: linkvt,
+          linkedin: linkvt,
+          homepage: "https://www.linkvt.de",
         }
 
   blog:

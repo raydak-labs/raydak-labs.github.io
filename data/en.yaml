@@ -281,20 +281,20 @@ home:
     role: Co-founder and managing director
     people:
       - {
-          name: Vincent Link,
-          image: images/pages/home/vincent.jpg,
-          text: "I'm drawn to problems that look complicated and turn out to have a simple solution.",
-          github: linkvt,
-          linkedin: linkvt,
-          homepage: "https://www.linkvt.de",
-        }
-      - {
           name: Eduard Marbach,
           image: images/pages/home/eddi.png,
           text: "Most of my consulting is on Kubernetes and AWS, where there's always more to learn.",
           github: BlackDark,
           linkedin: eduard-marbach-716445134,
           homepage: "https://eduard-marbach.de",
+        }
+      - {
+          name: Vincent Link,
+          image: images/pages/home/vincent.jpg,
+          text: "I'm drawn to problems that look complicated and turn out to have a simple solution.",
+          github: linkvt,
+          linkedin: linkvt,
+          homepage: "https://www.linkvt.de",
         }
 
   blog:

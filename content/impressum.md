@@ -20,8 +20,8 @@ description: Impressum und Datenschutzerklärung der raydak GmbH, Stuttgart.
     </p>
     <p>
     <strong>Vertreten durch:</strong><br />
-    Vincent Link<br />
-    Eduard Marbach
+    Eduard Marbach<br />
+    Vincent Link
     </p>
     <h2>Kontakt</h2>
     <p>
