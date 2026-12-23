@@ -6,7 +6,6 @@
   <nav class="flex items-center justify-center px-4 sm:px-0">
     <div class="flex w-0 flex-1">
       <div class="mx-auto border-t-2 border-indigo-300">
-        <!-- Don't show on 1st and 2nd page -->
         {{ if and (ne $pag.PageNumber 1) (ne $pag.PageNumber 2) }}
           <a
             href="{{ $pag.First.URL }}"
@@ -27,7 +26,6 @@
 
         {{ range $pag.Pagers }}
           {{ if eq . $pag }}
-            <!-- Current Page -->
             <a class="page-item active font-black"
               ><a
                 href="{{ .URL }}"
@@ -37,7 +35,6 @@
             </a>
           {{ else if and (ge .PageNumber (sub $pag.PageNumber 2)) (le .PageNumber (add $pag.PageNumber 2)) }}
             {{ $.Scratch.Set "dot_rendered" false }}
-            <!-- Render prev 2 page and next 2 pages -->
             <a class="page-item"
               ><a
                 href="{{ .URL }}"
@@ -46,7 +43,6 @@
               >
             </a>
           {{ else if eq ($.Scratch.Get "dot_rendered") false }}
-            <!-- render skip pages -->
             {{ $.Scratch.Set "dot_rendered" true }}
             <a class="page-item disabled"
               ><a
@@ -69,7 +65,6 @@
         {{ end }}
 
 
-        <!-- Don't show on last and 2nd last page -->
         {{ if and (ne $pag.PageNumber $pag.TotalPages) ((ne $pag.PageNumber (sub $pag.TotalPages 1))) }}
           <a class="page-item"
             ><a

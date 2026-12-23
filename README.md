@@ -1,14 +1,17 @@
 # raydak Homepage
 
-## Setup
+Source of [www.raydak.de](https://www.raydak.de): Hugo with Tailwind 4 and Alpine.js, deployed to GitHub Pages on merge to `main`.
 
-1. Install nodejs and pnpm
-2. `pnpm i` to install the dependencies
+## Development
 
-## Usage
+Requires [mise](https://mise.jdx.dev), [activated in your shell](https://mise.jdx.dev/getting-started.html).
 
-Run `pnpm dev` to start a local live-reloading dev server running on http://localhost:1313.
+```bash
+mise install
+pnpm install
+pnpm dev          # http://localhost:1313, keeps running
+```
 
-After cloning the repo you might see a page that does not look right, in this case stop and execute the command above again.
-Hugo generates a `hugo_stats.json` file for tailwind to generate the css classes, but as this file is missing after the initial clone it behaves incorrectly at least right now.
-Subsequent changes to the code are correctly detected.
+`mise run check` runs the same Hugo build as CI.
+
+On the first run after a clone some styles are missing, because Tailwind reads `hugo_stats.json`, which Hugo only writes during a build. Restart `pnpm dev` once.
