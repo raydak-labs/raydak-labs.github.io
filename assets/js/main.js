@@ -80,9 +80,11 @@ harness?.addEventListener("change", ({ target }) => {
   outcome.querySelector("b").textContent = title;
   outcome.querySelector("span").textContent = text;
   outcome.toggleAttribute("data-broken", Boolean(shown));
-  harness.querySelectorAll(".outcome li").forEach((step, i) => {
-    step.toggleAttribute("data-off", !inputs[i].checked);
-  });
+  for (const row of [".outcome li", ".houses g"]) {
+    harness.querySelectorAll(row).forEach((part, i) => {
+      part.toggleAttribute("data-off", !inputs[i].checked);
+    });
+  }
 });
 
 // Contact: browsers encode spaces in mailto forms as "+", which mail apps show literally.
@@ -91,6 +93,8 @@ $(".contact form")?.addEventListener("submit", (event) => {
   const form = event.target;
   const { subject, body } = form.elements;
   location.href = `${form.action}?subject=${encodeURIComponent(subject.value)}&body=${encodeURIComponent(body.value)}`;
+  const hint = form.querySelector("small");
+  hint.textContent = hint.dataset.fallback;
 });
 
 const copy = $("[data-copy]");

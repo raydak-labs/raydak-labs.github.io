@@ -26,6 +26,12 @@ ui:
     title: Hier brennt kein Licht.
     text: Die Seite gibt es nicht oder nicht mehr. Auf der Startseite ist jemand wach.
     button: Zur Startseite
+    other:
+      {
+        text: "This page doesn't exist.",
+        link: Go to the English home page,
+        url: /en/,
+      }
 
 home:
   title: Kubernetes, AWS und KI-Agenten aus Stuttgart
@@ -35,9 +41,10 @@ home:
     text: "Wir planen, bauen und betreiben Plattformen auf Kubernetes und AWS, dazu KI-Agenten und Automatisierung, die Eurem Team Arbeit abnehmen."
     primary: Erstgespräch anfragen
     secondary: Was wir machen
+    team: Ihr sprecht direkt mit Vincent und Eduard
 
   runs:
-    label: "Das hat ein Agent über Nacht erledigt, vier Beispiele:"
+    label: "Vier Beispiele, was ein Agent über Nacht erledigt:"
     approve: Freigeben
     context: Kontext
     tools: Werkzeuge
@@ -52,7 +59,7 @@ home:
         ask: Upgrade für die Produktion freigeben
         done: "Freigegeben, läuft im Wartungsfenster"
         context: "Manifeste, Versionshinweise, Runbooks"
-        tools: "Cluster lesen, Staging ändern, Pull Requests öffnen"
+        tools: "Cluster auslesen, Staging ändern, Pull Requests öffnen"
         rights: Produktion nur nach Freigabe
       - name: AWS-Kosten
         steps:
@@ -63,8 +70,8 @@ home:
         ask: Terraform-Plan freigeben
         done: Plan freigegeben
         context: "Kostenberichte, Terraform-Code"
-        tools: "Cost Explorer lesen, Plan erstellen"
-        rights: Ressourcen nur über den freigegebenen Plan
+        tools: "Cost Explorer auslesen, Plan erstellen"
+        rights: Änderungen nur über den freigegebenen Plan
       - name: Build-Fehler
         steps:
           - [Fehlgeschlagenen Build aufgegriffen, "21:10"]
@@ -80,17 +87,17 @@ home:
         steps:
           - [34 Eingangsrechnungen aus dem Postfach geholt, "21:04"]
           - [Mit Bestellungen und Lieferscheinen abgeglichen, "21:19"]
-          - [Zwei Abweichungen gefunden und belegt, "22:40"]
+          - [Zwei Abweichungen gefunden und dokumentiert, "22:40"]
           - [32 Buchungen vorbereitet, "23:05"]
         ask: "32 Buchungen freigeben, 2 Rechnungen klären"
         done: "32 gebucht, 2 liegen bei Euch"
         context: "Bestellungen, Lieferscheine, Rahmenverträge"
-        tools: "Postfach und ERP lesen, Buchungen vorbereiten"
+        tools: "Postfach und ERP auslesen, Buchungen vorbereiten"
         rights: Buchen nur nach Freigabe
 
   services:
     title: "Zwei Schwerpunkte, ein Team"
-    text: KI bringt im Alltag nur etwas, wenn das Fundament darunter trägt. Deshalb machen wir beides.
+    text: KI-Agenten brauchen eine Plattform, die trägt. Cloud-Projekte machen wir aber genauso ohne KI.
     groups:
       - name: Cloud und Plattform
         drawing: platform
@@ -114,7 +121,7 @@ home:
             }
       - name: KI und Automatisierung
         drawing: agent
-        more: { text: Das Harness ausprobieren, home: harness }
+        more: { text: So behaltet Ihr Agenten im Griff, home: harness }
         items:
           - {
               name: KI-Agenten,
@@ -135,7 +142,7 @@ home:
 
   cloud:
     title: "Kubernetes und AWS für ruhige Nächte"
-    text: "Wir steigen dort ein, wo Ihr gerade steht, und bleiben auf Wunsch, bis Euer Team den Betrieb selbst übernimmt."
+    text: "Wir bauen neu auf oder arbeiten mit dem, was schon läuft. Auf Wunsch bleiben wir, bis Euer Team den Betrieb selbst übernimmt."
     layers:
       - {
           name: Anwendungen und Agenten,
@@ -162,11 +169,11 @@ home:
           text: "Accounts, Netze und Rechte, komplett als Code",
           tools: "AWS, Terraform, Pulumi",
         }
-    post: { text: "Aus der Praxis:", path: 2025-10-24-electro-iam-permissions }
+    post: { text: "Dazu im Blog:", path: 2025-10-24-electro-iam-permissions }
 
   harness:
     title: [Modelle kommen und gehen., Das Harness bleibt.]
-    text: "Das Harness ist alles, was ein Sprachmodell zum Arbeiten braucht: Kontext, Werkzeuge, Rechte und Kontrolle. Erst damit wird aus einem Chatbot ein Agent, dem Ihr eine Aufgabe überlassen könnt. Schaltet ein Teil ab und seht, was passiert."
+    text: "Ein Harness ist die Arbeitsumgebung für ein Sprachmodell. Erst damit wird aus einem Chatbot ein Agent, dem Ihr eine Aufgabe überlassen könnt. Schaltet ein Teil ab und seht, was passiert."
     task: "Auftrag: ein Cluster-Upgrade vorbereiten"
     ok:
       {
@@ -215,7 +222,7 @@ home:
 
   made:
     title: Selbst gebaut
-    text: Eigene Produkte und Open Source, die wir selbst betreiben und benutzen.
+    text: Produkte und Open-Source-Projekte, die wir selbst betreiben und benutzen.
     items:
       - {
           name: AIFred,
@@ -233,7 +240,7 @@ home:
         }
       - {
           name: Configarr,
-          text: "Hält Sonarr und Radarr mit den TRaSH Guides synchron, auch als CronJob in Kubernetes. Über 600 Sterne auf GitHub.",
+          text: "Hält die Einstellungen von Medienservern synchron, mit Docker oder als CronJob in Kubernetes. Über 600 Sterne auf GitHub.",
           kind: Open Source,
           path: projects/configarr,
           drawing: configarr,
@@ -278,7 +285,7 @@ home:
       - q: Macht Ihr auch reine Cloud-Projekte, ganz ohne KI?
         a: "Ja. Kubernetes, AWS und DevOps sind bei uns ein eigener Schwerpunkt. Einen Agenten schlagen wir nur vor, wenn er Euch wirklich Arbeit abnimmt."
       - q: Was ist ein Harness?
-        a: "Alles, was ein Sprachmodell braucht, um verlässlich zu arbeiten: Kontext, Werkzeuge, Rechte, Prüfungen, Freigaben und Protokolle. Das Modell liefert die Ideen. Das Harness sorgt dafür, dass daraus ein nachvollziehbares Ergebnis wird."
+        a: "Die Arbeitsumgebung für ein Sprachmodell: Kontext, Werkzeuge, Rechte, Prüfungen, Freigaben und Protokolle. Das Modell erledigt die Aufgabe. Das Harness gibt den Rahmen vor und macht das Ergebnis nachvollziehbar."
       - q: Wo landen unsere Daten?
         a: "Das legen wir gemeinsam fest, bevor die erste Zeile Code entsteht: welche Daten ein Agent sehen darf, welches Modell sie verarbeitet und in welcher Cloud oder auf welchen Servern das passiert."
       - q: Mit welchen Modellen arbeitet Ihr?
@@ -291,8 +298,9 @@ home:
     text: "Ein Satz zu Eurem Cluster, Eurer Cloud oder Eurer KI-Idee genügt. Das Erstgespräch ist kostenlos und unverbindlich."
     label: Worum geht es?
     placeholder: "zum Beispiel: Unser Kubernetes-Upgrade ist seit Monaten überfällig."
-    button: E-Mail schreiben
+    button: Erstgespräch per E-Mail anfragen
     hint: Öffnet Euer Mailprogramm.
+    fallback: Kein Mailprogramm aufgegangen? Kopiert Euren Text und schickt ihn an hello@raydak.de.
     subject: Anfrage über raydak.de
     direct: Oder direkt an
     copy: Adresse kopieren
@@ -302,4 +310,4 @@ home:
       steps:
         - "Ihr schreibt uns, woran Ihr sitzt."
         - "Wir melden uns mit einem Terminvorschlag."
-        - "Im Erstgespräch klären wir, was Euch am schnellsten hilft. Manchmal ist das nur ein Skript."
+        - "Im Erstgespräch klären wir, was Euch am schnellsten hilft."

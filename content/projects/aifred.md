@@ -1,6 +1,7 @@
 ---
 title: "AIFred: Antworten auf Projektanfragen für Freelancer"
 summary: "AIFred schreibt Antworten auf Projektanfragen, die zu Deinen Skills, Deiner Verfügbarkeit und Deinem Stundensatz passen."
+kind: Produkt
 drawing: aifred
 date: 2024-12-10T11:00:00+01:00
 featured_image: images/pages/products/aifred.jpg

@@ -1,4 +1,4 @@
 ---
 title: Projekte
-description: Eigene Produkte und Open Source, die wir selbst betreiben und benutzen.
+description: Produkte und Open-Source-Projekte, die wir selbst betreiben und benutzen.
 ---

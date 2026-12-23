@@ -1,6 +1,7 @@
 ---
 title: "Configarr: Sonarr und Radarr automatisch konfigurieren"
 summary: "Configarr hält Qualitätsprofile und Custom Formats in Sonarr und Radarr mit den TRaSH Guides synchron, auf Wunsch über mehrere Instanzen hinweg."
+kind: Open Source
 drawing: configarr
 date: 2024-08-01T09:00:00+01:00
 page_link: https://github.com/raydak-labs/configarr

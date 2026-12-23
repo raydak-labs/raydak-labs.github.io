@@ -14,6 +14,20 @@
           <a class="btn btn-light" href="#contact">{{ $h.hero.primary }}</a>
           <a class="btn btn-glass" href="#services">{{ $h.hero.secondary }}</a>
         </div>
+        <a class="faces" href="#team">
+          {{ range $h.founders.people }}
+            {{ with resources.Get .image }}
+              {{ $face := .Process "fill 64x64 webp q82" }}
+              <img
+                src="{{ $face.RelPermalink }}"
+                width="32"
+                height="32"
+                alt=""
+              />
+            {{ end }}
+          {{ end }}
+          <span>{{ $h.hero.team }}</span>
+        </a>
       </div>
       {{ partial "skyline.html" . }}
     </div>
@@ -160,17 +174,20 @@
           </fieldset>
           <div class="pin">
             <div class="outcome card">
-              <small>{{ .task }}</small>
-              <p
-                role="status"
-                data-title="{{ .ok.title }}"
-                data-text="{{ .ok.text }}"
-              >
-                <b>{{ .ok.title }}</b> <span>{{ .ok.text }}</span>
-              </p>
-              <ol aria-hidden="true">
-                {{ range .parts }}<li>{{ .log }}</li>{{ end }}
-              </ol>
+              <div class="tile">{{ partial "houses.html" . }}</div>
+              <div>
+                <small>{{ .task }}</small>
+                <p
+                  role="status"
+                  data-title="{{ .ok.title }}"
+                  data-text="{{ .ok.text }}"
+                >
+                  <b>{{ .ok.title }}</b> <span>{{ .ok.text }}</span>
+                </p>
+                <ol aria-hidden="true">
+                  {{ range .parts }}<li>{{ .log }}</li>{{ end }}
+                </ol>
+              </div>
             </div>
           </div>
         </div>
@@ -187,7 +204,7 @@
         </div>
         {{ $role := .role }}
         {{ range .people }}
-          <figure>
+          <figure class="card">
             {{ with resources.Get .image }}
               {{ $small := .Process "fill 160x160 webp q82" }}
               {{ $large := .Process "fill 320x320 webp q82" }}
@@ -316,7 +333,9 @@
               autocomplete="off"
             ></textarea>
             <button class="btn btn-light">{{ .button }}</button>
-            <small>{{ .hint }}</small>
+            <small role="status" data-fallback="{{ .fallback }}"
+              >{{ .hint }}</small
+            >
           </form>
           <p class="direct">
             {{ .direct }}

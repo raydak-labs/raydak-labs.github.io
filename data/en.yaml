@@ -26,18 +26,29 @@ ui:
     title: Nobody left a light on here.
     text: This page doesn't exist, or it moved out. Someone's still awake on the home page.
     button: Go to the home page
+    other:
+      {
+        text: Diese Seite gibt es nicht.,
+        link: Zur deutschen Startseite,
+        url: /,
+      }
 
 home:
   title: Kubernetes, AWS and AI agents from Stuttgart
   description: raydak plans, builds and runs cloud platforms on Kubernetes and AWS, plus the AI agents and automation on top. The intro call is free.
   hero:
-    title: ["Cloud that holds up.", "AI agents that pitch in."]
+    title:
+      [
+        "Cloud platforms that&nbsp;hold&nbsp;up.",
+        "AI agents that&nbsp;pitch&nbsp;in.",
+      ]
     text: "We plan, build and run platforms on Kubernetes and AWS, plus the AI agents and automation that take work off your team."
     primary: Request a free intro call
     secondary: What we do
+    team: You talk directly to Vincent and Eduard
 
   runs:
-    label: "What an agent got done overnight, in four examples:"
+    label: "Four examples of what an agent gets done overnight:"
     approve: Approve
     context: Context
     tools: Tools
@@ -81,8 +92,8 @@ home:
           - [Pulled 34 supplier invoices from the inbox, 9:04 pm]
           - [Matched them against orders and delivery notes, 9:19 pm]
           - ["Found two mismatches, attached the evidence", 10:40 pm]
-          - [Prepared 32 entries, 11:05 pm]
-        ask: "Approve 32 entries, look into 2 invoices"
+          - [Prepared 32 journal entries, 11:05 pm]
+        ask: "Approve 32 journal entries, look into 2 invoices"
         done: "32 posted, 2 are waiting for you"
         context: "Orders, delivery notes, framework agreements"
         tools: "Read the inbox and ERP, prepare entries"
@@ -90,7 +101,7 @@ home:
 
   services:
     title: "Two specialties, one team"
-    text: AI is only useful day to day if the platform underneath is solid. That's why we do both.
+    text: AI agents need a solid platform to run on. We also do cloud projects without any AI.
     groups:
       - name: Cloud and platform
         drawing: platform
@@ -114,7 +125,7 @@ home:
             }
       - name: AI and automation
         drawing: agent
-        more: { text: Try the harness, home: harness }
+        more: { text: How agents stay under control, home: harness }
         items:
           - {
               name: AI agents,
@@ -134,8 +145,8 @@ home:
             }
 
   cloud:
-    title: "Kubernetes and AWS that let you sleep at night"
-    text: "We start where you are today and, if you like, stay until your team is ready to run the platform on its own."
+    title: "Kubernetes and AWS for quiet nights"
+    text: "We build from scratch or work with what you already have. If you like, we stay until your team takes over."
     layers:
       - {
           name: Applications and agents,
@@ -162,15 +173,15 @@ home:
           text: "Accounts, networks and permissions, all of it as code",
           tools: "AWS, Terraform, Pulumi",
         }
-    post: { text: "From our work:", path: 2025-10-24-electro-iam-permissions }
+    post: { text: "From our blog:", path: 2025-10-24-electro-iam-permissions }
 
   harness:
     title: [Models come and go., The harness stays.]
-    text: "The harness is everything a language model needs to do real work: context, tools, permissions and checks. It turns a chatbot into an agent you can hand a job to. Switch a part off and see what happens."
+    text: "A harness is the working environment around a language model. It turns a chatbot into an agent you can hand a job to. Switch a part off and see what happens."
     task: "The job: prepare a cluster upgrade"
     ok:
       {
-        title: Everything on.,
+        title: Everything switched on.,
         text: "Upgrade rehearsed in staging, pull request prepared, approval requested. You decide over your first coffee.",
       }
     without: Without
@@ -215,7 +226,7 @@ home:
 
   made:
     title: Built by us
-    text: Our own products and open source, which we run and use ourselves.
+    text: Products and open-source projects that we run and use ourselves.
     items:
       - {
           name: AIFred,
@@ -233,7 +244,7 @@ home:
         }
       - {
           name: Configarr,
-          text: "Keeps Sonarr and Radarr in sync with the TRaSH Guides, also as a CronJob in Kubernetes. More than 600 stars on GitHub.",
+          text: "Keeps media server settings in sync, with Docker or as a CronJob in Kubernetes. More than 600 stars on GitHub.",
           kind: Open source,
           path: projects/configarr,
           drawing: configarr,
@@ -278,7 +289,7 @@ home:
       - q: Do you do cloud work without any AI?
         a: "Yes. Kubernetes, AWS and DevOps are a specialty in their own right. We only suggest an agent when it really takes work off your hands."
       - q: What is a harness?
-        a: "Everything a language model needs to do dependable work: context, tools, permissions, checks, approvals and logs. The model brings the ideas. The harness turns them into a result you can trace."
+        a: "The working environment around a language model: context, tools, permissions, checks, approvals and logs. The model does the task. The harness sets the limits and makes the result traceable."
       - q: Where does our data go?
         a: "We settle that together before the first line of code: which data an agent may see, which model processes it, and in which cloud or on which servers that happens."
       - q: Which models do you work with?
@@ -289,10 +300,11 @@ home:
   contact:
     title: What are you working on?
     text: "One sentence about your cluster, your cloud or your AI idea is enough. The intro call is free, with no obligation."
-    label: What's it about?
+    label: What do you need help with?
     placeholder: "for example: We've been putting off our Kubernetes upgrade for months."
-    button: Write the email
+    button: Request the intro call by email
     hint: Opens your mail app.
+    fallback: No mail app opened? Copy your text and send it to hello@raydak.de.
     subject: Inquiry via raydak.de
     direct: Or write to
     copy: Copy address
@@ -302,4 +314,4 @@ home:
       steps:
         - "You tell us what you are working on."
         - "We get back to you and suggest a time."
-        - "In the intro call we work out what helps you soonest. Sometimes that's just a script."
+        - "In the intro call we work out what helps you soonest."

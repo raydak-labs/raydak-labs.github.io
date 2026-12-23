@@ -23,7 +23,7 @@
                 ><br />{{ .ReadingTime }}
                 {{ $l.t.ui.minutes }}
               {{ else }}
-                {{ .Date.Year }}
+                {{ .Date.Year }}{{ with .Params.kind }}<br />{{ . }}{{ end }}
               {{ end }}
             </p>
             <div class="body">

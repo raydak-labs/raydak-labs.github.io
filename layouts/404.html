@@ -10,6 +10,11 @@
           >{{ $l.t.ui.notfound.button }}</a
         >
       </div>
+      {{ with $l.t.ui.notfound.other }}
+        <p class="other" lang="{{ lower $l.t.ui.switch.code }}">
+          {{ .text }} <a href="{{ .url }}">{{ .link }}</a>
+        </p>
+      {{ end }}
     </div>
     {{ partial "skyline.html" . }}
   </section>
