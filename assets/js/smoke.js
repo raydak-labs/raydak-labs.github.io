@@ -244,13 +244,17 @@ export async function createSmoke(canvas, { tint, sky, still }) {
   };
   const wake = () => {
     until = performance.now() + SECONDS * 1000;
-    if (frame || document.hidden || still.matches) return;
+    if (frame || document.hidden) return;
     last = performance.now();
     frame = requestAnimationFrame(loop);
   };
 
   let previous = null;
   const move = ({ clientX, clientY, type }) => {
+    if (still.matches) {
+      previous = null;
+      return;
+    }
     const x = clientX / width;
     const y = 1 - clientY / height;
     if (previous && type === "pointermove" && splats.length < 6) {
