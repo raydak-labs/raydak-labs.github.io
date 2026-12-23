@@ -1,0 +1,1 @@
+{{- (resources.Get (printf "icons/%s.svg" .)).Content | replaceRE "<!--.*?-->" "" | replaceRE "<svg " "<svg class=\"icon\" aria-hidden=\"true\" " | safeHTML -}}

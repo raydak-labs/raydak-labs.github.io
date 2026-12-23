@@ -1,0 +1,151 @@
+# Every text that does not live in content/. Same structure as de.yaml.
+ui:
+  skip: Skip to content
+  menu: Menu
+  nav:
+    - { name: Agents, home: services }
+    - { name: Harness, home: harness }
+    - { name: Projects, path: projects }
+    - { name: Blog, path: blog }
+    - { name: Contact, home: contact }
+  switch: { code: DE, label: Deutsche Version }
+  imprint: { name: Legal notice, path: legal-notice }
+  credits: Credits
+  footer: AI agents, harness and automation from Stuttgart, Germany.
+  minutes: min read
+  more: About this project
+  visit: Open project
+  all_posts: All articles
+  all_projects: All projects
+  english_post: English
+  older: Older articles
+  newer: Newer articles
+  end:
+    title: Working on something similar?
+    text: Tell us what you're stuck on. The first call is free.
+  notfound:
+    title: Nobody left a light on here.
+    text: This page doesn't exist, or it moved out. Someone's still awake on the home page.
+    button: Go to the home page
+
+home:
+  title: AI agents, harness engineering and automation
+  description: raydak builds AI agents and automations that work inside your systems, with the harness, training and operations to back them up. The first call is free.
+  hero:
+    title: [You clock off., Your AI agents clock on.]
+    text: We build AI agents and automations that work inside the systems you already use. And the harness that lets you sleep while they do.
+    primary: Book a free first call
+    secondary: Watch a night shift
+
+  shift:
+    time: 9 pm
+    title: The night shift picks up what the day left behind
+    text: An agent reads, checks, compares and gets things ready. You only step in where it really takes you.
+    label: Choose a department
+    note: Sample runs. We design yours with you and connect them through MCP servers or the APIs you already have.
+    runs:
+      - name: Accounting
+        steps:
+          - ["9:04 pm", Pulled 34 supplier invoices from the inbox]
+          - ["9:19 pm", Matched every line against orders and delivery notes]
+          - ["10:40 pm", "Found two mismatches, flagged them with the evidence"]
+          - ["11:05 pm", "Prepared the entries, posted nothing yet"]
+          - ["7:30 am", "Over to you: approve 32, look into 2"]
+      - name: Sales
+        steps:
+          - ["9:02 pm", Read 11 new inquiries and ranked them by urgency]
+          - ["9:15 pm", Dug out matching references and prices]
+          - ["10:10 pm", Drafted replies that sound like your team]
+          - ["11:48 pm", Noted a question where one inquiry left out the budget]
+          - ["7:30 am", "Over to you: read 11 drafts and hit send"]
+      - name: Engineering
+        steps:
+          - ["9:10 pm", Picked up a failed build and narrowed down the cause]
+          - ["9:52 pm", Wrote the fix on its own branch]
+          - ["10:20 pm", "Added tests, all of them pass"]
+          - ["11:30 pm", "Updated dependencies, summed up the changes"]
+          - ["7:30 am", "Over to you: review the pull request"]
+      - name: Support
+        steps:
+          - ["9:06 pm", "Read 58 tickets, merged the duplicates"]
+          - ["9:40 pm", Backed every answer with a passage from your docs]
+          - ["10:35 pm", "Spotted a pattern: nine tickets, one error message"]
+          - ["11:15 pm", Found the gap in the manual and drafted the missing text]
+          - ["7:30 am", "Over to you: 6 cases a human should read"]
+
+  harness:
+    time: Midnight
+    title: You can swap the model. You can't skip the harness.
+    text: A language model can plan and write. It takes everything built around it to turn that into work you can rely on. Switch a part off and see what happens.
+    task: "The job: check an invoice for €1,480"
+    ok: { title: Everything on, text: "Invoice checked, mismatch found, approval requested. You decide over your first coffee." }
+    without: Without
+    parts:
+      - { name: Context, text: "Your data, rules and contracts", fail: "The agent has never seen your framework agreement and waves the wrong hourly rate through." }
+      - { name: Tools, text: "Access to mail, ERP, tickets, Git", fail: "The agent explains beautifully how one might check the invoice. It hasn't checked anything." }
+      - { name: Permissions, text: What it may and may not do, fail: "The agent could change the bank details while it's at it. It shouldn't be able to." }
+      - { name: Checks, text: Tests for every result, fail: "Two digits get swapped: €1,840 instead of €1,480. Nobody notices." }
+      - { name: Approval, text: A human has the last word, fail: "The payment goes out before anyone has looked at it." }
+      - { name: Logs, text: Every step on record, fail: "Something's off in the morning, and nobody can say why." }
+
+  ops:
+    time: 3 am
+    title: Nobody's watching. Nobody has to.
+    text: Agents are software, and software has to stay up. We take care of what's underneath, in your cloud or on your own servers.
+    items:
+      - { name: Cloud and infrastructure, text: "From your first AWS account to a full migration: all of it described as code, in Terraform or Pulumi, with an eye on the bill." }
+      - { name: Containers and Kubernetes, text: "Operations, monitoring and alerts that only go off when something is actually on fire. Cloud or on-premises, no vendor lock-in." }
+      - { name: Software development, text: "TypeScript, Go, Python, Kotlin: from the architecture to the last deployment, and happily side by side with your team." }
+      - { name: CI/CD and DevOps, text: "Changes ship tested and automatically, even when an agent suggested them." }
+
+  team:
+    time: 6 am
+    title: In the morning, your team takes over
+    text: Whatever gets built overnight, someone has to understand it and take it further during the day. That's why strategy and training come with the job.
+    items:
+      - { name: AI strategy, text: "We walk through how you work and tell you where an agent pays off, where a script will do, and what you're better off leaving alone." }
+      - { name: Workshops, text: "ChatGPT, Claude, Copilot, Cursor: people practice on their own real tasks, from a decent prompt to a workflow they built themselves." }
+      - { name: Harness engineering, text: "Engineering teams learn to build agents, test them, and fence them in well enough to let them run." }
+
+  made:
+    title: Built by us
+    text: Our own products and open source, which we run and use ourselves.
+    items:
+      - { name: AIFred, text: "Answers project requests for freelancers, matched to their skills, availability and rate.", kind: Product, path: projects/aifred }
+      - { name: CRBN AI, text: "Knowledge bots that answer questions from your own documents.", kind: Product, url: "https://crbnai.com" }
+      - { name: Configarr, text: "Keeps Sonarr and Radarr in sync with the TRaSH Guides. More than 600 stars on GitHub.", kind: Open source, path: projects/configarr }
+      - { name: Travo, text: "A web UI for OpenWrt travel routers: hotel WiFi, VPN and ad blocking from your phone.", kind: Open source, post: 2026-03-29-travo-openwrt-travel-router-ui }
+
+  founders:
+    title: You talk to the people who build it
+    text: Two founders, more than 15 years of experience in software, cloud and AI.
+    role: Co-founder and managing director
+    people:
+      - { name: Vincent Link, image: images/pages/home/vincent.jpg, text: "I'm drawn to problems that look complicated and turn out to have a simple solution.", github: linkvt, linkedin: linkvt, homepage: "https://www.linkvt.de" }
+      - { name: Eduard Marbach, image: images/pages/home/eddi.png, text: "I've been into technology for as long as I can remember, and I never stop learning.", github: BlackDark, linkedin: eduard-marbach-716445134, homepage: "https://eduard-marbach.de" }
+
+  blog:
+    title: From the workshop
+    text: We write down what we learn while building.
+
+  faq:
+    title: Common questions
+    items:
+      - q: What is a harness?
+        a: "Everything a language model needs to do dependable work: context, tools, permissions, checks, approvals and logs. The model brings the ideas. The harness turns them into a result you can trace."
+      - q: Where does our data go?
+        a: "We settle that together before the first line of code: which data an agent may see, which model processes it, and in which cloud or on which servers that happens."
+      - q: Which models do you work with?
+        a: "Whichever fits the job. We aren't tied to a vendor, and a good harness lets you switch at any time."
+      - q: What's a good place to start?
+        a: "A task that comes up often, annoys people and follows clear rules. We'll look at it in the first call, and we'll say so if a simple script is enough."
+
+  contact:
+    time: 8 am
+    title: Good morning. What should be done by tomorrow?
+    text: "One sentence is enough. In a free first call, no strings attached, we'll tell you honestly whether an agent is the right tool for it."
+    label: By tomorrow morning, this should be done
+    placeholder: "for example: every supplier invoice checked"
+    button: Open as email
+    subject: Inquiry via raydak.de
+    direct: Or write to

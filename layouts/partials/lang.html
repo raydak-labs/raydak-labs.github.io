@@ -1,0 +1,3 @@
+{{/* Posts are written in English but live in the German tree, so a page's language can differ from its site. */}}
+{{- $lang := .Params.language | default .Site.Language.Lang -}}
+{{- return dict "code" $lang "t" (index hugo.Data $lang) "home" (cond (eq $lang "en") "/en/" "/") -}}

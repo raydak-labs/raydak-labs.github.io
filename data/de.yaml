@@ -1,0 +1,151 @@
+# Alle Texte, die nicht in content/ stehen. Gleiche Struktur wie en.yaml.
+ui:
+  skip: Zum Inhalt springen
+  menu: Menü
+  nav:
+    - { name: Agenten, home: services }
+    - { name: Harness, home: harness }
+    - { name: Projekte, path: projects }
+    - { name: Blog, path: blog }
+    - { name: Kontakt, home: contact }
+  switch: { code: EN, label: English version }
+  imprint: { name: Impressum und Datenschutz, path: impressum }
+  credits: Credits
+  footer: KI-Agenten, Harness und Automatisierung aus Stuttgart.
+  minutes: Min. Lesezeit
+  more: Zur Projektseite
+  visit: Projekt öffnen
+  all_posts: Alle Artikel
+  all_projects: Alle Projekte
+  english_post: Englisch
+  older: Ältere Artikel
+  newer: Neuere Artikel
+  end:
+    title: Klingt nach Eurem Thema?
+    text: Schreibt uns, woran Ihr gerade sitzt. Das Erstgespräch ist kostenlos.
+  notfound:
+    title: Hier brennt kein Licht.
+    text: Die Seite gibt es nicht oder nicht mehr. Auf der Startseite ist jemand wach.
+    button: Zur Startseite
+
+home:
+  title: KI-Agenten, Harness und Automatisierung aus Stuttgart
+  description: raydak baut KI-Agenten und Automatisierungen, die in Euren Systemen mitarbeiten, samt Harness, Workshops und Betrieb. Kostenloses Erstgespräch.
+  hero:
+    title: [Ihr macht Feierabend., Eure KI&#8209;Agenten fangen an.]
+    text: Wir bauen KI-Agenten und Automatisierungen, die in Euren Systemen mitarbeiten. Und das Harness, mit dem Ihr dabei ruhig schlafen könnt.
+    primary: Erstgespräch vereinbaren
+    secondary: Eine Nachtschicht ansehen
+
+  shift:
+    time: "21:00"
+    title: Schichtbeginn für alles, was liegen geblieben ist
+    text: Ein Agent liest, prüft, vergleicht und bereitet vor. Entscheiden müsst Ihr nur noch dort, wo es wirklich auf Euch ankommt.
+    label: Bereich auswählen
+    note: Beispielabläufe. Eure eigenen entwerfen wir gemeinsam und binden sie über MCP-Server oder vorhandene Schnittstellen an.
+    runs:
+      - name: Buchhaltung
+        steps:
+          - ["21:04", 34 Eingangsrechnungen aus dem Postfach geholt]
+          - ["21:19", Positionen mit Bestellungen und Lieferscheinen abgeglichen]
+          - ["22:40", Zwei Abweichungen gefunden und mit Beleg markiert]
+          - ["23:05", "Buchungen vorbereitet, noch nichts gebucht"]
+          - ["07:30", "Wartet auf Euch: 32 freigeben, 2 klären"]
+      - name: Vertrieb
+        steps:
+          - ["21:02", 11 neue Anfragen gelesen und nach Dringlichkeit sortiert]
+          - ["21:15", Passende Referenzen und Preise herausgesucht]
+          - ["22:10", Antworten im Ton Eures Teams entworfen]
+          - ["23:48", "Rückfrage notiert, weil bei einer Anfrage das Budget fehlt"]
+          - ["07:30", "Wartet auf Euch: 11 Entwürfe lesen und abschicken"]
+      - name: Entwicklung
+        steps:
+          - ["21:10", Fehlgeschlagenen Build aufgegriffen und Ursache eingegrenzt]
+          - ["21:52", Korrektur in einem eigenen Branch geschrieben]
+          - ["22:20", "Tests ergänzt, alle laufen durch"]
+          - ["23:30", "Abhängigkeiten aktualisiert, Änderungen zusammengefasst"]
+          - ["07:30", "Wartet auf Euch: Pull Request ansehen"]
+      - name: Support
+        steps:
+          - ["21:06", "58 Tickets gelesen, Dubletten zusammengelegt"]
+          - ["21:40", Antworten mit Stellen aus Eurer Dokumentation belegt]
+          - ["22:35", "Muster erkannt: neun Tickets, dieselbe Fehlermeldung"]
+          - ["23:15", Lücke in der Anleitung gefunden und Text vorgeschlagen]
+          - ["07:30", "Wartet auf Euch: 6 Fälle, die ein Mensch lesen sollte"]
+
+  harness:
+    time: "00:00"
+    title: Das Modell ist austauschbar. Das Harness nicht.
+    text: Ein Sprachmodell kann planen und formulieren. Zu verlässlicher Arbeit wird das erst durch alles, was drumherum gebaut ist. Schaltet ein Teil ab und seht, was dann passiert.
+    task: "Auftrag: eine Rechnung über 1.480 Euro prüfen"
+    ok: { title: Alles an, text: "Rechnung geprüft, Abweichung gefunden, Freigabe angefragt. Ihr entscheidet beim ersten Kaffee." }
+    without: Ohne
+    parts:
+      - { name: Kontext, text: "Eure Daten, Regeln und Verträge", fail: "Der Agent kennt Euren Rahmenvertrag nicht und winkt den falschen Stundensatz durch." }
+      - { name: Werkzeuge, text: "Zugriff auf Mail, ERP, Tickets, Git", fail: "Der Agent beschreibt überzeugend, wie man die Rechnung prüfen würde. Geprüft hat er nichts." }
+      - { name: Rechte, text: Was er darf und was nicht, fail: "Der Agent könnte auch gleich die Bankverbindung ändern. Das sollte er nicht können." }
+      - { name: Prüfungen, text: Tests für jedes Ergebnis, fail: "Ein Zahlendreher rutscht durch: 1.840 statt 1.480 Euro. Niemand merkt es." }
+      - { name: Freigabe, text: Ein Mensch hat das letzte Wort, fail: "Die Zahlung geht raus, bevor jemand darauf geschaut hat." }
+      - { name: Protokoll, text: Jeder Schritt nachvollziehbar, fail: "Am Morgen stimmt etwas nicht, und niemand kann sagen, warum." }
+
+  ops:
+    time: "03:00"
+    title: Niemand schaut hin. Muss auch niemand.
+    text: Agenten sind Software, und Software muss laufen. Wir kümmern uns um das Fundament, in Eurer Cloud oder auf Euren eigenen Servern.
+    items:
+      - { name: Cloud und Infrastruktur, text: "Vom ersten AWS-Account bis zur Migration: komplett als Code beschrieben, mit Terraform oder Pulumi, und mit Blick auf die Kosten." }
+      - { name: Container und Kubernetes, text: "Betrieb, Monitoring und Alarme, die nur klingeln, wenn wirklich etwas brennt. In der Cloud oder on-premises, ohne Vendor-Lock-in." }
+      - { name: Softwareentwicklung, text: "TypeScript, Go, Python, Kotlin: von der Architektur bis zum letzten Deployment, gern zusammen mit Eurem Team." }
+      - { name: CI/CD und DevOps, text: "Änderungen gehen getestet und automatisch live, auch wenn ein Agent sie vorgeschlagen hat." }
+
+  team:
+    time: "06:00"
+    title: Morgens übernimmt Euer Team
+    text: Was über Nacht entsteht, muss tagsüber jemand verstehen und weiterentwickeln. Deshalb gehören Strategie und Training bei uns dazu.
+    items:
+      - { name: KI-Strategie, text: "Wir gehen Eure Abläufe durch und sagen, wo sich ein Agent rechnet, wo ein Skript reicht und wo Ihr besser alles lasst, wie es ist." }
+      - { name: Workshops, text: "ChatGPT, Claude, Copilot, Cursor: Geübt wird an Euren echten Aufgaben, vom guten Prompt bis zum eigenen Workflow." }
+      - { name: Harness Engineering, text: "Entwicklungsteams lernen, Agenten selbst zu bauen, zu testen und so einzugrenzen, dass man sie laufen lassen kann." }
+
+  made:
+    title: Selbst gebaut
+    text: Eigene Produkte und Open Source, die wir selbst betreiben und benutzen.
+    items:
+      - { name: AIFred, text: "Beantwortet Projektanfragen für Freelancer, passend zu Skills, Verfügbarkeit und Stundensatz.", kind: Produkt, path: projects/aifred }
+      - { name: CRBN AI, text: "Wissensbots, die Fragen aus Euren eigenen Dokumenten beantworten.", kind: Produkt, url: "https://crbnai.com" }
+      - { name: Configarr, text: "Hält Sonarr und Radarr mit den TRaSH Guides synchron. Über 600 Sterne auf GitHub.", kind: Open Source, path: projects/configarr }
+      - { name: Travo, text: "Weboberfläche für OpenWrt-Reiserouter: Hotel-WLAN, VPN und Werbeblocker vom Handy aus.", kind: Open Source, post: 2026-03-29-travo-openwrt-travel-router-ui }
+
+  founders:
+    title: Ihr sprecht direkt mit denen, die es bauen
+    text: Zwei Gründer, über 15 Jahre Erfahrung in Software, Cloud und KI.
+    role: Gründer und Geschäftsführer
+    people:
+      - { name: Vincent Link, image: images/pages/home/vincent.jpg, text: "Mich reizen Probleme, die kompliziert aussehen und am Ende eine einfache Lösung haben.", github: linkvt, linkedin: linkvt, homepage: "https://www.linkvt.de" }
+      - { name: Eduard Marbach, image: images/pages/home/eddi.png, text: "Technik begeistert mich seit jeher, und ich lerne ständig dazu.", github: BlackDark, linkedin: eduard-marbach-716445134, homepage: "https://eduard-marbach.de" }
+
+  blog:
+    title: Aus der Werkstatt
+    text: Was wir beim Bauen lernen, schreiben wir auf. Auf Englisch, damit alle etwas davon haben.
+
+  faq:
+    title: Häufige Fragen
+    items:
+      - q: Was ist ein Harness?
+        a: "Alles, was ein Sprachmodell braucht, um verlässlich zu arbeiten: Kontext, Werkzeuge, Rechte, Prüfungen, Freigaben und Protokolle. Das Modell liefert die Ideen. Das Harness sorgt dafür, dass daraus ein nachvollziehbares Ergebnis wird."
+      - q: Wo landen unsere Daten?
+        a: "Das legen wir gemeinsam fest, bevor die erste Zeile Code entsteht: welche Daten ein Agent sehen darf, welches Modell sie verarbeitet und in welcher Cloud oder auf welchen Servern das passiert."
+      - q: Mit welchen Modellen arbeitet Ihr?
+        a: "Mit dem, das zur Aufgabe passt. Wir sind an keinen Anbieter gebunden, und ein gutes Harness lässt den Wechsel jederzeit zu."
+      - q: Womit fangen wir am besten an?
+        a: "Mit einem Ablauf, der oft vorkommt, nervt und klaren Regeln folgt. Im Erstgespräch schauen wir ihn uns an und sagen auch, wenn ein einfaches Skript genügt."
+
+  contact:
+    time: "08:00"
+    title: Guten Morgen. Was soll morgen früh erledigt sein?
+    text: "Ein Satz genügt. Im kostenlosen, unverbindlichen Erstgespräch sagen wir Euch ehrlich, ob ein Agent dafür taugt."
+    label: Morgen früh soll erledigt sein
+    placeholder: "zum Beispiel: alle Eingangsrechnungen geprüft"
+    button: Als E-Mail öffnen
+    subject: Anfrage über raydak.de
+    direct: Oder direkt an

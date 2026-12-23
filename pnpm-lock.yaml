@@ -8,6 +8,12 @@ importers:
 
   .:
     dependencies:
+      '@fontsource-variable/zalando-sans':
+        specifier: 5.3.1
+        version: 5.3.1
+      '@fontsource-variable/zalando-sans-semiexpanded':
+        specifier: 5.3.1
+        version: 5.3.1
       '@fortawesome/fontawesome-free':
         specifier: 7.3.1
         version: 7.3.1
@@ -17,9 +23,6 @@ importers:
       '@tailwindcss/typography':
         specifier: 0.5.20
         version: 0.5.20(tailwindcss@4.3.5)
-      alpinejs:
-        specifier: 3.17.5
-        version: 3.17.5
       hugo-bin:
         specifier: 0.169.0
         version: 0.169.0
@@ -54,6 +57,12 @@ packages:
 
   '@borewit/text-codec@0.2.3':
     resolution: {integrity: sha512-49CycTz1aAZmvFcwkeFyhud1HUmRIB5Tabf7ALV+VA4Iu85MTfz2cUwzPagMFAdVBvrWdkCxG67I30tUwwpKsw==}
+
+  '@fontsource-variable/zalando-sans-semiexpanded@5.3.1':
+    resolution: {integrity: sha512-ByyW7pZFuhF4rlPFvwXJOB8tJurQxSi+gRjEfoMhiyK5OHrI75160hDPykEJsxF+W/r8hoLDCYmurFjJzo/oyw==}
+
+  '@fontsource-variable/zalando-sans@5.3.1':
+    resolution: {integrity: sha512-IRf9WwhuhMLgvFLCN2WjRFZ7EGbpF1o6CdggjGKmDdLuBJV8Yntitxx1kKhyWyXzMtCUusxoPnXqItS+RPDm/w==}
 
   '@fortawesome/fontawesome-free@7.3.1':
     resolution: {integrity: sha512-wmglKKPDIkgV3aWlZzWECCPoGIkYCulzBwxG9+w7rc5BGapZ6cPMpoPOT8k36J0Ni7PPX6c/rsoMWfS4d1MUMg==}
@@ -197,12 +206,6 @@ packages:
   '@types/http-cache-semantics@4.2.0':
     resolution: {integrity: sha512-L3LgimLHXtGkWikKnsPg0/VFx9OGZaC+eN1u4r+OB1XRqH3meBIAVC2zr1WdMH+RHmnRkqliQAOHNJ/E0j/e0Q==}
 
-  '@vue/reactivity@3.5.48':
-    resolution: {integrity: sha512-WRxdFLPq8nEx7/jMx69G36OE42K5eTqTYu/2j0Bq+CnaCnMWluWRrFTLCKzu5hVC/tTBwVvAElhR2weLnViY/g==}
-
-  '@vue/shared@3.5.48':
-    resolution: {integrity: sha512-ikUHOOKXU+tw2kbPWqEh++rIOXac/ruO7RCEn+iQV0QrtwZUTdBrfmx+i54QyNXLMx5FKxtXcX8jJolwA1WVgw==}
-
   '@xhmikosr/archive-type@8.1.0':
     resolution: {integrity: sha512-EXOjEbnZFE5c/nFMf4FOrEURVanzHpnkPYmnmr78u02/8hAhE0FMq8p9TK1IM0/bFr5VcyBUY0gfLm8f7dKy+Q==}
     engines: {node: '>=20'}
@@ -246,9 +249,6 @@ packages:
   '@xhmikosr/os-filter-obj@4.1.0':
     resolution: {integrity: sha512-y5ArHvQ7BVule/+L9yE2nYMhceiJhgsqo58lOfnisQ7bg+Kjfmkgr7JBuVFiTkl+ErdShpp829QstZQyLugl8g==}
     engines: {node: '>=20'}
-
-  alpinejs@3.17.5:
-    resolution: {integrity: sha512-XewMqRC6zjy8iaUPn86dxjvooAsNai3hUtQbdn0A5H2w7Jt10xHGZ1SczN5+Dvp3UKkuSEt9moy/UaUWOwKdnQ==}
 
   ansi-regex@6.6.0:
     resolution: {integrity: sha512-XZ5apbzreCbXSKwPjJstu8R0zOi247w3XYwWxtwBXgpZrCyc1Ka7p9/xY0A9/diMewmHbEKz+FIraWaEWjlN5g==}
@@ -1006,6 +1006,10 @@ snapshots:
 
   '@borewit/text-codec@0.2.3': {}
 
+  '@fontsource-variable/zalando-sans-semiexpanded@5.3.1': {}
+
+  '@fontsource-variable/zalando-sans@5.3.1': {}
+
   '@fortawesome/fontawesome-free@7.3.1': {}
 
   '@isaacs/nonrecursive-glob-match@1.1.9': {}
@@ -1122,12 +1126,6 @@ snapshots:
 
   '@types/http-cache-semantics@4.2.0': {}
 
-  '@vue/reactivity@3.5.48':
-    dependencies:
-      '@vue/shared': 3.5.48
-
-  '@vue/shared@3.5.48': {}
-
   '@xhmikosr/archive-type@8.1.0':
     dependencies:
       file-type: 21.3.4
@@ -1224,10 +1222,6 @@ snapshots:
   '@xhmikosr/os-filter-obj@4.1.0':
     dependencies:
       system-architecture: 1.0.0
-
-  alpinejs@3.17.5:
-    dependencies:
-      '@vue/reactivity': 3.5.48
 
   ansi-regex@6.6.0: {}
 

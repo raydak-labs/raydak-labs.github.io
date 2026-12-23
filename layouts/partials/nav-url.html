@@ -1,0 +1,1 @@
+{{- return cond (isset .item "path") (printf "%s%s/" .home .item.path) (printf "%s#%s" .home .item.home) -}}

@@ -1,26 +1,43 @@
 {{ define "main" }}
-  <main>
-    <article>
-      <header class="mb-4 bg-indigo-600">
-        <span class="py-96">
-          <h1
-            class="py-16 text-center text-5xl font-black capitalize text-white"
-          >
-            {{ .Title }}
-          </h1>
-        </span>
-      </header>
-      {{ with .Content }}
-        <div
-          class="prose mx-auto mt-6 max-w-2xl px-6 dark:prose-invert dark:text-white"
-        >
-          {{- . -}}
-        </div>
+  {{ $l := .l }}
+  {{ $p := .page }}
+  {{ partial "page-head.html" (dict "title" $p.Title "lead" $p.Description) }}
+  <div class="wrap page-body">
+    {{ with $p.Content }}<div class="prose">{{ . }}</div>{{ end }}
+    {{ $pages := $p.RegularPages }}
+    {{ if eq $p.Type "blog" }}{{ $pages = where hugo.Sites.Default.RegularPages "Section" "blog" }}{{ end }}
+    {{ $pager := $p.Paginate $pages.ByDate.Reverse }}
+    <ul class="entries">
+      {{ range $pager.Pages }}
+        <li>
+          <a href="{{ .RelPermalink }}" {{ with .Params.language }}hreflang="{{ . }}"{{ end }}>
+            <p class="meta">
+              {{ if eq .Section "blog" }}
+                <time datetime="{{ .Date.Format "2006-01-02" }}">{{ partial "date.html" (dict "date" .Date "code" $l.code) }}</time><br />{{ .ReadingTime }} {{ $l.t.ui.minutes }}
+              {{ else }}
+                {{ .Date.Year }}
+              {{ end }}
+            </p>
+            <div class="body">
+              <h2>{{ .Title }}</h2>
+              <p>{{ .Params.summary | default .Description }}</p>
+            </div>
+            {{ with .Params.featured_image }}
+              {{ with resources.Get (strings.TrimPrefix "../assets/" .) }}
+                {{ $size := cond (gt .Width .Height) "384x288" "384x384" }}
+                {{ $thumb := .Process (printf "fill %s webp q80" $size) }}
+                <img src="{{ $thumb.RelPermalink }}" width="{{ $thumb.Width }}" height="{{ $thumb.Height }}" alt="" loading="lazy" />
+              {{ end }}
+            {{ end }}
+          </a>
+        </li>
       {{ end }}
-      {{ partial "posts-template.html" . }}
-    </article>
-    <div class="mx-auto my-16 max-w-xl">
-      {{ partial "pagination" . }}
-    </div>
-  </main>
+    </ul>
+    {{ if gt $pager.TotalPages 1 }}
+      <nav class="pager" aria-label="Pagination">
+        {{ if $pager.HasPrev }}<a rel="prev" href="{{ $pager.Prev.URL }}">{{ $l.t.ui.newer }}</a>{{ end }}
+        {{ if $pager.HasNext }}<a rel="next" href="{{ $pager.Next.URL }}">{{ $l.t.ui.older }}</a>{{ end }}
+      </nav>
+    {{ end }}
+  </div>
 {{ end }}

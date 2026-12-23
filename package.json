@@ -6,10 +6,11 @@
   "license": "MIT",
   "private": true,
   "dependencies": {
+    "@fontsource-variable/zalando-sans": "5.3.1",
+    "@fontsource-variable/zalando-sans-semiexpanded": "5.3.1",
     "@fortawesome/fontawesome-free": "7.3.1",
     "@tailwindcss/postcss": "4.3.5",
     "@tailwindcss/typography": "0.5.20",
-    "alpinejs": "3.17.5",
     "hugo-bin": "0.169.0",
     "tailwindcss": "4.3.5"
   },
