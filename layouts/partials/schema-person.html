@@ -1,0 +1,1 @@
+{{- return dict "@type" "Person" "name" .name "url" .homepage "sameAs" (slice (printf "https://github.com/%s" .github) (printf "https://www.linkedin.com/in/%s" .linkedin)) -}}

@@ -1,0 +1,334 @@
+# Every text that does not live in content/. Same structure as de.yaml.
+ui:
+  skip: Skip to content
+  menu: Menu
+  nav:
+    - { name: Services, home: services }
+    - { name: Projects, path: projects }
+    - { name: About us, home: team }
+    - { name: Blog, path: blog }
+  switch: { code: DE, label: Deutsche Version }
+  cta: Free intro call
+  cta_short: Intro call
+  imprint: { name: Legal notice and privacy, path: legal-notice }
+  credits: Credits
+  footer: Cloud, Kubernetes and AI agents from Stuttgart, Germany.
+  toc: In this article
+  minutes: min read
+  visit: View on %s
+  all_posts: All articles
+  all_projects: All projects
+  older: Older articles
+  newer: Newer articles
+  end:
+    title: Working on something similar?
+    text: Tell us what you're stuck on. The intro call is free.
+  notfound:
+    title: Nobody left a light on here.
+    text: This page doesn't exist, or it moved out. Someone's still awake on the home page.
+    button: Go to the home page
+    other:
+      {
+        text: Diese Seite gibt es nicht.,
+        link: Zur deutschen Startseite,
+        url: /,
+      }
+
+home:
+  title: Kubernetes, AWS and AI agents from Stuttgart
+  description: raydak plans, builds and runs cloud platforms on Kubernetes and AWS, plus the AI agents and automation on top. The intro call is free.
+  hero:
+    title:
+      [
+        "Cloud platforms that&nbsp;hold&nbsp;up.",
+        "AI agents that&nbsp;pitch&nbsp;in.",
+      ]
+    text: "We build and run platforms on Kubernetes and AWS, plus AI agents that take work off your team."
+    primary: Request a free intro call
+
+  # The live town in the hero: the agent rehearses in staging, the visitor approves.
+  city:
+    alt: "A model of Stuttgart at dusk: houses with lit windows stand on plates in the mist, with the TV tower on the hill behind them."
+    staging: Staging
+    production: Production
+    legend: "Every house is a service, every lantern an agent."
+    rest: Rehearsed in staging. It only goes to production once you approve.
+    rehearse: The agent is rehearsing a cluster upgrade in staging.
+    ask: "The rehearsal went well. Can it go to production?"
+    approve: Approve
+    running: "Approved: {done} of {all} blocks are up to date."
+    done: "Done, and no light went out. What if a whole block fails?"
+    fail: Try it
+    outage: A block is down. The nearest agent is on its way.
+    healed: "Back up. It may restart things on its own, but an upgrade needs your approval."
+
+  services:
+    title: "Two specialties, one team"
+    text: "AI agents need a solid platform to run on. If the platform is all you need, that's all we build."
+    groups:
+      - name: Cloud and platform
+        drawing: platform
+        more: { text: How we build platforms, home: cloud }
+        items:
+          - {
+              name: Kubernetes,
+              text: "Setup, upgrades and operations, in the cloud or on-premises",
+            }
+          - {
+              name: AWS,
+              text: From your first accounts to migrating existing workloads,
+            }
+          - {
+              name: Infrastructure as code,
+              text: "Terraform or Pulumi, reviewable and repeatable",
+            }
+          - {
+              name: DevOps and CI/CD,
+              text: "Automated from commit to production, approvals included",
+            }
+      - name: AI and automation
+        drawing: agent
+        more: { text: How to keep agents under control, home: harness }
+        items:
+          - {
+              name: AI agents,
+              text: "Connected through MCP to the systems you already have",
+            }
+          - {
+              name: Harness engineering,
+              text: "Context, permissions, checks and approvals around the model",
+            }
+          - {
+              name: Workshops,
+              text: "Hands-on with ChatGPT, Claude and Copilot, using real tasks",
+            }
+          - {
+              name: AI strategy,
+              text: Where an agent pays off and where a script will do,
+            }
+
+  cloud:
+    title: Kubernetes and AWS that let you sleep at night
+    text: "We build from scratch or work with what you already have. If you like, we run the platform until your team is ready to take over."
+    layers:
+      - {
+          name: Applications and agents,
+          text: "Architecture and development, side by side with your team",
+          tools: "TypeScript, Go, Python, Kotlin",
+        }
+      - {
+          name: Delivery,
+          text: "Tested and shipped automatically, easy to roll back",
+          tools: "CI/CD, containers",
+        }
+      - {
+          name: Observability,
+          text: Alerts that only go off when something is actually on fire,
+          tools: "Monitoring, logging, alerting",
+        }
+      - {
+          name: Platform,
+          text: Clusters you can upgrade without holding your breath,
+          tools: Kubernetes,
+        }
+      - {
+          name: Foundation,
+          text: "Accounts, networks and permissions, all of it as code",
+          tools: "AWS, Terraform, Pulumi",
+        }
+    post:
+      {
+        text: "From the blog:",
+        title: "DynamoDB permissions down to individual attributes",
+        path: 2025-10-24-electro-iam-permissions,
+      }
+
+    cta: Talk to us about your cluster
+
+  harness:
+    title: [Models come and go., The harness stays.]
+    text: "A harness is the working environment around a language model. It turns a chatbot into an agent you can hand a job to."
+    task: "Its job is to prepare a cluster upgrade. Take one part away."
+    label: "What if the agent is missing something?"
+    without: "No"
+    ok:
+      {
+        name: The full harness,
+        text: "Upgrade rehearsed in staging, pull request prepared, approval requested. You decide over your first coffee.",
+        note: "All six parts are in place.",
+      }
+    parts:
+      - {
+          key: context,
+          name: Context,
+          text: "Your docs, rules and quirks",
+          fail: "The agent has no idea that one service still relies on the old API, and calls the upgrade safe.",
+        }
+      - {
+          key: tools,
+          name: Tools,
+          text: "Access to the cluster, Git, tickets and email",
+          fail: "The agent explains convincingly how you would test the upgrade. It hasn't tested anything.",
+        }
+      - {
+          key: rights,
+          name: Limits,
+          text: What the agent can and can't touch,
+          fail: "Nothing stops the agent from going straight to production.",
+        }
+      - {
+          key: checks,
+          name: Checks,
+          text: Every result is checked before it reaches you,
+          fail: "One service won't start after the upgrade. The agent reports success anyway.",
+        }
+      - {
+          key: approval,
+          name: Approval,
+          text: A human has the last word,
+          fail: "The upgrade kicks off on a Friday night, before anyone has looked at it.",
+        }
+      - {
+          key: log,
+          name: Audit log,
+          text: Every step on record,
+          fail: "Something's off in the morning, and nobody can say what changed.",
+        }
+    ours:
+      title: We work this way ourselves
+      text: "We develop Travo, one of our open-source projects, with agents in a harness of our own. The rules are public in the repository."
+      link: Read the workflow on GitHub
+      url: "https://github.com/raydak-labs/travo/blob/main/docs/agents/workflow.md"
+      steps:
+        - {
+            name: Ticket,
+            text: "Every ticket says what should change and what counts as done.",
+          }
+        - {
+            name: Implementation,
+            text: "An agent works in its own branch. If the ticket doesn't match the code, it stops and says so.",
+          }
+        - {
+            name: Checks,
+            text: "Tests, linters and the build have to pass before every single commit.",
+          }
+        - {
+            name: Review,
+            text: "A second agent reads the change with fresh eyes until there's nothing left to fix.",
+          }
+
+  jobs:
+    title: Four jobs for the night shift
+    text: "One night as an example: the agent prepares, you decide."
+    you: You decide on
+    items:
+      - at: 9:00 pm
+        name: Cluster upgrade
+        text: "Finds deprecated APIs, prepares the changes as a pull request and rehearses the upgrade in staging."
+        you: going to production
+      - at: 11:30 pm
+        name: AWS access
+        text: "Compares roles with what's really being used and writes tighter policies in Terraform."
+        you: the Terraform plan
+      - at: 2:13 am
+        name: Alert
+        text: "Compares logs, metrics and recent deployments, prepares the rollback and writes the report."
+        you: "the rollback, right away"
+      - at: 4:40 am
+        name: Broken build
+        text: "Reads the CI logs, writes the fix, adds tests and opens a pull request."
+        you: the pull request
+    morning:
+      at: 7:00 am
+      name: Good morning
+      text: "Every result is ready, with tests and a full log. Now it's your turn."
+
+  made:
+    title: Our projects
+    text: Three open-source projects and two products.
+    more: More about these projects
+    items:
+      - name: Travo
+        text: "A web UI for OpenWrt travel routers: hotel Wi-Fi, VPN and ad blocking from your phone. Developed with AI agents."
+        kind: Open source
+        path: projects/travo
+        image: images/pages/projects/travo.png
+      - name: Pulumi linter
+        text: "Catches Pulumi outputs that would otherwise end up as error text in your cloud resources. For ESLint and Oxlint."
+        kind: Open source
+        path: projects/pulumi-linter
+        drawing: pulumi
+      - name: Configarr
+        text: "Keeps media server settings in sync. One YAML file, run with Docker or as a CronJob in Kubernetes."
+        kind: Open source
+        stars: more than 600 stars on GitHub
+        path: projects/configarr
+        drawing: configarr
+      - name: AIFred
+        text: "Drafts freelancers' replies to project inquiries, based on their skills, availability and rate."
+        kind: Product
+        path: projects/aifred
+        drawing: aifred
+      - name: CRBN AI
+        text: "Knowledge bots that answer questions from your own documents."
+        kind: Product
+        url: "https://crbnai.com"
+        drawing: crbn
+
+  founders:
+    title: You talk to the people who do the work
+    text: "Two founders, more than 15 years of experience with software and cloud."
+    role: Co-founder and managing director
+    people:
+      - {
+          name: Eduard Marbach,
+          image: images/pages/home/eddi.png,
+          text: "Most of my consulting is on Kubernetes and AWS, where there's always more to learn.",
+          github: BlackDark,
+          linkedin: eduard-marbach-716445134,
+          homepage: "https://eduard-marbach.de",
+        }
+      - {
+          name: Vincent Link,
+          image: images/pages/home/vincent.jpg,
+          text: "I'm drawn to problems that look complicated and turn out to have a simple solution.",
+          github: linkvt,
+          linkedin: linkvt,
+          homepage: "https://www.linkvt.de",
+        }
+
+  blog:
+    title: From our blog
+    text: We write down what we learn while building.
+
+  faq:
+    title: Common questions
+    items:
+      - q: Do you take on cloud projects without AI?
+        a: "Yes. You can hire us for Kubernetes, AWS or DevOps alone. We only suggest an agent when it really takes work off your hands."
+      - q: Where does our data go?
+        a: "We settle that with you before we build anything: which data an agent may see, which model processes it, and where that happens, whether in a particular cloud region or on your own servers."
+      - q: Which models do you work with?
+        a: "Whichever fits the job. We aren't tied to a vendor, and we build the harness so you can switch models later. The checks then show whether the new one does the job as well."
+      - q: What's a good place to start?
+        a: "Whatever costs you the most time right now: a shaky deployment, an overdue migration, or a task that keeps coming back. We'll look at it in the intro call, and we'll say so if a simple script is enough."
+
+  contact:
+    title: What are you working on?
+    text: "One sentence about your cluster, your cloud or your AI idea is enough. The intro call is free, with no obligation."
+    label: What do you need help with?
+    placeholder: "for example: We've been putting off our Kubernetes upgrade for months."
+    button: Request a free intro call by email
+    hint: Opens your mail app.
+    fallback: No mail app opened? Just send the text to hello@raydak.de.
+    subject: Inquiry via raydak.de
+    direct: Or write to
+    copy: Copy address
+    copy_text: Copy text
+    copied: Copied
+    next:
+      title: What happens next
+      steps:
+        - "You tell us what you're working on."
+        - "We get back to you and suggest a time."
+        - "On the call, we work out the quickest way to help."

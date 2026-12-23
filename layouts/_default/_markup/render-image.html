@@ -1,0 +1,18 @@
+{{- $image := .Page.Resources.Get .Destination -}}
+{{- if and $image (in (slice "png" "jpeg" "webp") $image.MediaType.SubType) -}}
+  {{- $width := math.Min $image.Width 1440 | int -}}
+  {{- $large := $image.Process (printf "resize %dx webp q80" $width) -}}
+  <img
+    src="{{ $large.RelPermalink }}"
+    width="{{ $large.Width }}"
+    height="{{ $large.Height }}"
+    alt="{{ .PlainText }}"
+    loading="lazy"
+  />
+{{- else -}}
+  <img
+    src="{{ .Destination | safeURL }}"
+    alt="{{ .PlainText }}"
+    loading="lazy"
+  />
+{{- end -}}

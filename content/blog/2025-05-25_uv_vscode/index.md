@@ -3,6 +3,7 @@ title: "Fixing VSCode Auto-Import with Python UV"
 date: 2025-05-25T12:00:00+01:00
 draft: false
 language: en
+drawing: editor
 # No featured image since one wasn't provided in the request
 summary: Resolve VSCode auto-import issues when using Python UV in package mode by configuring hatchling and adding an 'editables' dependency.
 description:  A guide to fixing VSCode's auto-import feature when working with Python projects managed by UV in package mode. This involves modifying the `hatchling` build configuration and ensuring the `editables` package is included as a development dependency.

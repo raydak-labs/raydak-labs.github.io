@@ -1,39 +1,46 @@
 {{ define "main" }}
+  {{ $l := .l }}
+  {{ $p := .page }}
+  {{ $meta := "" }}
+  {{ $back := false }}
+  {{ $action := false }}
+  {{ if eq $p.Section "blog" }}
+    {{ $meta = printf "%s, %d %s" (partial "date.html" (dict "date" $p.Date "code" $l.code)) $p.ReadingTime $l.t.ui.minutes }}
+  {{ end }}
+  {{ if in (slice "blog" "projects") $p.Section }}
+    {{ $back = dict "url" (printf "%s%s/" $l.home $p.Section) "text" (cond (eq $p.Section "blog") $l.t.ui.all_posts $l.t.ui.all_projects) }}
+  {{ end }}
+  {{ with $p.Params.page_link }}
+    {{ $action = dict "url" . "text" (printf $l.t.ui.visit (cond (in . "github.com") "GitHub" (urls.Parse .).Host)) }}
+  {{ end }}
   <article>
-    <header class="mb-4 bg-indigo-600">
-      <span class="py-96">
-        <h1 class="py-16 text-center text-5xl font-black capitalize text-white">
-          {{ .Title }}
-        </h1>
-      </span>
-    </header>
-    <div class="mx-auto mt-8 mb-2 max-w-4xl">
-      <div class="px-6">
-        {{ with .Params.featured_image }}
-          {{ with resources.Get . }}
-            {{ $small := (.Resize "400x webp q80").RelPermalink }}
-            {{ $medium := (.Resize "550x webp q80").RelPermalink }}
-            {{ $large := (.Resize "900x webp q80").RelPermalink }}
-            {{ $featuredimage := (.Resize "1500x webp q80").RelPermalink }}
-            <img
-              src="{{ $featuredimage }}"
-              srcset="
-        {{- with $small -}}, {{ . }} 400w{{- end -}}
-        {{- with $medium -}}, {{ . }} 550w{{- end -}}
-        {{- with $large -}}, {{ . }} 768w{{- end -}}
-        {{- with $featuredimage -}}, {{ . }} 1100w{{- end -}}"
-              class="overflow-hidden rounded-lg object-fill shadow-lg shadow-neutral-100/20 ring-4 ring-zinc-300/40 dark:shadow-neutral-800/40 dark:ring-gray-900/40"
-              width="100%"
-              alt="{{ .Params.title }}"
-            />
-          {{ end }}
-        {{ end }}
-      </div>
-    </div>
-    <div
-      class="prose mx-auto max-w-2xl px-6 pt-6 pb-16 dark:prose-invert dark:text-white"
-    >
-      {{ .Content }}
+    {{ partial "page-head.html" (dict "title" $p.Title "back" $back "meta" $meta "lead" (cond (in (slice "blog" "projects") $p.Section) $p.Params.summary "") "action" $action "drawing" $p.Params.drawing "image" $p.Params.featured_image "screenshot" $p.Params.screenshot) }}
+    <div class="wrap page-body">
+      <div class="prose">{{ $p.Content }}</div>
+      {{ if and (eq $p.Section "blog") (gt (len (findRE "<li>" $p.TableOfContents)) 2) }}
+        <nav class="toc" aria-label="{{ $l.t.ui.toc }}">
+          <p>{{ $l.t.ui.toc }}</p>
+          {{ $p.TableOfContents }}
+        </nav>
+      {{ end }}
     </div>
   </article>
+  {{ if in (slice "blog" "projects") $p.Section }}
+    <aside class="end evening">
+      {{ partial "rise.html" . }}
+      <div class="wrap">
+        <h2>{{ $l.t.ui.end.title }}</h2>
+        <p class="lead">{{ $l.t.ui.end.text }}</p>
+        <div class="actions">
+          <a class="btn btn-lamp" href="{{ $l.home }}#contact"
+            >{{ $l.t.home.hero.primary }}</a
+          >
+          <a class="btn btn-glass" href="{{ $l.home }}{{ $p.Section }}/"
+            >{{ cond (eq $p.Section "blog") $l.t.ui.all_posts $l.t.ui.all_projects }}</a
+          >
+        </div>
+      </div>
+      {{ partial "skyline.html" . }}
+    </aside>
+  {{ end }}
 {{ end }}

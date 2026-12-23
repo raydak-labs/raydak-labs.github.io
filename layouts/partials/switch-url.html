@@ -1,0 +1,9 @@
+{{/* The same page in the other language, or the closest thing to it. */}}
+{{- $l := partialCached "lang.html" . .Site.Language.Lang .Params.language -}}
+{{- $other := cond (eq $l.code "en") "de" "en" -}}
+{{- $url := cond (eq $other "en") "/en/" "/" -}}
+{{- if eq .Section "blog" }}{{ $url = printf "%sblog/" $url }}{{ end -}}
+{{- range .Translations }}
+  {{ if eq .Language.Lang $other }}{{ $url = .RelPermalink }}{{ end }}
+{{ end -}}
+{{- return $url -}}

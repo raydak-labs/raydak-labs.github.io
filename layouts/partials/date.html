@@ -1,0 +1,6 @@
+{{- $months := slice "Januar" "Februar" "März" "April" "Mai" "Juni" "Juli" "August" "September" "Oktober" "November" "Dezember" -}}
+{{- if eq .code "en" -}}
+  {{- .date.Format "January 2, 2006" -}}
+{{- else -}}
+  {{- printf "%d. %s %d" .date.Day (index $months (sub (int .date.Month) 1)) .date.Year -}}
+{{- end -}}

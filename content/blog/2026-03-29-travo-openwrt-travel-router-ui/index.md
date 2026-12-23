@@ -3,6 +3,7 @@ title: "Travo: A Modern Web UI for OpenWrt Travel Routers"
 date: 2026-03-29T12:00:00+01:00
 draft: false
 language: en
+drawing: travo
 featured_image: images/pages/blog/travo/logo.webp
 summary: Travo is an open-source, mobile-first dashboard for OpenWrt travel routers—WiFi, captive portals, VPN, AdGuard Home, and system settings—built as a Go and React monorepo alongside LuCI.
 description: "Introducing Travo (raydak-labs/travo): a Go + Fiber backend and React SPA for GL.iNet-style travel routers on OpenWrt 23.05+, with one-line install, LuCI coexistence, and links to the repository and releases."
@@ -60,7 +61,7 @@ Pre-built **binaries and `.ipk` packages** for aarch64 and x86_64 land on [GitHu
 
 If you want to contribute or extend the UI:
 
-1. Clone [https://github.com/raydak-labs/travo](https://github.com/raydak-labs/travo).  
+1. Clone [raydak-labs/travo](https://github.com/raydak-labs/travo).  
 2. Install Node (≥ 20), pnpm (≥ 9), and Go (≥ 1.23) as documented in the README.  
 3. `pnpm install`, `cd backend && go mod tidy`, then `make dev` for the dev servers.  
 4. Use `make test`, `make lint`, and `make build` before opening a PR (see `CONTRIBUTING.md` in the repo).

@@ -1,0 +1,45 @@
+{{/* A view of the town. The still image shows until city.js draws the live one on top, or for good without WebGL.
+  "light" names the camera and time of day in assets/js/city.js; the images are in assets/images/city/.
+*/}}
+{{- $light := .light -}}
+{{- $sizes := dict "dusk" (slice "phone" "tall" "wide") "layers" (slice "tall") "night" (slice "tall" "wide") "dawn" (slice "tall" "wide") -}}
+{{- $media := dict "phone" "(max-aspect-ratio: 31/50)" "tall" (cond (eq $light "night") "(width < 60rem)" "(max-aspect-ratio: 21/20)") "wide" "all" -}}
+<div class="stage stage-{{ $light }}" data-light="{{ $light }}">
+  <picture>
+    {{ $last := "" }}
+    {{ range $size := index $sizes $light }}
+      {{ with resources.Get (printf "images/city/%s-%s.webp" $light $size) }}
+        {{ $last = . }}
+        {{ if gt (len (index $sizes $light)) 1 }}
+          <source
+            media="{{ index $media $size }}"
+            srcset="{{ .RelPermalink }}"
+            width="{{ .Width }}"
+            height="{{ .Height }}"
+          />
+        {{ end }}
+      {{ end }}
+    {{ end }}
+    {{ with $last }}
+      <img
+        src="{{ .RelPermalink }}"
+        width="{{ .Width }}"
+        height="{{ .Height }}"
+        alt="{{ $.alt }}"
+        {{ if $.eager }}
+          fetchpriority="high"
+        {{ else }}
+          loading="lazy"
+        {{ end }}
+      />
+    {{ end }}
+  </picture>
+  {{ with .labels }}
+    <span class="sign" data-plate="staging" aria-hidden="true"
+      >{{ .staging }}</span
+    >
+    <span class="sign" data-plate="production" aria-hidden="true"
+      >{{ .production }}</span
+    >
+  {{ end }}
+</div>

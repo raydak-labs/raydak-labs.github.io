@@ -1,0 +1,330 @@
+# Alle Texte, die nicht in content/ stehen. Gleiche Struktur wie en.yaml.
+ui:
+  skip: Zum Inhalt springen
+  menu: Menü
+  nav:
+    - { name: Leistungen, home: services }
+    - { name: Projekte, path: projects }
+    - { name: Über uns, home: team }
+    - { name: Blog, path: blog }
+  switch: { code: EN, label: English version }
+  cta: Erstgespräch
+  cta_short: Erstgespräch
+  imprint: { name: Impressum und Datenschutz, path: impressum }
+  credits: Credits
+  footer: Cloud, Kubernetes und KI-Agenten aus Stuttgart.
+  toc: In diesem Artikel
+  minutes: Min. Lesezeit
+  visit: Auf %s ansehen
+  all_posts: Alle Artikel
+  all_projects: Alle Projekte
+  older: Ältere Artikel
+  newer: Neuere Artikel
+  end:
+    title: Klingt nach Eurem Thema?
+    text: Schreibt uns, woran Ihr gerade sitzt. Das Erstgespräch ist kostenlos.
+  notfound:
+    title: Hier brennt kein Licht.
+    text: Die Seite gibt es nicht oder nicht mehr. Auf der Startseite ist jemand wach.
+    button: Zur Startseite
+    other:
+      {
+        text: "This page doesn't exist.",
+        link: Go to the English home page,
+        url: /en/,
+      }
+
+home:
+  title: Kubernetes, AWS und KI-Agenten aus Stuttgart
+  description: raydak berät, baut und betreibt Cloud-Plattformen mit Kubernetes und AWS, dazu KI-Agenten und Automatisierung. Kostenloses Erstgespräch.
+  hero:
+    title: ["Cloud, die läuft.", "KI&#8209;Agenten, die&nbsp;mitarbeiten."]
+    text: "Wir bauen und betreiben Plattformen auf Kubernetes und AWS, dazu KI-Agenten, die Eurem Team Arbeit abnehmen."
+    primary: Kostenloses Erstgespräch anfragen
+
+  # The live town in the hero: the agent rehearses in staging, the visitor approves.
+  city:
+    alt: "Modell von Stuttgart in der Abenddämmerung: Häuser mit hellen Fenstern stehen auf Platten im Nebel, auf dem Hügel der Fernsehturm."
+    staging: Staging
+    production: Produktion
+    legend: "Jedes Haus ein Dienst, jede Laterne ein Agent."
+    rest: In Staging geprobt. In die Produktion geht es erst mit Eurer Freigabe.
+    rehearse: Der Agent probt ein Cluster-Upgrade in Staging.
+    ask: "Das Upgrade ist geprobt. Darf es in die Produktion?"
+    approve: Freigeben
+    running: "Freigegeben: {done} von {all} Blöcken sind aktualisiert."
+    done: "Fertig, kein Licht ging aus. Und wenn ein ganzer Block ausfällt?"
+    fail: Ausprobieren
+    outage: Ein Block ist ausgefallen. Der nächste Agent ist unterwegs.
+    healed: "Läuft wieder. Neu starten darf er allein, ein Upgrade nur mit Eurer Freigabe."
+
+  services:
+    title: "Zwei Schwerpunkte, ein Team"
+    text: "KI-Agenten brauchen eine Plattform, die trägt. Und wenn Ihr nur die Plattform braucht, bauen wir nur die Plattform."
+    groups:
+      - name: Cloud und Plattform
+        drawing: platform
+        more: { text: So bauen wir Plattformen, home: cloud }
+        items:
+          - {
+              name: Kubernetes,
+              text: "Aufbau, Upgrades und Betrieb, in der Cloud oder on-premises",
+            }
+          - {
+              name: AWS,
+              text: Von den ersten Accounts bis zur Migration bestehender Workloads,
+            }
+          - {
+              name: Infrastructure as Code,
+              text: "Terraform oder Pulumi, nachvollziehbar und wiederholbar",
+            }
+          - {
+              name: DevOps und CI/CD,
+              text: "Automatisiert vom Commit bis in die Produktion, Freigaben inklusive",
+            }
+      - name: KI und Automatisierung
+        drawing: agent
+        more: { text: So behaltet Ihr Agenten im Griff, home: harness }
+        items:
+          - {
+              name: KI-Agenten,
+              text: "Über MCP an Eure vorhandenen Systeme angebunden",
+            }
+          - {
+              name: Harness Engineering,
+              text: "Kontext, Rechte, Prüfungen und Freigaben rund ums Modell",
+            }
+          - {
+              name: Workshops,
+              text: "Mit ChatGPT, Claude und Copilot an echten Aufgaben üben",
+            }
+          - {
+              name: KI-Strategie,
+              text: Wo sich ein Agent rechnet und wo ein Skript genügt,
+            }
+
+  cloud:
+    title: "Kubernetes und AWS für ruhige Nächte"
+    text: "Wir bauen neu auf oder arbeiten mit dem, was schon läuft. Auf Wunsch übernehmen wir den Betrieb, bis Euer Team ihn selbst in die Hand nimmt."
+    layers:
+      - {
+          name: Anwendungen und Agenten,
+          text: Architektur und Entwicklung zusammen mit Eurem Team,
+          tools: "TypeScript, Go, Python, Kotlin",
+        }
+      - {
+          name: Auslieferung,
+          text: "Automatisch getestet und ausgerollt, schnell zurückgerollt",
+          tools: "CI/CD, Container",
+        }
+      - {
+          name: Observability,
+          text: "Alarme, die nur losgehen, wenn wirklich etwas brennt",
+          tools: "Monitoring, Logging, Alerting",
+        }
+      - {
+          name: Plattform,
+          text: "Cluster, die sich ohne Herzklopfen aktualisieren lassen",
+          tools: Kubernetes,
+        }
+      - {
+          name: Fundament,
+          text: "Accounts, Netze und Rechte, komplett als Code",
+          tools: "AWS, Terraform, Pulumi",
+        }
+    post:
+      {
+        text: "Dazu im Blog:",
+        title: "DynamoDB-Rechte bis aufs einzelne Attribut",
+        path: 2025-10-24-electro-iam-permissions,
+      }
+
+    cta: Über Euren Cluster sprechen
+
+  harness:
+    title: [Modelle kommen und gehen., Das Harness bleibt.]
+    text: "Ein Harness ist die Arbeitsumgebung für ein Sprachmodell. Erst damit wird aus einem Chatbot ein Agent, dem Ihr eine Aufgabe überlassen könnt."
+    task: "Er soll ein Cluster-Upgrade vorbereiten. Nehmt ihm einen Baustein weg."
+    label: "Und wenn dem Agenten etwas fehlt?"
+    without: Ohne
+    ok:
+      {
+        name: Mit allem,
+        text: "Upgrade in Staging durchgespielt, Pull Request vorbereitet, Freigabe angefragt. Ihr entscheidet beim ersten Kaffee.",
+        note: "Alle sechs Bausteine sind da.",
+      }
+    parts:
+      - {
+          key: context,
+          name: Kontext,
+          text: "Eure Doku, Regeln und Eigenheiten",
+          fail: "Der Agent weiß nicht, dass ein Dienst noch an der alten API hängt, und stuft das Upgrade als harmlos ein.",
+        }
+      - {
+          key: tools,
+          name: Werkzeuge,
+          text: "Zugriff auf Cluster, Git, Tickets und E‑Mail",
+          fail: "Der Agent beschreibt überzeugend, wie man das Upgrade testen würde. Getestet hat er nichts.",
+        }
+      - {
+          key: rights,
+          name: Grenzen,
+          text: Was der Agent darf und was nicht,
+          fail: "Nichts hindert den Agenten daran, direkt in der Produktion loszulegen.",
+        }
+      - {
+          key: checks,
+          name: Prüfungen,
+          text: "Jedes Ergebnis wird geprüft, bevor es zu Euch kommt",
+          fail: "Ein Dienst startet nach dem Upgrade nicht mehr. Der Agent meldet trotzdem Vollzug.",
+        }
+      - {
+          key: approval,
+          name: Freigabe,
+          text: Ein Mensch hat das letzte Wort,
+          fail: "Das Upgrade startet am Freitagabend, bevor jemand drübergeschaut hat.",
+        }
+      - {
+          key: log,
+          name: Protokoll,
+          text: Jeder Schritt nachvollziehbar,
+          fail: "Am Morgen stimmt etwas nicht, und niemand kann sagen, was sich geändert hat.",
+        }
+    ours:
+      title: So arbeiten wir auch selbst
+      text: "Unser Open-Source-Projekt Travo entwickeln wir mit Agenten in einem eigenen Harness. Die Regeln dafür liegen offen im Repository."
+      link: Ablauf auf GitHub lesen
+      url: "https://github.com/raydak-labs/travo/blob/main/docs/agents/workflow.md"
+      steps:
+        - {
+            name: Auftrag,
+            text: "Jedes Ticket legt fest, was sich ändern soll und wann es als erledigt gilt.",
+          }
+        - {
+            name: Umsetzung,
+            text: "Ein Agent arbeitet in seinem eigenen Branch. Passt der Auftrag nicht zum Code, hält er an und meldet sich.",
+          }
+        - {
+            name: Tests,
+            text: "Vor jedem einzelnen Commit müssen Tests, Linter und Build fehlerfrei durchlaufen.",
+          }
+        - {
+            name: Review,
+            text: "Ein zweiter Agent liest die Änderung mit frischem Blick, bis nichts mehr offen ist.",
+          }
+
+  jobs:
+    title: Vier Aufträge für die Nachtschicht
+    text: "Eine Nacht als Beispiel: Der Agent bereitet vor, entscheiden müsst Ihr."
+    you: Ihr entscheidet über
+    items:
+      - at: "21:00"
+        name: Cluster-Upgrade
+        text: "Findet veraltete APIs, bereitet die Änderungen als Pull Request vor und spielt das Upgrade in Staging durch."
+        you: die Produktion
+      - at: "23:30"
+        name: AWS-Rechte
+        text: "Vergleicht Rollen mit den tatsächlichen Zugriffen und schreibt engere Policies in Terraform."
+        you: den Terraform-Plan
+      - at: "02:13"
+        name: Alarm
+        text: "Vergleicht Logs, Metriken und die letzten Deployments, bereitet den Rollback vor und schreibt den Bericht."
+        you: "den Rollback, noch in der Nacht"
+      - at: "04:40"
+        name: Build-Fehler
+        text: "Liest die CI-Logs, schreibt den Fix, ergänzt Tests und öffnet einen Pull Request."
+        you: den Pull Request
+    morning:
+      at: "07:00"
+      name: Guten Morgen
+      text: "Alle Ergebnisse liegen bereit, mit Tests und Protokoll. Jetzt seid Ihr dran."
+
+  made:
+    title: Eigene Projekte
+    text: "Drei Open-Source-Projekte und zwei Produkte von uns."
+    more: Mehr zu den Projekten
+    items:
+      - name: Travo
+        text: "Weboberfläche für OpenWrt-Reiserouter: Hotel-WLAN, VPN und Werbeblocker vom Handy aus. Entwickelt mit KI-Agenten."
+        kind: Open Source
+        path: projects/travo
+        image: images/pages/projects/travo.png
+      - name: Pulumi-Linter
+        text: "Findet Pulumi-Outputs, die sonst als Fehlertext in Euren Cloud-Ressourcen landen. Für ESLint und Oxlint."
+        kind: Open Source
+        path: projects/pulumi-linter
+        drawing: pulumi
+      - name: Configarr
+        text: "Hält die Einstellungen von Medienservern synchron. Eine YAML-Datei, ausgeführt mit Docker oder als CronJob in Kubernetes."
+        kind: Open Source
+        stars: über 600 Sterne auf GitHub
+        path: projects/configarr
+        drawing: configarr
+      - name: AIFred
+        text: "Schreibt für Freelancer Antworten auf Projektanfragen, passend zu Skills, Verfügbarkeit und Stundensatz."
+        kind: Produkt
+        path: projects/aifred
+        drawing: aifred
+      - name: CRBN AI
+        text: "Wissensbots, die Fragen anhand Eurer eigenen Dokumente beantworten."
+        kind: Produkt
+        url: "https://crbnai.com"
+        drawing: crbn
+
+  founders:
+    title: "Wer mit Euch plant, der baut auch"
+    text: "Zwei Gründer, über 15 Jahre Erfahrung mit Software und Cloud."
+    role: Gründer und Geschäftsführer
+    people:
+      - {
+          name: Eduard Marbach,
+          image: images/pages/home/eddi.png,
+          text: "Ich berate vor allem zu Kubernetes und AWS. Ausgelernt hat man da nie.",
+          github: BlackDark,
+          linkedin: eduard-marbach-716445134,
+          homepage: "https://eduard-marbach.de",
+        }
+      - {
+          name: Vincent Link,
+          image: images/pages/home/vincent.jpg,
+          text: "Mich reizen Probleme, die kompliziert aussehen und am Ende eine einfache Lösung haben.",
+          github: linkvt,
+          linkedin: linkvt,
+          homepage: "https://www.linkvt.de",
+        }
+
+  blog:
+    title: Aus unserem Blog
+    text: "Hier schreiben wir auf, was wir beim Bauen lernen. Die Artikel sind auf Englisch."
+
+  faq:
+    title: Häufige Fragen
+    items:
+      - q: Macht Ihr auch reine Cloud-Projekte, ganz ohne KI?
+        a: "Ja. Kubernetes, AWS und DevOps könnt Ihr bei uns auch einzeln beauftragen. Einen Agenten schlagen wir nur vor, wenn er Euch wirklich Arbeit abnimmt."
+      - q: Wo landen unsere Daten?
+        a: "Das legen wir mit Euch fest, bevor wir etwas bauen: welche Daten ein Agent sehen darf, welches Modell sie verarbeitet und wo das passiert, ob in einer bestimmten Cloud-Region oder auf Euren eigenen Servern."
+      - q: Mit welchen Modellen arbeitet Ihr?
+        a: "Mit dem, das zur Aufgabe passt. Wir sind an keinen Anbieter gebunden und bauen das Harness so, dass Ihr das Modell später wechseln könnt. Die Prüfungen zeigen dann, ob das neue genauso gut arbeitet."
+      - q: Womit fangen wir am besten an?
+        a: "Mit dem, was Euch gerade am meisten Zeit kostet: ein wackliges Deployment, eine überfällige Migration oder eine Aufgabe, die ständig wiederkehrt. Im Erstgespräch schauen wir uns das an und sagen Euch auch, wenn ein einfaches Skript genügt."
+
+  contact:
+    title: Woran sitzt Ihr gerade?
+    text: "Ein Satz zu Eurem Cluster, Eurer Cloud oder Eurer KI-Idee genügt. Das Erstgespräch ist kostenlos und unverbindlich."
+    label: Worum geht es?
+    placeholder: "zum Beispiel: Unser Kubernetes-Upgrade ist seit Monaten überfällig."
+    button: Erstgespräch per E-Mail anfragen
+    hint: Öffnet Euer Mailprogramm.
+    fallback: Kein Mailprogramm aufgegangen? Schickt den Text einfach an hello@raydak.de.
+    subject: Anfrage über raydak.de
+    direct: Oder direkt an
+    copy: Adresse kopieren
+    copy_text: Text kopieren
+    copied: Kopiert
+    next:
+      title: So geht es weiter
+      steps:
+        - "Ihr schreibt uns, woran Ihr sitzt."
+        - "Wir melden uns mit einem Terminvorschlag."
+        - "Im Erstgespräch klären wir, was Euch am schnellsten hilft."

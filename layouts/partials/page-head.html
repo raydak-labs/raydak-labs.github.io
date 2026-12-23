@@ -1,0 +1,44 @@
+<header class="page-head evening">
+  <div class="wrap">
+    <div>
+      {{ with .back }}
+        <p class="back"><a href="{{ .url }}">{{ .text }}</a></p>
+      {{ end }}
+      <h1>{{ .title }}</h1>
+      {{ with .lead }}<p class="lead">{{ . }}</p>{{ end }}
+      {{ with .meta }}<p class="meta">{{ . }}</p>{{ end }}
+      {{ with .action }}
+        <a class="btn btn-light" href="{{ .url }}" rel="noopener"
+          >{{ .text }}</a
+        >
+      {{ end }}
+    </div>
+    {{ with .screenshot }}
+      {{ with (resources.Get .).Process "resize 1200x webp q82" }}
+        <img
+          class="shot"
+          src="{{ .RelPermalink }}"
+          width="{{ .Width }}"
+          height="{{ .Height }}"
+          alt=""
+          fetchpriority="high"
+        />
+      {{ end }}
+    {{ else with .drawing }}
+      {{ partial "drawing.html" . }}
+    {{ else }}
+      {{ with .image }}
+        {{ with (resources.Get (strings.TrimPrefix "../assets/" .)).Process "fit 480x480 webp q82" }}
+          <img
+            src="{{ .RelPermalink }}"
+            width="{{ .Width }}"
+            height="{{ .Height }}"
+            alt=""
+            fetchpriority="high"
+          />
+        {{ end }}
+      {{ end }}
+    {{ end }}
+  </div>
+  {{ partial "hill.html" (dict "tower" (not (or .drawing .image)) "flip" .drawing) }}
+</header>

@@ -1,26 +1,65 @@
 {{ define "main" }}
-  <main>
-    <article>
-      <header class="mb-4 bg-indigo-600">
-        <span class="py-96">
-          <h1
-            class="py-16 text-center text-5xl font-black capitalize text-white"
-          >
-            {{ .Title }}
-          </h1>
-        </span>
-      </header>
-      {{ with .Content }}
-        <div
-          class="prose mx-auto mt-6 max-w-2xl px-6 dark:prose-invert dark:text-white"
-        >
-          {{- . -}}
-        </div>
+  {{ $l := .l }}
+  {{ $p := .page }}
+  {{ partial "page-head.html" (dict "title" $p.Title "lead" $p.Description) }}
+  <div class="wrap page-body">
+    {{ with $p.Content }}<div class="prose">{{ . }}</div>{{ end }}
+    {{ if eq $p.Kind "taxonomy" }}
+      {{/* Tags and categories come from the blog, which lives in the default language. */}}
+      <ul class="prose">
+        {{ range (hugo.Sites.Default.GetPage $p.Path).Pages.ByTitle }}
+          <li>
+            <a href="{{ .RelPermalink }}">{{ .Title }}</a> ({{ len .Pages }})
+          </li>
+        {{ end }}
+      </ul>
+    {{ else }}
+      {{ $pages := $p.RegularPages }}
+      {{ if eq $p.Type "blog" }}
+        {{ $pages = where hugo.Sites.Default.RegularPages "Section" "blog" }}
       {{ end }}
-      {{ partial "posts-template.html" . }}
-    </article>
-    <div class="mx-auto my-16 max-w-xl">
-      {{ partial "pagination" . }}
-    </div>
-  </main>
+      {{ $pager := $p.Paginate $pages.ByDate.Reverse }}
+      <ul class="entries">
+        {{ range $pager.Pages }}
+          <li>
+            <a
+              href="{{ .RelPermalink }}"
+              {{ with .Params.language }}hreflang="{{ . }}"{{ end }}
+            >
+              <p class="meta">
+                {{ if eq .Section "blog" }}
+                  <time datetime="{{ .Date.Format "2006-01-02" }}"
+                    >{{ partial "date.html" (dict "date" .Date "code" $l.code) }}</time
+                  ><br />{{ .ReadingTime }}
+                  {{ $l.t.ui.minutes }}
+                {{ else }}
+                  {{ .Date.Year }}{{ with .Params.kind }}<br />{{ . }}{{ end }}
+                {{ end }}
+              </p>
+              <div class="body">
+                <h2>{{ .Title }}</h2>
+                <p>{{ .Params.summary | default .Description }}</p>
+                {{ with .Params.tags }}
+                  <p class="tags">{{ delimit (first 3 .) ", " }}</p>
+                {{ end }}
+              </div>
+              {{ with .Params.drawing }}
+                <div class="tile">{{ partial "drawing.html" . }}</div>
+              {{ end }}
+            </a>
+          </li>
+        {{ end }}
+      </ul>
+      {{ if gt $pager.TotalPages 1 }}
+        <nav class="pager" aria-label="Pagination">
+          {{ if $pager.HasPrev }}
+            <a rel="prev" href="{{ $pager.Prev.URL }}">{{ $l.t.ui.newer }}</a>
+          {{ end }}
+          {{ if $pager.HasNext }}
+            <a rel="next" href="{{ $pager.Next.URL }}">{{ $l.t.ui.older }}</a>
+          {{ end }}
+        </nav>
+      {{ end }}
+    {{ end }}
+  </div>
 {{ end }}

@@ -1,0 +1,91 @@
+{{- $p := .page -}}
+{{- $l := .l -}}
+{{- $title := printf "%s | raydak" (cond $p.IsHome $l.t.home.title $p.Title) -}}
+{{- if $p.IsHome }}{{ $title = printf "raydak: %s" $l.t.home.title }}{{ end -}}
+{{- $description := $p.Description | default $p.Params.summary | default $l.t.home.description -}}
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{{ $title }}</title>
+<meta name="description" content="{{ $description }}" />
+<meta name="theme-color" content="#10112e" />
+{{ if in (slice "taxonomy" "term" "404") $p.Kind }}
+  <meta name="robots" content="noindex, follow" />
+{{ else }}
+  <link rel="canonical" href="{{ $p.Permalink }}" />
+{{ end }}
+{{ if $p.IsTranslated }}
+  {{ range $p.AllTranslations }}
+    <link
+      rel="alternate"
+      hreflang="{{ .Language.Lang }}"
+      href="{{ .Permalink }}"
+    />
+    {{ if eq .Language.Lang "en" }}
+      <link rel="alternate" hreflang="x-default" href="{{ .Permalink }}" />
+    {{ end }}
+  {{ end }}
+{{ end }}
+
+{{ $font := resources.Get "fonts/instrument-sans.woff2" | fingerprint }}
+<link
+  rel="preload"
+  href="{{ $font.RelPermalink }}"
+  as="font"
+  type="font/woff2"
+  crossorigin
+/>
+<style>
+  @font-face {
+    font-family: Instrument;
+    src: url({{ $font.RelPermalink }}) format("woff2");
+    font-weight: 400 700;
+    font-display: swap;
+  }
+</style> {{ with (templates.Defer (dict "key" "css")) }}
+  {{ $css := resources.Get "css/styles.css" | css.PostCSS (dict "inlineImports" true "skipInlineImportsNotFound" true) }}
+  {{ if hugo.IsProduction }}
+    <style>{{ ($css | minify).Content | safeCSS }}</style>
+  {{ else }}
+    <link rel="stylesheet" href="{{ $css.RelPermalink }}" />
+  {{ end }}
+{{ end }}
+
+{{ with resources.Get "images/favicon/logo-512x512.png" }}
+  <link
+    rel="apple-touch-icon"
+    sizes="180x180"
+    href="{{ (.Resize "180x").RelPermalink }}"
+  />
+  <link
+    rel="icon"
+    type="image/png"
+    sizes="48x48"
+    href="{{ (.Resize "48x").RelPermalink }}"
+  />
+{{ end }}
+<link rel="icon" type="image/svg+xml" href="/images/site-logo.svg" />
+{{ with $p.OutputFormats.Get "rss" }}
+  <link
+    rel="alternate"
+    type="application/rss+xml"
+    href="{{ .Permalink }}"
+    title="raydak"
+  />
+{{ end }}
+
+{{ partial "social.html" (dict "page" $p "l" $l "title" $title "description" $description) }}
+
+{{ if hugo.IsProduction }}
+  <script
+    defer
+    data-domain="raydak.de"
+    src="https://plausible.raydak.de/js/script.file-downloads.hash.outbound-links.tagged-events.js"
+  ></script>
+  <script>
+    window.plausible =
+      window.plausible ||
+      function () {
+        (window.plausible.q = window.plausible.q || []).push(arguments);
+      };
+  </script>
+{{ end }}

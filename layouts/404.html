@@ -1,0 +1,21 @@
+{{ define "main" }}
+  {{ $l := .l }}
+  <canvas id="smoke" aria-hidden="true"></canvas>
+  <section class="notfound evening">
+    <div class="wrap">
+      <h1>{{ $l.t.ui.notfound.title }}</h1>
+      <p class="lead">{{ $l.t.ui.notfound.text }}</p>
+      <div class="actions">
+        <a class="btn btn-light" href="{{ $l.home }}"
+          >{{ $l.t.ui.notfound.button }}</a
+        >
+      </div>
+      {{ with $l.t.ui.notfound.other }}
+        <p class="other" lang="{{ lower $l.t.ui.switch.code }}">
+          {{ .text }} <a href="{{ .url }}">{{ .link }}</a>
+        </p>
+      {{ end }}
+    </div>
+    {{ partial "skyline.html" . }}
+  </section>
+{{ end }}

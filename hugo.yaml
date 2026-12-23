@@ -1,13 +1,23 @@
 baseURL: https://www.raydak.de
-defaultContentLanguage: de
-enableRobotsTXT: true
-languageCode: de-de
-locale: de_DE
 title: raydak GmbH
-enableInlineShortcodes: true
+enableRobotsTXT: true
+
+defaultContentLanguage: de
+languages:
+  de:
+    locale: de-DE
+    label: Deutsch
+    weight: 1
+  en:
+    locale: en-US
+    label: English
+    weight: 2
+    # Posts live once under /blog/, so the English feed would be empty.
+    outputs:
+      home: [html]
+      section: [html]
 
 imaging:
-  quality: 95
   resampleFilter: Lanczos # see https://gohugo.io/content-management/image-processing/#resampling-filter
 
 markup:
@@ -15,30 +25,32 @@ markup:
     renderer:
       unsafe: true
 
+pagination:
+  pagerSize: 20
+
+# Tag and category pages stay reachable, but are too thin for search engines.
+cascade:
+  - target:
+      kind: "{taxonomy,term}"
+    sitemap:
+      disable: true
+
 params:
-  author: raydak GmbH
-  homeTitle: "AI Consulting, Workshops & Entwicklung aus Stuttgart"
-  description: "raydak GmbH — AI Consulting, Workshops, Agent-Entwicklung, Cloud & DevOps aus Stuttgart. Wir machen Euer Team AI-ready."
-  shortTitle: raydak
-  footer:
-    links:
-      - title: Impressum
-        link: /impressum
-      - title: Credits
-        link: /credits
-    socialmedia:
-      - title: Github
-        iconClasses: fa-brands fa-github
-        link: https://github.com/raydak-labs
-      - title: LinkedIn
-        iconClasses: fa-brands fa-linkedin
-        link: https://linkedin.com/company/raydak
-      - title: Youtube
-        iconClasses: fa-brands fa-youtube
-        link: https://www.youtube.com/@raydak-labs
-      - title: Instagram
-        iconClasses: fa-brands fa-instagram
-        link: https://www.instagram.com/raydak_labs/
+  email: hello@raydak.de
+  socialmedia:
+    - title: GitHub
+      icon: github
+      link: https://github.com/raydak-labs
+    - title: LinkedIn
+      icon: linkedin
+      link: https://www.linkedin.com/company/raydak
+    - title: YouTube
+      icon: youtube
+      link: https://www.youtube.com/@raydak-labs
+    - title: Instagram
+      icon: instagram
+      link: https://www.instagram.com/raydak_labs/
+
 # see https://gohugo.io/about/hugo-and-gdpr/#disable-all-services
 privacy:
   disqus:
@@ -59,51 +71,24 @@ module:
     - source: assets
       target: assets
     - source: hugo_stats.json
-      target: assets/watching/hugo_stats.json
-    - source: node_modules/alpinejs/dist/cdn.js
-      target: assets/js/alpinejs.js
-    - source: node_modules/@fortawesome/fontawesome-free/js
-      target: assets/js/fontawesome
+      target: assets/notwatching/hugo_stats.json
+      disableWatch: true
+    - source: node_modules/@fortawesome/fontawesome-free/svgs/brands
+      target: assets/icons
+    - source: node_modules/@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2
+      target: assets/fonts/instrument-sans.woff2
 
 build:
   writeStats: true
   cachebusters:
-    - source: assets/watching/hugo_stats\.json
-      target: styles\.css
-    - source: (postcss|tailwind)\.config\.js
+    - source: assets/notwatching/hugo_stats\.json
+      target: css
+    - source: postcss\.config\.js
       target: css
     - source: assets/.*\.(js|ts|jsx|tsx)
       target: js
     - source: assets/.*\.(.*)$
       target: $1
-
-menu:
-  main:
-    - identifier: projects
-      name: Projekte
-      url: /projects/
-      weight: 20
-    - identifier: blog
-      name: Blog
-      url: /blog/
-      weight: 30
-    - identifier: productlinks
-      pre: complexdropdown
-      name: Produkte
-      weight: 40
-  productlinks:
-    - identifier: aifred
-      pre: ../assets/images/pages/products/aifred.jpg
-      name: AIFred
-      post: "KI Freelance Generator"
-      url: "https://aifred.raydak.de"
-      weight: 10
-    - identifier: crbnai
-      pre: ../assets/images/pages/products/crbnai.png
-      name: CRBN AI
-      post: "AI Knowledge Bots"
-      url: "https://crbnai.com"
-      weight: 20
 
 # Tailwind v4 via css.PostCSS: Hugo defaults only grant native-addon perms to
 # `tailwindcss`; the executed tool here is `postcss`.
@@ -113,4 +98,3 @@ security:
       allowAddons: [postcss, tailwindcss]
       allowChildProcess: [postcss, tailwindcss]
       allowWorker: [postcss, tailwindcss]
-

@@ -1,15 +1,13 @@
 ---
-title: Impressum
+title: Impressum und Datenschutz
 date: 2023-01-19T03:10:36.000Z
 draft: false
-description: Impressum
-locale: de_DE
+description: Impressum und Datenschutzerklärung der raydak GmbH, Stuttgart.
 ---
 
 <!-- @format -->
 <div class="container">
 <div class="">
-    <h1>Impressum</h1>
     <h2>Angaben gem&auml;&szlig; &sect; 5 TMG</h2>
     <p>
     raydak GmbH<br />
@@ -22,8 +20,8 @@ locale: de_DE
     </p>
     <p>
     <strong>Vertreten durch:</strong><br />
-    Vincent Link<br />
-    Eduard Marbach
+    Eduard Marbach<br />
+    Vincent Link
     </p>
     <h2>Kontakt</h2>
     <p>
@@ -50,7 +48,7 @@ locale: de_DE
     <hr />
 </div>
 <div>
-    <h1>Datenschutz&shy;erkl&auml;rung</h1>
+    <h2 id="datenschutz">Datenschutz&shy;erkl&auml;rung</h2>
     <h2>1. Datenschutz auf einen Blick</h2>
     <h3>Allgemeine Hinweise</h3>
     <p>

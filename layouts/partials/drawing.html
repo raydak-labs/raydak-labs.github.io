@@ -1,0 +1,121 @@
+{{/* Line drawings of the projects, in the style of the skyline. */}}
+<svg
+  class="drawing"
+  viewBox="0 0 320 180"
+  preserveAspectRatio="xMidYMax slice"
+  aria-hidden="true"
+>
+  <path class="ground" d="M0 158q46 -13 98 -7t104 -3t118 -8V180H0Z" />
+  <path class="open" d="M0 158q46 -13 98 -7t104 -3t118 -8" />
+  {{ if eq . "aifred" }}
+    <path
+      d="M98 48h124a8 8 0 0 1 8 8v78a8 8 0 0 1 -8 8H98a8 8 0 0 1 -8 -8V56a8 8 0 0 1 8 -8Z"
+    />
+    <path class="open" d="m92 52 60 47q8 6 16 0l60 -47M112 122h42M112 110h24" />
+    <path
+      class="fill"
+      d="m160 72 -25 -13q-4 -1 -4 3v24q0 4 4 3l25 -13 25 13q4 1 4 -3V62q0 -4 -4 -3Z"
+    />
+    <circle class="fill" cx="160" cy="74" r="6" />
+  {{ else if eq . "crbn" }}
+    <g transform="translate(0 10) scale(1 .94)">
+      <path
+        d="M108 34h58l22 22v84a6 6 0 0 1 -6 6h-74a6 6 0 0 1 -6 -6V40a6 6 0 0 1 6 -6Z"
+      />
+      <path
+        class="open"
+        d="M166 34v16a6 6 0 0 0 6 6h16M118 74h44M118 90h30M118 106h36M118 122h26"
+      />
+      <path
+        class="fill"
+        d="M172 66h52a10 10 0 0 1 10 10v30a10 10 0 0 1 -10 10h-28l-16 14v-14h-8a10 10 0 0 1 -10 -10V76a10 10 0 0 1 10 -10Z"
+      />
+      <path class="open dark" d="m184 92 9 9 19 -20" />
+    </g>
+  {{ else if eq . "configarr" }}
+    <path
+      d="M92 38h136a8 8 0 0 1 8 8v88a8 8 0 0 1 -8 8H92a8 8 0 0 1 -8 -8V46a8 8 0 0 1 8 -8Z"
+    />
+    <path class="open" d="M104 64h112M104 90h112M104 116h112" />
+    <circle class="fill" cx="186" cy="64" r="9" />
+    <circle class="fill" cx="132" cy="90" r="9" />
+    <circle class="fill" cx="166" cy="116" r="9" />
+  {{ else if eq . "travo" }}
+    <path
+      d="M96 104h128a8 8 0 0 1 8 8v24a8 8 0 0 1 -8 8H96a8 8 0 0 1 -8 -8v-24a8 8 0 0 1 8 -8Z"
+    />
+    <path
+      class="open"
+      d="M108 104 98 52M212 104l10 -52M134 82a37 37 0 0 1 52 0M145 93a21 21 0 0 1 30 0M122 70a54 54 0 0 1 76 0M150 124h62"
+    />
+    <circle class="fill" cx="108" cy="124" r="5" />
+    <circle class="fill" cx="126" cy="124" r="5" />
+  {{ else if eq . "pulumi" }}
+    <path d="M160 34 208 61V119L160 146 112 119V61Z" />
+    <path class="open" d="M112 61 160 88 208 61M160 88v58" />
+    <path class="open" d="m172 116 9 7 16 -26" />
+  {{ else if eq . "pc" }}
+    <path
+      d="M134 30h52a8 8 0 0 1 8 8v100a8 8 0 0 1 -8 8h-52a8 8 0 0 1 -8 -8V38a8 8 0 0 1 8 -8Z"
+    />
+    <path
+      class="open"
+      d="M140 84h40M140 94h40M140 104h40M140 114h40M140 124h40M112 150h96"
+    />
+    <circle class="fill" cx="180" cy="46" r="4" />
+    <path class="fill" d="M140 42h16v8h-16Z" />
+  {{ else if eq . "table" }}
+    <path
+      d="M90 40h140a8 8 0 0 1 8 8v86a8 8 0 0 1 -8 8H90a8 8 0 0 1 -8 -8V48a8 8 0 0 1 8 -8Z"
+    />
+    <path
+      class="open"
+      d="M82 64h156M82 90h156M82 116h156M134 40v102M186 40v102"
+    />
+    <path
+      class="fill"
+      d="M142 84h36a5 5 0 0 1 5 5v26a5 5 0 0 1 -5 5h-36a5 5 0 0 1 -5 -5V89a5 5 0 0 1 5 -5Z"
+    />
+    <path class="open" d="M148 84V74a12 12 0 0 1 24 0v10" />
+    <path class="open dark" d="M160 98v8" />
+  {{ else if eq . "stream" }}
+    <path
+      class="open"
+      d="M128 42q-16 0 -16 14v18q0 14 -14 14 14 0 14 14v18q0 14 16 14M192 42q16 0 16 14v18q0 14 14 14 -14 0 -14 14v18q0 14 -16 14"
+    />
+    <circle class="fill" cx="136" cy="88" r="7" />
+    <circle class="fill" cx="160" cy="88" r="7" />
+    <circle class="fill" cx="184" cy="88" r="7" />
+  {{ else if eq . "editor" }}
+    <path
+      d="M92 38h136a8 8 0 0 1 8 8v88a8 8 0 0 1 -8 8H92a8 8 0 0 1 -8 -8V46a8 8 0 0 1 8 -8Z"
+    />
+    <path
+      class="open"
+      d="M84 58h152M100 76h34M100 92h22M100 108h28M100 124h18"
+    />
+    <path
+      class="fill"
+      d="M142 84h74a4 4 0 0 1 4 4v28a4 4 0 0 1 -4 4h-74a4 4 0 0 1 -4 -4V88a4 4 0 0 1 4 -4Z"
+    />
+    <path class="open dark" d="M148 96h44M148 108h28" />
+  {{ else if eq . "network" }}
+    <path class="open" d="M160 66v32M160 98H102v18M160 98h58v18M160 98v18" />
+    <path
+      d="M136 34h48a6 6 0 0 1 6 6v20a6 6 0 0 1 -6 6h-48a6 6 0 0 1 -6 -6V40a6 6 0 0 1 6 -6Z"
+    />
+    <path d="M86 116h32v26H86ZM144 116h32v26h-32ZM202 116h32v26h-32Z" />
+    <circle class="fill" cx="142" cy="50" r="4" />
+    <circle class="fill" cx="156" cy="50" r="4" />
+  {{ else if eq . "xvowl" }}
+    <path
+      class="open"
+      d="m112 62 58 28 50 -40M170 90l-46 38M170 90l54 30M112 62l12 66"
+    />
+    <circle cx="112" cy="62" r="15" />
+    <circle class="fill" cx="170" cy="90" r="19" />
+    <circle cx="220" cy="50" r="12" />
+    <circle cx="124" cy="128" r="12" />
+    <circle cx="224" cy="120" r="15" />
+  {{ end }}
+</svg>

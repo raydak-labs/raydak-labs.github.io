@@ -3,6 +3,7 @@ title: "Securing DynamoDB with ElectroDB: Fine-Grained IAM Permissions for Attri
 date: 2025-10-24T10:00:00+01:00
 draft: false
 language: en
+drawing: table
 summary: Learn how to implement attribute-level access control in DynamoDB using IAM policies with ElectroDB, ensuring users can only access and modify specific data attributes.
 description: A comprehensive guide to implementing fine-grained IAM permissions for DynamoDB tables when using ElectroDB. Learn how to restrict access to specific attributes, control partition key access, and secure your single-table design with real-world examples.
 author: raydak

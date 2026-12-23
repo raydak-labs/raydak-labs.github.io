@@ -1,118 +1,402 @@
 {{ define "main" }}
-  <main>
-    <div class="relative overflow-hidden bg-gray-950">
-      <div class="absolute inset-0 bg-gradient-to-br from-indigo-900/40 via-gray-950 to-purple-900/30"></div>
-      <div class="hero-grid absolute inset-0 opacity-15"></div>
-      <div class="relative mx-auto max-w-screen-xl px-4 py-20 sm:py-28 lg:py-36">
-        <div class="mx-auto max-w-4xl text-center">
-          <div class="mb-6 inline-flex items-center gap-2 rounded-full border border-indigo-500/30 bg-indigo-500/10 px-4 py-1.5 text-sm font-medium text-indigo-300">
-            <i class="fa-solid fa-sparkles"></i>
-            AI-First Consulting &amp; Entwicklung
-          </div>
-          <h1 class="mb-4 text-4xl font-extrabold leading-tight tracking-tight text-white md:text-6xl xl:text-7xl">
-            Wir machen Euer Team
-            <span class="hero-gradient-text bg-gradient-to-r from-indigo-400 via-purple-400 to-pink-400 bg-clip-text text-transparent">AI-ready</span>
-          </h1>
-          <p class="mx-auto mb-10 max-w-2xl text-lg text-gray-400 md:text-xl">
-            KI-Beratung · Workshops · AI Agents · Cloud & DevOps
-          </p>
-          <div class="flex flex-col items-center justify-center gap-4 sm:flex-row">
-            <a href="{{ relref . "#contact" }}" class="inline-flex items-center gap-2 rounded-lg bg-indigo-500 px-8 py-3.5 text-base font-semibold text-white shadow-lg shadow-indigo-500/25 transition hover:bg-indigo-400 hover:shadow-indigo-500/40">
-              <i class="fa-solid fa-envelope"></i>
-              Jetzt Kontakt aufnehmen
-            </a>
-            <a href="{{ relref . "#services" }}" class="inline-flex items-center gap-2 rounded-lg border border-gray-600 px-8 py-3.5 text-base font-semibold text-gray-300 transition hover:border-gray-400 hover:text-white">
-              Unsere Services
-              <i class="fa-solid fa-arrow-down"></i>
-            </a>
-          </div>
-        </div>
-
-        <div class="mx-auto mt-16 grid max-w-4xl grid-cols-2 gap-4 sm:mt-20 md:grid-cols-4">
-          <div class="rounded-xl border border-gray-800 bg-gray-900/60 px-4 py-5 text-center backdrop-blur">
-            <div class="text-2xl font-bold text-indigo-400">AI</div>
-            <div class="mt-1 text-sm text-gray-400">Guidance &amp; Strategie</div>
-          </div>
-          <div class="rounded-xl border border-gray-800 bg-gray-900/60 px-4 py-5 text-center backdrop-blur">
-            <div class="text-2xl font-bold text-purple-400">Workshops</div>
-            <div class="mt-1 text-sm text-gray-400">Hands-On Training</div>
-          </div>
-          <div class="rounded-xl border border-gray-800 bg-gray-900/60 px-4 py-5 text-center backdrop-blur">
-            <div class="text-2xl font-bold text-pink-400">Agents</div>
-            <div class="mt-1 text-sm text-gray-400">MCP &amp; Workflows</div>
-          </div>
-          <div class="rounded-xl border border-gray-800 bg-gray-900/60 px-4 py-5 text-center backdrop-blur">
-            <div class="text-2xl font-bold text-emerald-400">Cloud</div>
-            <div class="mt-1 text-sm text-gray-400">DevOps &amp; K8s</div>
-          </div>
-        </div>
+  {{ $l := .l }}
+  {{ $h := $l.t.home }}
+  <section class="hero">
+    {{ partial "stage.html" (dict "light" "dusk" "alt" $h.city.alt "eager" true "labels" $h.city) }}
+    <div class="wrap">
+      <h1>
+        {{ range $h.hero.title }}<span>{{ . | safeHTML }}</span>{{ end }}
+      </h1>
+      <p class="lead">{{ $h.hero.text }}</p>
+      <div class="actions">
+        <a class="btn btn-lamp" href="#contact">{{ $h.hero.primary }}</a>
       </div>
     </div>
-
-    {{ partial "home/team" . }}
-
-    <div class="relative my-4">
-      <div class="px-4 lg:mx-auto lg:grid lg:max-w-7xl lg:grid-cols-2 lg:items-start lg:gap-24 lg:px-8">
-        <div class="relative sm:py-8 lg:py-0">
-          <div aria-hidden="true" class="hidden sm:block lg:absolute lg:inset-y-0 lg:right-0 lg:w-screen">
-            <div class="absolute inset-y-0 right-1/2 w-full rounded-r-3xl bg-gray-50 dark:bg-gray-900/10 lg:right-72"></div>
-            <svg class="absolute top-8 left-1/2 -ml-3 lg:-right-8 lg:left-auto lg:top-12" width="404" height="392" fill="none" viewBox="0 0 404 392" loading="lazy">
-              <defs>
-                <pattern id="02f20b47-fd69-4224-a62a-4c9de5c763f7" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse">
-                  <rect x="0" y="0" width="4" height="4" class="text-gray-200 dark:text-gray-900/60" fill="currentColor" />
-                </pattern>
-              </defs>
-              <rect width="404" height="392" fill="url(#02f20b47-fd69-4224-a62a-4c9de5c763f7)" />
-            </svg>
+    {{ with $h.city }}
+      <div class="wrap">
+        <div
+          class="request"
+          data-rehearse="{{ .rehearse }}"
+          data-ask="{{ .ask }}"
+          data-running="{{ .running }}"
+          data-done="{{ .done }}"
+          data-outage="{{ .outage }}"
+          data-healed="{{ .healed }}"
+        >
+          <div>
+            <p>{{ .legend }}</p>
+            <p role="status">{{ .rest }}</p>
           </div>
-          <div class="relative mx-auto max-w-md py-6 sm:max-w-3xl lg:max-w-none lg:py-20">
-            <div class="relative overflow-hidden rounded-2xl shadow-xl">
-              {{ $banner := resources.GetMatch "images/pages/home/banner_1.jpg" }}
-              {{ $banner_resized := ($banner.Resize "1000x webp") }}
-              <img src="{{ $banner_resized.RelPermalink }}" alt="raydak Team bei der Arbeit" class="rounded-lg object-cover shadow-xl" loading="lazy" />
-              <div class="absolute inset-0 bg-indigo-300 mix-blend-multiply"></div>
-              <div class="absolute inset-0 bg-gradient-to-t from-indigo-600 opacity-80"></div>
+          <button type="button" class="btn btn-plain" data-approve hidden>
+            {{ .approve }}
+          </button>
+          <button type="button" class="btn btn-plain" data-fail hidden>
+            {{ .fail }}
+          </button>
+        </div>
+      </div>
+    {{ end }}
+  </section>
+
+  {{ with $h.services }}
+    <section id="services">
+      <div class="wrap">
+        <div class="head">
+          <h2>{{ .title }}</h2>
+          <p class="lead">{{ .text }}</p>
+        </div>
+        <div class="groups">
+          {{ range .groups }}
+            <div>
+              {{ with resources.Get (printf "images/city/%s.webp" .drawing) }}
+                <img
+                  src="{{ .RelPermalink }}"
+                  width="{{ .Width }}"
+                  height="{{ .Height }}"
+                  alt=""
+                  loading="lazy"
+                />
+              {{ end }}
+              <h3>{{ .name }}</h3>
+              <ul>
+                {{ range .items }}
+                  <li><b>{{ .name }}</b> {{ .text }}</li>
+                {{ end }}
+              </ul>
+              <a
+                class="more"
+                href="{{ partial "nav-url.html" (dict "home" $l.home "item" .more) }}"
+                >{{ .more.text }}</a
+              >
             </div>
+          {{ end }}
+        </div>
+      </div>
+    </section>
+  {{ end }}
+
+
+  <div class="night">
+    {{ partial "rise.html" . }}
+    {{ with $h.cloud }}
+      <section id="cloud">
+        <div class="wrap layers">
+          <div>
+            <h2>{{ .title }}</h2>
+            <p class="lead">{{ .text }}</p>
+          </div>
+          {{ partial "stage.html" (dict "light" "layers") }}
+          <ol>
+            {{ range .layers }}
+              <li>
+                <b>{{ .name }}</b>
+                <span>{{ .text }}</span>
+                <small>{{ .tools }}</small>
+              </li>
+            {{ end }}
+          </ol>
+          <div class="practice">
+            {{ with .post }}
+              {{ $post := . }}
+              {{ with hugo.Sites.Default.GetPage (printf "/blog/%s" .path) }}
+                <p>
+                  {{ $post.text }}
+                  <a href="{{ .RelPermalink }}" hreflang="en"
+                    >{{ $post.title }}</a
+                  >
+                </p>
+              {{ end }}
+            {{ end }}
+            <a class="more" href="#contact">{{ .cta }}</a>
           </div>
         </div>
-        <div class="relative mx-auto max-w-md sm:max-w-3xl">
-          <div class="sm:pt-6 md:pt-12 lg:pt-20">
-            <h2 class="text-3xl font-bold capitalize tracking-tight text-gray-900 dark:text-gray-50 sm:text-4xl">
-              Wie helfen wir Euch?
-            </h2>
-            <div class="mt-6 space-y-6 text-gray-900 dark:text-white">
-              <p class="text-base leading-7 text-gray-600 dark:text-gray-300">
-                KI, Cloud und Softwareentwicklung — aus einer Hand. Euer Partner für die digitale Transformation.
-              </p>
+      </section>
+    {{ end }}
 
-              <div class="grid grid-cols-2 gap-3 sm:grid-cols-4">
-                <div class="flex flex-col items-center justify-center rounded-lg bg-gray-50 px-3 py-4 dark:bg-gray-300/10">
-                  <i class="fa-solid fa-brain mb-2 text-xl text-indigo-500"></i>
-                  <span class="text-center text-sm font-bold">AI Guidance</span>
-                </div>
-                <div class="flex flex-col items-center justify-center rounded-lg bg-gray-50 px-3 py-4 dark:bg-gray-300/10">
-                  <i class="fa-solid fa-chalkboard-user mb-2 text-xl text-indigo-500"></i>
-                  <span class="text-center text-sm font-bold">Workshops</span>
-                </div>
-                <div class="flex flex-col items-center justify-center rounded-lg bg-gray-50 px-3 py-4 dark:bg-gray-300/10">
-                  <i class="fa-solid fa-robot mb-2 text-xl text-indigo-500"></i>
-                  <span class="text-center text-sm font-bold">AI Agents</span>
-                </div>
-                <div class="flex flex-col items-center justify-center rounded-lg bg-gray-50 px-3 py-4 dark:bg-gray-300/10">
-                  <i class="fa-solid fa-cloud mb-2 text-xl text-indigo-500"></i>
-                  <span class="text-center text-sm font-bold">Cloud & DevOps</span>
-                </div>
+    {{ with $h.harness }}
+      {{ $harness := . }}
+      <section id="harness">
+        <div class="wrap">
+          <h2>{{ delimit .title "<br />" | safeHTML }}</h2>
+          <p class="lead">{{ .text }}</p>
+          <div class="lab">
+            <p class="task"><b>{{ .label }}</b> {{ .task }}</p>
+            {{ partial "stage.html" (dict "light" "night" "labels" $h.city) }}
+            <div class="outcome" role="status">
+              <h3>{{ .ok.name }}</h3>
+              <p>{{ .ok.text }}</p>
+              <small>{{ .ok.note }}</small>
+            </div>
+            <fieldset>
+              <legend class="sr-only">{{ .label }}</legend>
+              <label>
+                <input
+                  type="radio"
+                  name="harness"
+                  value="all"
+                  checked
+                  autocomplete="off"
+                  data-text="{{ .ok.text }}"
+                  data-note="{{ .ok.note }}"
+                />
+                <span>{{ .ok.name }}</span>
+              </label>
+              {{ range .parts }}
+                <label>
+                  <input
+                    type="radio"
+                    name="harness"
+                    value="{{ .key }}"
+                    autocomplete="off"
+                    data-text="{{ .fail }}"
+                    data-note="{{ .name }}: {{ .text }}."
+                  />
+                  <span
+                    ><i>{{ $harness.without }}&nbsp;</i
+                    >{{ cond (eq $l.code "en") (lower .name) .name }}</span
+                  >
+                </label>
+              {{ end }}
+            </fieldset>
+          </div>
+        </div>
+      </section>
+    {{ end }}
+    {{ with $h.jobs }}
+      <section id="jobs">
+        <div class="wrap">
+          <div class="head">
+            <h2>{{ .title }}</h2>
+            <p class="lead">{{ .text }}</p>
+          </div>
+          <ol class="shift">
+            {{ range .items }}
+              <li>
+                <time>{{ .at }}</time>
+                <h3>{{ .name }}</h3>
+                <p>{{ .text }}</p>
+                <p>{{ $h.jobs.you }} <b>{{ .you }}</b></p>
+              </li>
+            {{ end }}
+            {{ with .morning }}
+              <li>
+                <time>{{ .at }}</time>
+                <h3>{{ .name }}</h3>
+                <p>{{ .text }}</p>
+              </li>
+            {{ end }}
+          </ol>
+          {{ with $h.harness.ours }}
+            <div class="ours">
+              <div>
+                <h3>{{ .title }}</h3>
+                <p>{{ .text }}</p>
+                <a class="more" href="{{ .url }}" rel="noopener">{{ .link }}</a>
               </div>
+              <ol>
+                {{ range .steps }}
+                  <li><b>{{ .name }}</b> {{ .text }}</li>
+                {{ end }}
+              </ol>
             </div>
-          </div>
+          {{ end }}
+        </div>
+      </section>
+    {{ end }}
+    {{ partial "hill.html" (dict "flip" true) }}
+  </div>
+
+  {{ with $h.founders }}
+    <section id="team">
+      <div class="wrap founders">
+        <div>
+          <h2>{{ .title }}</h2>
+          <p class="lead">{{ .text }}</p>
+        </div>
+        {{ $role := .role }}
+        {{ range .people }}
+          <figure>
+            {{ with resources.Get .image }}
+              {{ $small := .Process "fill 160x160 webp q82" }}
+              {{ $large := .Process "fill 320x320 webp q82" }}
+              <img
+                src="{{ $small.RelPermalink }}"
+                srcset="
+                  {{ $small.RelPermalink }} 1x,
+                  {{ $large.RelPermalink }} 2x
+                "
+                width="160"
+                height="160"
+                alt=""
+                loading="lazy"
+              />
+            {{ end }}
+            <figcaption>
+              <div>
+                <h3>{{ .name }}</h3>
+                <p class="role">{{ $role }}</p>
+              </div>
+              <p>{{ .text }}</p>
+              <p class="links">
+                <a href="{{ .homepage }}" rel="noopener"
+                  >Website<span class="sr-only">: {{ .name }}</span></a
+                >
+                <a href="https://github.com/{{ .github }}" rel="noopener"
+                  >GitHub<span class="sr-only">: {{ .name }}</span></a
+                >
+                <a
+                  href="https://www.linkedin.com/in/{{ .linkedin }}"
+                  rel="noopener"
+                  >LinkedIn<span class="sr-only">: {{ .name }}</span></a
+                >
+              </p>
+            </figcaption>
+          </figure>
+        {{ end }}
+      </div>
+    </section>
+  {{ end }}
+
+  {{ with $h.made }}
+    <section id="projects">
+      <div class="wrap">
+        <div class="head">
+          <h2>{{ .title }}</h2>
+          <p class="lead">{{ .text }}</p>
+        </div>
+        <ul class="works">
+          {{ range .items }}
+            {{ $url := .url }}
+            {{ with .path }}{{ $url = printf "%s%s/" $l.home . }}{{ end }}
+            <li>
+              <a href="{{ $url }}">
+                {{ with .image }}
+                  {{ with (resources.Get .).Process "crop 1036x615 TopRight webp q82" }}
+                    <div class="screen">
+                      <img
+                        src="{{ .RelPermalink }}"
+                        width="{{ .Width }}"
+                        height="{{ .Height }}"
+                        alt=""
+                        loading="lazy"
+                      />
+                    </div>
+                  {{ end }}
+                {{ else }}
+                  <div class="tile">{{ partial "drawing.html" .drawing }}</div>
+                {{ end }}
+                <div>
+                  <h3>{{ .name }}</h3>
+                  <p>{{ .text }}</p>
+                  <small>{{ .kind }}{{ with .stars }}, {{ . }}{{ end }}</small>
+                </div>
+              </a>
+            </li>
+          {{ end }}
+        </ul>
+        <a class="more" href="{{ $l.home }}projects/">{{ .more }}</a>
+      </div>
+    </section>
+  {{ end }}
+
+  {{ with $h.blog }}
+    <section id="blog">
+      <div class="wrap">
+        <div class="head">
+          <h2>{{ .title }}</h2>
+          <p class="lead">{{ .text }}</p>
+        </div>
+        <ul class="posts">
+          {{ range first 3 (where hugo.Sites.Default.RegularPages "Section" "blog").ByDate.Reverse }}
+            <li>
+              <a href="{{ .RelPermalink }}" hreflang="en">
+                <div class="tile">
+                  {{ partial "drawing.html" .Params.drawing }}
+                </div>
+                <div>
+                  <h3>{{ .Title }}</h3>
+                  <time datetime="{{ .Date.Format "2006-01-02" }}"
+                    >{{ partial "date.html" (dict "date" .Date "code" $l.code) }}</time
+                  >
+                </div>
+              </a>
+            </li>
+          {{ end }}
+        </ul>
+        <a class="more" href="{{ $l.home }}blog/">{{ $l.t.ui.all_posts }}</a>
+      </div>
+    </section>
+  {{ end }}
+
+  {{ with $h.faq }}
+    <section id="faq">
+      <div class="wrap split">
+        <h2>{{ .title }}</h2>
+        <div class="faq">
+          {{ range .items }}
+            <details>
+              <summary>{{ .q }}</summary>
+              <p>{{ .a }}</p>
+            </details>
+          {{ end }}
         </div>
       </div>
-    </div>
+    </section>
+  {{ end }}
 
-    {{ partial "home/logos" . }}
-
-    {{ partial "home/services" . }}
-
-    {{ partial "home/contact" . }}
-  </main>
+  {{ with $h.contact }}
+    <section class="contact morning" id="contact">
+      {{ partial "rise.html" . }}
+      <div class="wrap">
+        <div>
+          <h2>{{ .title }}</h2>
+          <p class="lead">{{ .text }}</p>
+          <form action="mailto:{{ site.Params.email }}" method="get">
+            <input type="hidden" name="subject" value="{{ .subject }}" />
+            <label for="wish">{{ .label }}</label>
+            <textarea
+              id="wish"
+              name="body"
+              rows="3"
+              placeholder="{{ .placeholder }}"
+              autocomplete="off"
+            ></textarea>
+            <button class="btn btn-lamp">{{ .button }}</button>
+            <small role="status" data-fallback="{{ .fallback }}"
+              >{{ .hint }}</small
+            >
+            <button
+              type="button"
+              class="copy"
+              data-copy="wish"
+              data-done="{{ .copied }}"
+              hidden
+            >
+              {{ .copy_text }}
+            </button>
+          </form>
+        </div>
+        <div class="next">
+          <h3>{{ .next.title }}</h3>
+          <ol>
+            {{ range .next.steps }}<li>{{ . }}</li>{{ end }}
+          </ol>
+          <p class="direct">
+            {{ .direct }}
+            <a href="mailto:{{ site.Params.email }}">{{ site.Params.email }}</a>
+            <button
+              type="button"
+              class="copy"
+              data-copy="{{ site.Params.email }}"
+              data-done="{{ .copied }}"
+              hidden
+            >
+              {{ .copy }}
+            </button>
+          </p>
+        </div>
+      </div>
+      {{ partial "stage.html" (dict "light" "dawn") }}
+    </section>
+  {{ end }}
 {{ end }}

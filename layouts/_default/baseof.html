@@ -1,14 +1,26 @@
-<!DOCTYPE html>
-<html lang="{{ .Language.Lang }}">
-
-<head>
-    {{ partial "header.html" . }}
-</head>
-
-<body class="bg-zinc-100 dark:bg-gray-800">
-    {{ partial "nav.html" . }}
-    {{ block "main" . }}{{ end }}
-    {{ partial "footer.html" . }}
-</body>
-
+{{- $l := partial "lang.html" . -}}
+<!doctype html>
+<html lang="{{ $l.code }}">
+  <head>
+    {{ partial "head.html" (dict "page" . "l" $l) }}
+  </head>
+  <body>
+    <a class="skip" href="#content">{{ $l.t.ui.skip }}</a>
+    {{ partial "header.html" (dict "page" . "l" $l) }}
+    {{ $city := "" }}
+    {{ if .IsHome }}
+      {{ $city = resources.Get "js/city.js" | js.Build (dict "minify" hugo.IsProduction "target" "es2022" "format" "esm") }}
+      {{ if hugo.IsProduction }}{{ $city = $city | fingerprint }}{{ end }}
+    {{ end }}
+    <main
+      id="content"
+      {{ with $city }}data-city="{{ .RelPermalink }}"{{ end }}
+    >
+      {{ block "main" (dict "page" . "l" $l) }}{{ end }}
+    </main>
+    {{ partial "footer.html" (dict "page" . "l" $l) }}
+    {{ $js := resources.Get "js/main.js" | js.Build (dict "minify" hugo.IsProduction "target" "es2022" "format" "esm") }}
+    {{ if hugo.IsProduction }}{{ $js = $js | fingerprint }}{{ end }}
+    <script type="module" src="{{ $js.RelPermalink }}"></script>
+  </body>
 </html>

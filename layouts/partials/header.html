@@ -1,52 +1,47 @@
-<meta charset="UTF-8" />
-<meta http-equiv="Content-Type" content="text/html" charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-{{ $logo := resources.Get "images/favicon/logo-512x512.png" }}
-{{ with $logo }}
-  <link
-    rel="apple-touch-icon"
-    sizes="180x180"
-    href="{{ (.Resize "180x").RelPermalink }}"
-  />
-  <link
-    rel="icon"
-    type="image/png"
-    sizes="32x32"
-    href="{{ (.Resize "32x").RelPermalink }}"
-  />
-  <link
-    rel="icon"
-    type="image/png"
-    sizes="16x16"
-    href="{{ (.Resize "16x").RelPermalink }}"
-  />
-{{ end }}
-
-{{ partial "meta" . }}
-
-
-<script>
-  // On page load or when changing themes, best to add inline in `head` to avoid FOUC
-  if (
-    localStorage.getItem("color-theme") === "dark" ||
-    (!("color-theme" in localStorage) &&
-      window.matchMedia("(prefers-color-scheme: dark)").matches)
-  ) {
-    document.documentElement.classList.add("dark");
-  } else {
-    document.documentElement.classList.remove("dark");
-  }
-</script>
-
-{{ $options := dict "inlineImports" true }}
-{{ $styles := resources.Get "css/styles.css" }}
-{{ $styles = $styles | css.PostCSS $options }}
-{{ if hugo.IsProduction }}
-  {{ $styles = $styles | minify | fingerprint | resources.PostProcess }}
-{{ end }}
-<link
-  href="{{ $styles.RelPermalink }}"
-  rel="stylesheet"
-  integrity="{{ $styles.Data.Integrity }}"
-/>
+{{- $l := .l -}}
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="{{ $l.home }}" aria-label="raydak"
+      >{{ partial "logo.html" . }}<span>raydak</span></a
+    >
+    {{/* On a phone this is a bar at the bottom of the screen: every way in sight, no menu to open. */}}
+    <nav aria-label="{{ $l.t.ui.menu }}">
+      {{ range $l.t.ui.nav }}
+        <a
+          href="{{ partial "nav-url.html" (dict "home" $l.home "item" .) }}"
+          {{ if and .path (eq $.page.Section .path) }}
+            aria-current="true"
+          {{ end }}
+          {{ if eq .home "team" }}class="wide"{{ end }}
+          >{{ .name }}</a
+        >
+      {{ end }}
+      <a
+        class="switch wide"
+        href="{{ partial "switch-url.html" .page }}"
+        hreflang="{{ lower $l.t.ui.switch.code }}"
+        lang="{{ lower $l.t.ui.switch.code }}"
+        title="{{ $l.t.ui.switch.label }}"
+        >{{ $l.t.ui.switch.code }}</a
+      >
+      <a class="btn btn-lamp" href="{{ $l.home }}#contact"
+        ><span>{{ $l.t.ui.cta }}</span><span>{{ $l.t.ui.cta_short }}</span></a
+      >
+    </nav>
+    <div class="narrow">
+      {{ range $l.t.ui.nav }}
+        {{ if eq .home "team" }}
+          <a href="{{ $l.home }}#team">{{ .name }}</a>
+        {{ end }}
+      {{ end }}
+      <a
+        class="switch"
+        href="{{ partial "switch-url.html" .page }}"
+        hreflang="{{ lower $l.t.ui.switch.code }}"
+        lang="{{ lower $l.t.ui.switch.code }}"
+        title="{{ $l.t.ui.switch.label }}"
+        >{{ $l.t.ui.switch.code }}</a
+      >
+    </div>
+  </div>
+</header>
