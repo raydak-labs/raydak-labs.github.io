@@ -1,13 +1,17 @@
 baseURL: https://www.raydak.de
 defaultContentLanguage: de
 enableRobotsTXT: true
-languageCode: de-de
 locale: de_DE
 title: raydak GmbH
 enableInlineShortcodes: true
 
 imaging:
-  quality: 95
+  avif:
+    quality: 95
+  jpeg:
+    quality: 95
+  webp:
+    quality: 95
   resampleFilter: Lanczos # see https://gohugo.io/content-management/image-processing/#resampling-filter
 
 markup:
