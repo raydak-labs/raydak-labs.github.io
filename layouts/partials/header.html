@@ -39,14 +39,23 @@
   }
 </script>
 
-{{ $options := dict "inlineImports" true }}
-{{ $styles := resources.Get "css/styles.css" }}
-{{ $styles = $styles | css.PostCSS $options }}
 {{ if hugo.IsProduction }}
-  {{ $styles = $styles | minify | fingerprint | resources.PostProcess }}
+  {{ with (templates.Defer (dict "key" "global")) }}
+    {{ $options := dict "inlineImports" true }}
+    {{ $styles := resources.Get "css/styles.css" | css.PostCSS $options }}
+    {{ $styles = $styles | minify | fingerprint }}
+    <link
+      href="{{ $styles.RelPermalink }}"
+      rel="stylesheet"
+      integrity="{{ $styles.Data.Integrity }}"
+    />
+  {{ end }}
+{{ else }}
+  {{ $options := dict "inlineImports" true }}
+  {{ $styles := resources.Get "css/styles.css" | css.PostCSS $options }}
+  <link
+    href="{{ $styles.RelPermalink }}"
+    rel="stylesheet"
+    integrity="{{ $styles.Data.Integrity }}"
+  />
 {{ end }}
-<link
-  href="{{ $styles.RelPermalink }}"
-  rel="stylesheet"
-  integrity="{{ $styles.Data.Integrity }}"
-/>
