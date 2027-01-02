@@ -64,7 +64,7 @@ jobs:
         with:
           ref: ${{ needs.changes.outputs.sha }}
           persist-credentials: false
-      - uses: jdx/mise-action@a5ec3d509d64a7ab52a24d42140b1d69468bb72d # v5.7.1
+      - uses: jdx/mise-action@bc30249b41c81d3b2b854c6d75811b645312ae9f # v5.9.1
         with:
           cache_save: ${{ github.ref == 'refs/heads/main' && github.event_name == 'push' }}
       - id: pnpm-store
@@ -89,7 +89,7 @@ jobs:
   lint:
     needs: changes
     if: needs.changes.outputs.lint == 'true'
-    uses: BlackDark/agent-presets/.github/workflows/lint.yml@dacb535a670fe996ce68f2b6f780e9f22e3ad1ca # v1.3.0
+    uses: BlackDark/agent-presets/.github/workflows/lint.yml@36d50b127f487b86ecc51694d66b6dc139c02a70 # v1.7.0
     with:
       ref: ${{ needs.changes.outputs.sha }}
 
